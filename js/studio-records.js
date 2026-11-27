@@ -42,7 +42,7 @@ window.StudioRecords = (() => {
         </div>
         <div class="btnrow">
           <button class="btn btn-sm btn-primary" id="rv-copy-bib">📋 Copy BibTeX</button>
-          <a class="btn btn-sm" href="https://github.com/ysmouhib/hj-certificates" target="_blank" rel="noopener">GitHub Certificates ↗</a>
+          <a class="btn btn-sm" href="https://github.com/ysmouhib/hj-vdw-reproducibility" target="_blank" rel="noopener">GitHub Certificates &amp; Lean 4 ↗</a>
         </div>
       </div>
 
