@@ -116,4 +116,65 @@ check('diagonal-only finder works',
 check('realized levels of (0,1,29) on T_3 injective (radix, Thm 3.5)',
   HJ.realizedLevels(3, 3, [0, 1, 29]).length === HJ.simplex(3, 3).length);
 
+// 8. 2026 Breakthrough extensions
+const HJ_DATA = require('./data-2026.js');
+
+// 8a. Subgroup m-fold cyclic zippers (verify ALL 16 certificates!)
+let allZipOk = true;
+for (const z of HJ_DATA.zippers) {
+  const res = HJ.verifyZipper(z.p, z.g, z.r, z.m, z.S, z.epsilon);
+  if (!res.ok || res.hjBound !== z.HJ_lower_bound) { allZipOk = false; break; }
+}
+check(`2026 Breakthrough 1: all ${HJ_DATA.zippers.length} m-fold cyclic zipper certs verified`, allZipOk);
+
+// 8b. Polychromatic blocks & Decoupled Blow-Up (verify all 4 blocks + 10 records)
+let allBlocksOk = true;
+for (const b of HJ_DATA.polychromatic_blocks) {
+  if (!HJ.verifyPolychromaticBlock(b.q, b.g, b.h, b.S).ok) allBlocksOk = false;
+}
+check('2026 Breakthrough 2: all 4 power-residue polychromatic blocks verified', allBlocksOk);
+const bu86 = HJ.decoupledBlowupBound(109, 3, 6, 16012002, 16008000);
+check('2026 Breakthrough 2: HJ(8,6) ≥ 1,745,308,218 blow-up formula',
+  bu86.hjBound === 1745308218 && bu86.kappaBound === 1744872108);
+
+// 8c. Exact BigInt Frame-Disjointness upper bounds for r = 2..6
+let allFramesOk = true;
+for (const fr of HJ_DATA.frames) {
+  const res = HJ.frameRecursionBigInt(fr.blocks);
+  if (!res.ok || res.total !== fr.upper_bound) allFramesOk = false;
+}
+check('2026 Breakthrough 4: all 5 BigInt Frame upper bounds (r=2..6, HJ(3,3)≤571..HJ(3,6)≤2.58e43) verified', allFramesOk);
+
+// 8d. Polynomial HJ cyclic certificates
+let allPhjOk = true;
+for (const c of HJ_DATA.phj.cyclic) {
+  const res = HJ.verifyPHJCyclic(c.P, c.d, c.r, c.S, c.f, c.empty);
+  if (!res.ok) allPhjOk = false;
+}
+check(`2026 Breakthrough 5: all ${HJ_DATA.phj.cyclic.length} cyclic PHJ certs verified`, allPhjOk);
+
+// 8e. Intrinsic 4-clique-coherence: non-pencil plane triangles in G([t]^n)
+for (const [t, n] of [[2, 2], [2, 3], [3, 2], [3, 3], [4, 2]]) {
+  const tris = HJ.nonPencilTriangles(t, n);
+  check(`2026 Breakthrough 6: non-pencil triangles in G([${t}]^${n}) = ${tris.length}`,
+    tris.length === HJ.nonPencilTriangleFormula(t, n));
+}
+
+// 8f. High-dimension Simplex certificates (T21, T53, T85, T13 C4-flip)
+const t21 = HJ_DATA.simplices.find(s => s.id === 'T21_33');
+const v21 = HJ.verifySimplexT3(t21.rows, t21.n);
+check(`2026 Simplex T21^(3): ${v21.corners} corners verified, 0 mono`, v21.ok && v21.corners === 1771);
+
+const t53 = HJ_DATA.simplices.find(s => s.id === 'T53_34');
+const v53 = HJ.verifySimplexT3(t53.rows, t53.n);
+check(`2026 Simplex T53^(3): ${v53.corners} corners verified, 0 mono`, v53.ok && v53.corners === 26235);
+
+const t13 = HJ_DATA.simplices.find(s => s.id === 'T13_42_C4');
+const v13 = HJ.verifySimplexT4(t13.bits, t13.n, true);
+check(`2026 Simplex T13^(4) C4-flip: ${v13.corners} corners + C4-flip verified`, v13.ok && v13.corners === 1820);
+
+// 8g. Paley P(17) verification (Edge World demo)
+const p17 = HJ.paleyVerify(17);
+check('Edge World Paley P(17): N_0={2,9,16} independent → R(4,4)=18', p17.k4Free && p17.N0.join(',') === '2,9,16');
+
 console.log(`\nAll ${ok} checks passed.`);

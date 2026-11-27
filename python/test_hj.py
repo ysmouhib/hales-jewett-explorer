@@ -148,4 +148,22 @@ col = hj.random_colouring(3, 3, 6, random.Random(1))
 rb = hj.rainbow_lines(col, hj.lines(3, 3, 'comb'))
 check('rainbow lines detected on a random 6-colouring of [3]^3', len(rb) > 0)
 
+# ---- 9. 2026 Breakthrough verifications ---------------------------------
+z45 = hj.verify_zipper(311, 17, 5, 5, [0, 1, 22, 23], [0, 1, 2, 3])
+check('2026 m-fold zipper (4,5) m=5 p=311 → HJ(4,5) ≥ 1556', z45['ok'] and z45['hj_bound'] == 1556)
+z46 = hj.verify_zipper(1279, 3, 6, 3, [0, 1, 23, 24], [0, 1, 1, 2])
+check('2026 m-fold zipper (4,6) m=3 p=1279 → HJ(4,6) ≥ 3838', z46['ok'] and z46['hj_bound'] == 3838)
+check('2026 polychromatic block (6,3,13) verified',
+      hj.verify_polychromatic_block(13, 2, 3, [0, 1, 2, 3, 6, 10]))
+check('2026 polychromatic block (8,3,109) verified',
+      hj.verify_polychromatic_block(109, 6, 3, [0, 1, 6, 12, 21, 81, 92, 94]))
+fr33 = hj.frame_recursion_check([446, 85, 40])
+check('2026 Frame upper bound HJ(3,3) ≤ 571 at (446,85,40)', fr33['ok'] and fr33['upper_bound'] == 571)
+fr34 = hj.frame_recursion_check([21607805, 316101, 45296, 16170])
+check('2026 Frame upper bound HJ(3,4) ≤ 21,985,372', fr34['ok'] and fr34['upper_bound'] == 21985372)
+phj42 = hj.verify_phj_cyclic(41, 2, 3, [0, 1, 2], '01201012022011201101220121221211020020020', 1)
+check('2026 PHJ(2,2;3) ≥ 42 cyclic certificate verified', phj42['ok'] and phj42['lower_bound'] == 42)
+check('2026 Non-pencil plane triangle count formula G([3]^3) = 72',
+      hj.non_pencil_triangle_formula(3, 3) == 72)
+
 print(f'\nAll {ok} checks passed.')

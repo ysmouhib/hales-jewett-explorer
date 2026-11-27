@@ -633,6 +633,106 @@ def preset_record_33_slice():
     return lift(descent, 3, 3)
 
 
+# ----------------------------------------------------------------------
+# 2026 Research Extensions (mirrors js/hj-core.js v2.0)
+# ----------------------------------------------------------------------
+
+def discrete_log_table(p: int, g: int) -> list[int]:
+    """Discrete log ind_g(z) on F_p^* (index 0 unused -> -1)."""
+    ind = [-1] * p
+    cur = 1
+    for e in range(p - 1):
+        ind[cur] = e
+        cur = (cur * g) % p
+    return ind
+
+
+def verify_zipper(p: int, g: int, r: int, m: int, S, eps=None) -> dict:
+    """Verify Subgroup m-Fold Cyclic Zipper Condition (Z_{p,r}^{(m)})."""
+    assert r % m == 0 and (p - 1) % r == 0, 'Require m | r and p ≡ 1 (mod r)'
+    ind = discrete_log_table(p, g)
+    assert all(ind[z] >= 0 for z in range(1, p)), 'g is not a primitive root'
+    eps_arr = list(eps) if eps is not None else [0] * len(S)
+    if m >= 2:
+        g_diff = m
+        for a in range(1, len(S)):
+            g_diff = gcd(g_diff, (eps_arr[a] - eps_arr[0]) % m)
+        assert g_diff == 1, 'gcd of eps differences with m must be 1'
+    step = r // m
+    bad = 0
+    for q in range(m):
+        for y in range(p):
+            cols = set()
+            for a, w in enumerate(S):
+                z = (y + w) % p
+                if z != 0:
+                    cols.add((ind[z] + step * q * eps_arr[a]) % r)
+            if len(cols) < 2:
+                bad += 1
+    crt = [w + p * ((eps_arr[a] - w) % m) for a, w in enumerate(S)] if m >= 2 else list(S)
+    return {
+        'ok': bad == 0,
+        'checked': m * p,
+        'bad': bad,
+        'crt_weights': crt,
+        'hj_bound': m * p + 1,
+        'kappa_bound': m * p - 1,
+    }
+
+
+def verify_polychromatic_block(q: int, g: int, h: int, S) -> bool:
+    """Verify (S, h)-polychromatic power-residue block on Z_q."""
+    ind = discrete_log_table(q, g)
+    for y in range(q):
+        seen = {0 if (y + w) % q == 0 else (ind[(y + w) % q] % h) for w in S}
+        if len(seen) < h:
+            return False
+    return True
+
+
+def frame_recursion_check(blocks: list[int]) -> dict:
+    """Exact integer verification of the r-block Frame Disjointness bound for HJ(3,r)."""
+    def bp(T: int, P: int) -> int:
+        q, rem = divmod(T, P)
+        return rem * (q + 1) * q // 2 + (P - rem) * q * (q - 1) // 2
+
+    r = len(blocks)
+    nr = blocks[-1]
+    E = (nr + 1) * nr // 2 * r * (r - 1)
+    s = bp(nr + 1, r)
+    for k in range(1, r - 1):
+        R = blocks[r - 1 - k] + 1
+        next_E = (R * (R - 1) // 2) * E * (r - k - 1)
+        next_s = bp(s * R, E)
+        E, s = next_E, next_s
+    n1 = blocks[0]
+    return {
+        'ok': s > 0 and (n1 + 1) * s > E,
+        'upper_bound': sum(blocks),
+        'E_final': E,
+        's_final': s,
+    }
+
+
+def verify_phj_cyclic(P: int, d: int, r: int, S, f_str: str, empty=None) -> dict:
+    """Verify Polynomial Hales-Jewett cyclic d-th power subgroup certificate."""
+    Hd = sorted({pow(m, d, P) for m in range(1, P)})
+    f = [int(ch) for ch in f_str]
+    bad = 0
+    for h in Hd:
+        for b in range(P):
+            if len({f[(b + h * s) % P] for s in S}) == 1:
+                bad += 1
+    bonus = 1 if (empty is not None and empty != f[0]) else 0
+    return {'ok': bad == 0, 'subgroup_size': len(Hd), 'lower_bound': P + bonus}
+
+
+def non_pencil_triangle_formula(t: int, n: int) -> int:
+    """Exact count of non-pencil maximal cliques (2-parameter plane triangles) in G([t]^n)."""
+    return binom(t, 2) * ((t + 2) ** n - 2 * (t + 1) ** n + t ** n)
+
+
+
 def preset_parity(t, n):
     """Proposition 4.1: σ(w) mod 2 — every line of L^[1] alternates, so
     the colouring is line-free for the bracket restriction K = 1."""
