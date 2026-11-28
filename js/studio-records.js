@@ -74,11 +74,11 @@ window.StudioRecords = (() => {
           <div class="pane-body" style="padding:0">
             <table class="master">
               <tr><th>Family</th><th>Bounds &amp; Citations</th></tr>
-              <tr><td class="mono-cell">Exact W(t;r)</td><td>W(3;2)=9, W(4;2)=35, W(5;2)=178, W(6;2)=1,132, W(3;3)=27, W(3;4)=76, W(4;3)=293</td></tr>
-              <tr><td class="mono-cell">New Tabu W(3;r)</td><td><b>W(3;8) &gt; 522</b> (vs 515), <b>W(3;11) &gt; 1,193</b> (vs 1,187), <b>W(3;17) &gt; 3,620</b> (vs 3,561)</td></tr>
-              <tr><td class="mono-cell">Quadratic Poly vdW</td><td>W(x²;4)=58, W(x²+x;4)=97, W(2x²+x;4)=49, W(3x²+x;4)=33 (KGRW 2026)</td></tr>
-              <tr><td class="mono-cell">Schur s(r) &amp; R_r(3)</td><td>s(1..5) = 1, 4, 13, 44, 160 · R₃(3)=17 (𝔽₁₆), 51 ≤ R₄(3) ≤ 62 · 43 ≤ R(5,5) ≤ 46</td></tr>
-              <tr><td class="mono-cell">PHJ(q,d;r)</td><td>PHJ(1,2;2)=<b>3</b>, PHJ(2,2;2)≥<b>14</b>, PHJ(2,2;3)≥<b>42</b>, PHJ(2,2;4)≥<b>98</b>, PHJ(2,3;3)≥<b>74</b></td></tr>
+              <tr><td class="mono-cell">Exact W(t;r)</td><td>W(3;2)=9 (Chvátal 1970), W(4;2)=35 (Chvátal 1970), W(5;2)=178 (Stevens–Shantaram 1978), W(6;2)=1,132 (Kouril–Paul 2008), W(3;3)=27 (Chvátal 1970), W(3;4)=76 (Beeler–O'Neil 1979), W(4;3)=293 (Kouril 2012)</td></tr>
+              <tr><td class="mono-cell">New Tabu W(3;r)</td><td><b>W(3;8) &gt; 522</b> (vs &gt;515, Komkov <a href="https://arxiv.org/abs/1701.05603" target="_blank" rel="noopener">arXiv:1701.05603</a>), <b>W(3;11) &gt; 1,193</b> (vs &gt;1,187, Komkov), <b>W(3;17) &gt; 3,620</b> (vs &gt;3,561, Blankenship–Cummings–Taranchuk 2018) <span class="field-note">(note: W(t;r) = length t, r colours; written W(r,k) in arXiv:2611.22205)</span></td></tr>
+              <tr><td class="mono-cell">Quadratic Poly vdW</td><td>W(x²;4)=58, W(x²+x;4)=97, W(2x²+x;4)=49 (Canakci et al. <a href="https://arxiv.org/abs/2312.01159" target="_blank" rel="noopener">arXiv:2312.01159</a>); W(3x²+x;4)=33 (KGRW <a href="https://arxiv.org/abs/2611.14913" target="_blank" rel="noopener">arXiv:2611.14913</a>)</td></tr>
+              <tr><td class="mono-cell">Schur s(r) &amp; R_r(3)</td><td>s(1..5) = 1, 4, 13, 44, 160 (Heule <a href="https://arxiv.org/abs/1711.08076" target="_blank" rel="noopener">arXiv:1711.08076</a>) · R₃(3)=17 (𝔽₁₆), 51 ≤ R₄(3) ≤ 62 (Radziszowski DS1) · 43 ≤ R(5,5) ≤ 46 (Angeltveit–McKay <a href="https://arxiv.org/abs/2409.15709" target="_blank" rel="noopener">arXiv:2409.15709</a>)</td></tr>
+              <tr><td class="mono-cell">PHJ(q,d;r)</td><td>PHJ(1,2;2)=<b>3</b>, PHJ(2,2;2)≥<b>14</b>, PHJ(2,2;3)≥<b>42</b>, PHJ(2,2;4)≥<b>98</b>, PHJ(2,3;3)≥<b>74</b> (<code>certificates/phj/phj_certificates.json</code>)</td></tr>
             </table>
           </div>
         </div>
@@ -101,7 +101,7 @@ window.StudioRecords = (() => {
       <!-- Open Problems -->
       <div class="pane" style="margin-bottom:18px">
         <div class="pane-head">
-          <span class="pane-title">Open Problems &amp; Conjectures</span>
+          <span class="pane-title">Open Problems &amp; Conjectures (6 Companion Problems)</span>
           <span class="badge badge-violet">Research Roadmap</span>
         </div>
         <div class="pane-body">

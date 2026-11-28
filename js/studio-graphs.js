@@ -31,7 +31,7 @@ window.StudioGraphs = (() => {
       title: 'Graham–Rothschild GR(t, m, k, r) & Stone–Čech βS',
       badge: 'Master Universal Layer',
       desc: 'Every r-coloring of k-parameter words [A](N choose k) admits an m-parameter monochromatic subspace. Algebraically equivalent to minimal idempotents E(K(βS)) in the Stone–Čech compactification and minimal invariant sets in topological dynamics (Furstenberg–Weiss).',
-      formula: 'HJ(t,r) = GR(t,1,0,r)  ·  Dual Ramsey DR(k,m,r) = GR(0,m,k,r)  ·  GR_ow(t,m,0,r) ≥ m·m₀p + 1'
+      formula: 'HJ(t,r) = GR(t,1,0,r)  ·  Dual Ramsey DR(k,m,r) = GR(0,m,k,r)  ·  Lean HJBounds.gr_divisible_scales_tight'
     },
     POINT: {
       title: 'Point World — Hales–Jewett, Type Simplex & Additive Shadows',

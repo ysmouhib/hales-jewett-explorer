@@ -4,9 +4,9 @@
      B2: Subgroup m-Fold Cyclic Zippers (Z_{p,r}^{(m)}) & Mirror Folding
      B3: Decoupled Simplex Polychromatic Blow-Up (HJ(8,6) ≥ 1,745,308,218)
      B4: Frame & Sunflower Upper Bounds for HJ(3,r) (≤ 571, BigInt r=2..6)
-     B5: Asymptotic Landscapes (Weil Greedy, Sharp Fourier-L¹, Corner Covers)
-     B6: S₄×ℤ₂ Equivariant SAT Atlas & 64-Cube Resolution of T₁₄⁽⁴⁾
-     B7: Polynomial Hales–Jewett (PHJ) & Graham–Rothschild Subspaces
+     B5: Asymptotic Landscapes (Weil Greedy, Sharp Fourier-L¹ Optimality)
+     B6: S₄×ℤ₂ Equivariant SAT Atlas & 64-Cube Run on T₁₄⁽⁴⁾
+     B7: Polynomial Hales–Jewett (PHJ) & Diagonal Shadow Theorem
    ===================================================================== */
 'use strict';
 
@@ -41,8 +41,7 @@ window.StudioProofs = (() => {
     // B7 PHJ
     phjIdx: 0,
     phjN: 5,
-    phjGamma: [1, 3, 4],
-    grM: 3
+    phjGamma: [1, 3, 4]
   };
 
   const MODS = [
@@ -50,9 +49,9 @@ window.StudioProofs = (() => {
     { id: 'b2', num: 'B2', label: 'm-Fold Zippers' },
     { id: 'b3', num: 'B3', label: 'Decoupled Blow-Up' },
     { id: 'b4', num: 'B4', label: 'HJ(3,r) Frames ≤ 571' },
-    { id: 'b5', num: 'B5', label: 'Weil & Corner Covers' },
+    { id: 'b5', num: 'B5', label: 'Weil & Fourier-L¹' },
     { id: 'b6', num: 'B6', label: 'S₄×ℤ₂ & 64-Cube SAT' },
-    { id: 'b7', num: 'B7', label: 'PHJ & Graham–Rothschild' }
+    { id: 'b7', num: 'B7', label: 'PHJ & Diagonal Shadow' }
   ];
 
   function $(id) { return rootEl ? rootEl.querySelector('#' + id) : null; }
@@ -170,11 +169,10 @@ window.StudioProofs = (() => {
         const bh = rowH * 0.56;
         const barW = Math.max(8, xLog(s.n) - padL);
         const isBest = s.n === 276 || s.n === 340 || s.n === 6931;
-        const isFloor = s.n === 3300;
         const pulse = s.n === 276 ? (0.85 + 0.15 * Math.sin(clock * 4)) : 1;
 
-        g.fillStyle = s.n === 276 ? '#f0a52b' : isFloor ? '#3dd697' : i === 0 ? '#f26d6d' : '#56b4e9';
-        g.globalAlpha = isFloor ? 0.55 : pulse;
+        g.fillStyle = s.n === 276 ? '#f0a52b' : i === 0 ? '#f26d6d' : '#56b4e9';
+        g.globalAlpha = pulse;
         g.beginPath(); g.roundRect(padL, y, barW, bh, 5); g.fill();
         g.globalAlpha = 1;
 
@@ -259,9 +257,9 @@ window.StudioProofs = (() => {
         g.fillRect(x + 0.5, y, Math.max(2, bw - 1.5), bh);
       });
       g.fillStyle = '#ece8dc'; g.font = '600 11px ui-monospace, monospace'; g.textAlign = 'left';
-      g.fillText(`69 Active 4-Tuples (out of 53,145 candidates) in RD17 Certificate at n = 6,931`, padL, 20);
+      g.fillText(`${d.audit.n6931.active_tuples} Active 4-Tuples (K_tup = ${d.audit.n6931.K_tup}, K_R = ${d.audit.n6931.K_R}) in ${d.audit.n6931.certificate}`, padL, 20);
       g.fillStyle = '#9aa8b8'; g.font = '10px ui-monospace, monospace';
-      g.fillText('Color = (a₁+a₂+a₃+a₄) mod 4  ·  All 4 residue classes balanced (∑R_k = 0.0388 at n=6,931)', padL, h - 14);
+      g.fillText(`Color = (a₁+a₂+a₃+a₄) mod 4  ·  All 4 residue classes balanced (∑R_k = ${d.audit.n6931.sum_R.toFixed(4)} at n = 6,931)`, padL, h - 14);
       if (cap) cap.innerHTML = 'Highest-weight tuples mix residue classes mod 4, avoiding parity concentration across blocks.';
     }
   }
@@ -301,7 +299,10 @@ window.StudioProofs = (() => {
           <div class="pane-head"><span class="pane-title">16 Verified Zipper Certificates</span></div>
           <div class="pane-body">
             <select id="b2-sel" style="margin-bottom:10px">
-              ${HJ_DATA.zippers.map((rec, i) => `<option value="${i}" ${i === st.zipIdx ? 'selected' : ''}>(t=${rec.t}, r=${rec.r}) m=${rec.m}, p=${rec.p} → HJ ≥ ${rec.HJ_lower_bound.toLocaleString()} ${rec.status.includes('record') ? '(record)' : ''}</option>`).join('')}
+              ${HJ_DATA.zippers.map((rec, i) => {
+                const badge = rec.status === 'demonstration' ? '(demonstration)' : rec.status.includes('direct') ? '(direct)' : '(record)';
+                return `<option value="${i}" ${i === st.zipIdx ? 'selected' : ''}>(t=${rec.t}, r=${rec.r}) m=${rec.m}, p=${rec.p} → HJ ≥ ${rec.HJ_lower_bound.toLocaleString()} ${badge}</option>`;
+              }).join('')}
             </select>
             <div class="thm-box ${ver.ok ? 'good' : ''}">
               <span class="thm-label">Live In-Browser Verification</span>
@@ -634,12 +635,26 @@ window.StudioProofs = (() => {
     const xOf = n2 => padL + ((n2 - 45) / 105) * gw;
     const yOf = n3 => padT + ((80 - n3) / 60) * gh;
 
-    // Mark global minimum (85, 40)
+    // Cache and mark all 46 global minimizers achieving HJ(3,3) <= 571
+    if (!drawB4._optPairs) {
+      const pairs = [];
+      for (let a2 = 45; a2 <= 150; a2++) {
+        for (let a3 = 20; a3 <= 80; a3++) {
+          const r = HJ.frameR3Compute(a2, a3);
+          if (r.valid && r.total === 571) pairs.push([a2, a3]);
+        }
+      }
+      drawB4._optPairs = pairs;
+    }
+    drawB4._optPairs.forEach(([a2, a3]) => {
+      g.strokeStyle = 'rgba(255,255,255,0.68)'; g.lineWidth = 1.25;
+      g.beginPath(); g.arc(xOf(a2), yOf(a3), 4, 0, Math.PI * 2); g.stroke();
+    });
     const ox = xOf(85), oy = yOf(40);
-    g.strokeStyle = '#ffffff'; g.lineWidth = 2;
-    g.beginPath(); g.arc(ox, oy, 8, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 2.2;
+    g.beginPath(); g.arc(ox, oy, 8.5, 0, Math.PI * 2); g.stroke();
     g.fillStyle = '#ffffff'; g.font = '700 10px ui-monospace, monospace';
-    g.fillText('min 571 ((85,40) & 45 other pairs)', ox + 11, oy + 4);
+    g.fillText(`min 571 (${drawB4._optPairs.length} pairs, incl. (85,40))`, ox + 12, oy + 4);
 
     // Current crosshair
     const cx = xOf(st.frN2), cy = yOf(st.frN3);
@@ -651,18 +666,15 @@ window.StudioProofs = (() => {
     g.fillText('n₃', 12, h * 0.5);
   }
 
-  // ── B5: Weil Greedy, Sharp Fourier-L1 & Corner-Free Covering ─────────
+  // ── B5: Weil Greedy Primes & Sharp Fourier-L1 Optimality ───────────────
   function buildB5(body) {
-    const rows = HJ_DATA.corner_covering || [];
+    const pts = HJ_DATA.weil_table;
     body.innerHTML = `
       <div class="proof-layout">
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">Asymptotic Landscapes</span>
-            <div class="seg" id="b5-seg" style="width:290px">
-              <button data-m="fixed_r" class="${st.asMode === 'fixed_r' ? 'on' : ''}">Fixed r=2, t → ∞ (Weil)</button>
-              <button data-m="fixed_t" class="${st.asMode === 'fixed_t' ? 'on' : ''}">Fixed t, r → ∞ (Corners)</button>
-            </div>
+            <span class="pane-title">Certified Weil Greedy Primes (r = 2, t = 8..20)</span>
+            <span class="badge badge-accent">hj-vdw-reproducibility/code/verify_all.py</span>
           </div>
           <div class="pane-body">
             <div class="canvas-box"><canvas id="b5-cv" height="350"></canvas></div>
@@ -670,7 +682,7 @@ window.StudioProofs = (() => {
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">Sharp Fourier-L¹ Optimality &amp; Corner-Free Covering</span></div>
+          <div class="pane-head"><span class="pane-title">Sharp Fourier-L¹ Optimality &amp; Fixed-t Literature</span></div>
           <div class="pane-body">
             <div class="thm-box" style="margin-top:0">
               <span class="thm-label">Sharp Fourier-L¹ Optimality (arXiv:2611.22205)</span>
@@ -679,89 +691,59 @@ window.StudioProofs = (() => {
               Hence <code>(log₂ r / 2(r−1)) · (t−1) r^{t−1}</code> is the ceiling of single-step triangle-inequality Weil detectors.
             </div>
             <div class="thm-box good">
-              <span class="thm-label">Fixed-t Corner-Free Covering &amp; JLLOS Quasipolynomial Sandwich</span>
-              Covering T<sub>n</sub><sup>(t)</sup> by random translates of a corner-free subset of [0,n]<sup>t−1</sup> yields for t = 3 (Green 2021 + JLLOS 2025):<br>
-              <b>2<sup>(0.30118 − o(1))(log₂ r)²</sup> ≤ HJ<sub>sym</sub>(3, r) ≤ exp(O((log r)¹²⁰⁰))</b><br>
-              More than doubling the 3-AP vdW transfer (0.14074 (log₂ r)²), and for general t ≥ 3 giving <b>log₂ HJ<sub>sym</sub>(t, r) ≥ c<sub>t</sub> (log₂ r)<sup>⌈log₂ t⌉</sup></b>.
+              <span class="thm-label">Fixed-t Quasipolynomial Literature (Green · JLLOS · HPSSS)</span>
+              For fixed t = 3 and growing colour count r → ∞, Green (2021, <a href="https://arxiv.org/abs/2102.11702" target="_blank" rel="noopener">arXiv:2102.11702</a>) proved quasipolynomial bounds for 3-AP-free sets, JLLOS (2025, <a href="https://arxiv.org/abs/2504.07006" target="_blank" rel="noopener">arXiv:2504.07006</a>) proved quasipolynomial bounds for corner-free sets in ℤ², and HPSSS (2023, <a href="https://arxiv.org/abs/2309.06554" target="_blank" rel="noopener">arXiv:2309.06554</a>) links corner-free sets to symmetric Hales–Jewett (<code>HJ<sub>sym</sub>(t, r)</code>). Deriving certified explicit constants along this route remains future work.
             </div>
             <table class="stats">
-              <tr><th>t</th><th>s = ⌈log₂ t⌉</th><th>Baseline Coeff</th><th>Simplex Corner</th><th>Gain</th></tr>
-              ${rows.map(row => `<tr><td>t=${row.t}</td><td>s=${row.s}</td><td>${(row.vdw_coeff ?? row.bernoulli_coeff).toFixed(5)}</td><td><b>${(row.hj_coeff ?? row.coeff).toFixed(5)}</b></td><td class="ok"><b>${row.gain.toFixed(2)}×</b></td></tr>`).join('')}
+              <tr><th>Alphabet t</th><th>Sharp Weil Prime p</th><th>Asymptotic Ceiling (t−1)·2^{t−2}</th><th>Ratio p / Ceiling</th></tr>
+              ${pts.map(row => {
+                const ceil = (row.t - 1) * Math.pow(2, row.t - 2);
+                return `<tr><td>t = ${row.t}</td><td><b>${row.sharp.toLocaleString()}</b></td><td>${ceil.toLocaleString()}</td><td class="ok">${(row.sharp / ceil).toFixed(3)}</td></tr>`;
+              }).join('')}
             </table>
           </div>
         </div>
       </div>
     `;
-    body.querySelectorAll('#b5-seg button').forEach(b => {
-      b.onclick = () => { st.asMode = b.dataset.m; buildB5(body); };
-    });
   }
 
   function drawB5() {
     const cv = $('b5-cv'); if (!cv) return;
     const { g, w, h } = fitCanvas(cv, 350);
-    const padL = 58, padR = 24, padT = 30, padB = 38;
+    const padL = 58, padR = 24, padT = 36, padB = 38;
     const cap = $('b5-cap');
-
-    if (st.asMode === 'fixed_r') {
-      // Compare Original Weil vs Sharpened Binomial Weil Primes (log2 p vs t = 8..20)
-      const pts = HJ_DATA.weil_table;
-      const X = t => padL + ((t - 7) / 14) * (w - padL - padR);
-      const Y = v => h - padB - ((Math.log2(v) - 6) / 18) * (h - padT - padB);
-      g.strokeStyle = 'rgba(148,178,212,0.18)'; g.lineWidth = 1;
-      for (let p = 8; p <= 22; p += 2) {
-        const y = h - padB - ((p - 6) / 18) * (h - padT - padB);
-        g.beginPath(); g.moveTo(padL, y); g.lineTo(w - padR, y); g.stroke();
-        g.fillStyle = '#788699'; g.font = '10px ui-monospace, monospace'; g.textAlign = 'right';
-        g.fillText(`2^${p}`, padL - 6, y + 3);
-      }
-      const drawSeries = (getV, color, label) => {
-        g.strokeStyle = color; g.lineWidth = 2.6;
-        g.beginPath();
-        pts.forEach((pt, i) => { const x = X(pt.t), y = Y(getV(pt)); i ? g.lineTo(x, y) : g.moveTo(x, y); });
-        g.stroke();
-        pts.forEach(pt => {
-          const x = X(pt.t), y = Y(getV(pt));
-          g.beginPath(); g.arc(x, y, 4.5, 0, Math.PI * 2); g.fillStyle = color; g.fill();
-        });
-      };
-      drawSeries(p => p.orig, '#56b4e9');
-      drawSeries(p => p.sharp, '#3dd697');
-      drawSeries(p => (p.t - 1) * Math.pow(2, p.t - 2), '#f0a52b');
-      pts.forEach(pt => {
-        g.fillStyle = '#9aa8b8'; g.font = '10px ui-monospace, monospace'; g.textAlign = 'center';
-        g.fillText('t=' + pt.t, X(pt.t), h - 14);
-      });
-      g.font = '600 11px ui-monospace, monospace'; g.textAlign = 'left';
-      g.fillStyle = '#f0a52b'; g.fillText('— Asymptotic Weil Ceiling (t−1)·2^{t−2}', padL + 10, 22);
-      g.fillStyle = '#3dd697'; g.fillText('— Sharpened Binomial Weil Primes (1.09×–1.66× larger)', padL + 10, 38);
-      g.fillStyle = '#56b4e9'; g.fillText('— Original Majorized Weil Primes', padL + 10, 54);
-      if (cap) cap.innerHTML = 'Exact binomial sums increase certified greedy primes at r=2 from <code>167…3,170,281</code> up to <b>277…3,454,967</b> (t=8..20).';
-    } else {
-      // Bar chart: Corner-Free Simplex Covering Gain over vdW Transfer across t=3..9
-      const rows = HJ_DATA.corner_covering || [];
-      const bw = (w - padL - padR) / Math.max(1, rows.length);
-      const maxY = 4.5;
-      const Y = v => h - padB - (v / maxY) * (h - padT - padB);
-      g.strokeStyle = '#56b4e9'; g.setLineDash([5, 4]);
-      g.beginPath(); g.moveTo(padL, Y(1)); g.lineTo(w - padR, Y(1)); g.stroke();
-      g.setLineDash([]);
-      rows.forEach((row, i) => {
-        const x = padL + i * bw + 8;
-        const wBar = Math.max(10, bw * 0.34);
-        const yB = Y(1.0), yE = Y(row.gain);
-        g.fillStyle = '#56b4e9'; g.fillRect(x, yB, wBar, h - padB - yB);
-        g.fillStyle = '#3dd697'; g.fillRect(x + wBar + 4, yE, wBar, h - padB - yE);
-        g.fillStyle = '#ece8dc'; g.font = '600 10px ui-monospace, monospace'; g.textAlign = 'center';
-        g.fillText(`t=${row.t} (s=${row.s})`, x + wBar + 2, h - 14);
-        g.fillStyle = '#3dd697';
-        g.fillText(`${row.gain.toFixed(2)}×`, x + wBar + 2, yE - 6);
-      });
-      g.font = '600 11px ui-monospace, monospace'; g.textAlign = 'left';
-      g.fillStyle = '#3dd697'; g.fillText('■ Direct Simplex Corner-Free Covering Multiplier (log₂ r)^s', padL + 8, 22);
-      g.fillStyle = '#56b4e9'; g.fillText('■ 1D Van der Waerden / Behrend Transfer Baseline (1.00×)', padL + 8, 38);
-      if (cap) cap.innerHTML = 'At t = 3, Green (2021) + JLLOS (2025) give corner-free / quasipolynomial bounds for <b>HJ<sub>sym</sub>(3,r)</b>.';
+    const pts = HJ_DATA.weil_table;
+    const X = t => padL + ((t - 7) / 14) * (w - padL - padR);
+    const Y = v => h - padB - ((Math.log2(v) - 6) / 18) * (h - padT - padB);
+    g.strokeStyle = 'rgba(148,178,212,0.18)'; g.lineWidth = 1;
+    for (let p = 8; p <= 22; p += 2) {
+      const y = h - padB - ((p - 6) / 18) * (h - padT - padB);
+      g.beginPath(); g.moveTo(padL, y); g.lineTo(w - padR, y); g.stroke();
+      g.fillStyle = '#788699'; g.font = '10px ui-monospace, monospace'; g.textAlign = 'right';
+      g.fillText(`2^${p}`, padL - 6, y + 3);
     }
+    const drawSeries = (getV, color) => {
+      g.strokeStyle = color; g.lineWidth = 2.6;
+      g.beginPath();
+      pts.forEach((pt, i) => { const x = X(pt.t), y = Y(getV(pt)); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+      g.stroke();
+      pts.forEach(pt => {
+        const x = X(pt.t), y = Y(getV(pt));
+        g.beginPath(); g.arc(x, y, 4.5, 0, Math.PI * 2); g.fillStyle = color; g.fill();
+      });
+    };
+    drawSeries(p => p.sharp, '#3dd697');
+    drawSeries(p => (p.t - 1) * Math.pow(2, p.t - 2), '#f0a52b');
+    pts.forEach(pt => {
+      g.fillStyle = '#9aa8b8'; g.font = '10px ui-monospace, monospace'; g.textAlign = 'center';
+      g.fillText('t=' + pt.t, X(pt.t), h - 14);
+      g.fillStyle = '#3dd697';
+      g.fillText(pt.sharp.toLocaleString(), X(pt.t), Y(pt.sharp) + 16);
+    });
+    g.font = '600 11px ui-monospace, monospace'; g.textAlign = 'left';
+    g.fillStyle = '#f0a52b'; g.fillText('— Asymptotic Weil Ceiling (t−1)·2^{t−2}', padL + 10, 22);
+    g.fillStyle = '#3dd697'; g.fillText('— Certified Binomial Weil Primes (code/verify_all.py)', padL + 10, 38);
+    if (cap) cap.innerHTML = 'Certified greedy primes verified for <code>HJ_ow(t, 2)</code> across t = 8..20 (<b>277 … 3,454,967</b>) in <code>code/verify_all.py</code>.';
   }
 
   // ── B6: S4 x Z2 Equivariant SAT Atlas & 64-Cube Conquest ─────────────
@@ -771,33 +753,33 @@ window.StudioProofs = (() => {
       <div class="proof-layout">
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">T₁₄⁽⁴⁾ Pure C₄-Flip: 64-Cube Parallel Conquest (192.43s)</span>
-            <span class="badge badge-bad">64 / 64 CUBES UNSAT</span>
+            <span class="pane-title">T₁₄⁽⁴⁾ Pure C₄-Flip: 64/64 Cubes UNSAT (CaDiCaL 1.9.5, no DRUP trace)</span>
+            <span class="badge badge-bad">64 / 64 CUBES UNSAT (NO TRACE)</span>
           </div>
           <div class="pane-body">
             <div class="canvas-box"><canvas id="b6-cv" height="320"></canvas></div>
             <div class="info-line">
-              <b>Resolution of Open Timeout:</b> T₁₄⁽⁴⁾ (680 cells, 172 orbits, 1,190 clauses) split into <b>2⁶ = 64 cubes</b> on the 6 highest-degree orbits across <b>16 parallel CaDiCaL 1.9.5 threads</b> (plus triple-solver verification with CryptoMiniSat 5.18 &amp; CaDiCaL 3.0.0).<br>
-              <b>Wall-clock:</b> ${cu.wall_clock_seconds}s · <b>CPU:</b> ${cu.total_cpu_seconds}s · <b>Cube range:</b> ${cu.min_cube_seconds}s – ${cu.max_cube_seconds}s · <b>Reach: HJ<sub>C₄-flip</sub>(4,2) ≥ 14 (Lean), ≤ 14 (SAT, no proof trace).</b>
+              <b>64-Cube Run:</b> T₁₄⁽⁴⁾ (680 cells, 172 orbits, 1,190 clauses) split into <b>2⁶ = 64 cubes</b> on the 6 highest-degree orbits across <b>16 parallel CaDiCaL 1.9.5 threads</b> (no archived DRUP/LRAT proof trace).<br>
+              <b>Wall-clock:</b> ${cu.wall_clock_seconds}s · <b>CPU:</b> ${cu.total_cpu_seconds}s · <b>Cube range:</b> ${cu.min_cube_seconds}s – ${cu.max_cube_seconds}s · <b>Reach: HJ<sub>C₄-flip</sub>(4,2) ≥ 14 (Lean), ≤ 14 (SAT, no trace).</b>
             </div>
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">Complete S₄ × ℤ₂ Subgroup Lattice on T₁₃, T₁₄, T₁₅</span></div>
+          <div class="pane-head"><span class="pane-title">Verified S₄ × ℤ₂ Subgroup Lattice on T₁₃, T₁₄, T₁₅</span></div>
           <div class="pane-body" style="max-height:430px;overflow:auto">
             <table class="master">
               <tr><th>Subgroup (G, ϕ)</th><th>T₁₃⁽⁴⁾</th><th>T₁₄⁽⁴⁾</th><th>T₁₅⁽⁴⁾</th></tr>
               ${HJ_DATA.equivariant_atlas.map(row => `
                 <tr>
                   <td><b>${row.group}</b><br><span class="field-note">${row.action}</span></td>
-                  <td><span class="sat-cell sat-${row.n13.status}">${row.n13.status}</span></td>
-                  <td><span class="sat-cell sat-${row.n14.status}">${row.n14.status}</span></td>
-                  <td><span class="sat-cell sat-${row.n15.status}">${row.n15.status}</span></td>
+                  <td title="${row.n13.note}"><span class="sat-cell sat-${row.n13.status}">${row.n13.status}</span></td>
+                  <td title="${row.n14.note}"><span class="sat-cell sat-${row.n14.status}">${row.n14.status}</span></td>
+                  <td title="${row.n15.note}"><span class="sat-cell sat-${row.n15.status}">${row.n15.status}</span></td>
                 </tr>
               `).join('')}
             </table>
             <div class="info-line" style="margin-top:10px">
-              <b>Solver Benchmark Note:</b> Permutation/flip symmetry checks are cataloged in <code>hj-vdw-reproducibility/docs/RESULTS_AND_TABLES.md</code>; <code>t22rot_independent.cnf</code> remains an open SAT benchmark without a checked proof trace.
+              <b>Scope &amp; Benchmark Note:</b> Statuses match <code>hj-vdw-reproducibility/docs/RESULTS_AND_TABLES.md</code> and Lean 4 <code>EquivariantSAT</code>. Non-transitive colour-preserving subgroups (<code>V₄′-inv</code>, <code>C₃-inv</code>, <code>S₃-inv</code>, <code>C₂ˢ-inv</code>) are omitted: no archived certificates exist in <code>hj-vdw-reproducibility</code>. <code>t22rot_independent.cnf</code> remains an open SAT benchmark without a checked proof trace.
             </div>
           </div>
         </div>
@@ -855,7 +837,7 @@ window.StudioProofs = (() => {
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">Cyclic d-th Power PHJ Verifier &amp; GR Multiplier</span></div>
+          <div class="pane-head"><span class="pane-title">Cyclic d-th Power &amp; Interval PHJ Verifier</span></div>
           <div class="pane-body">
             <select id="b7-sel" style="margin-bottom:10px">
               ${HJ_DATA.phj.cyclic.map((c, i) => `<option value="${i}" ${i === st.phjIdx ? 'selected' : ''}>${c.claim}</option>`).join('')}
@@ -866,15 +848,10 @@ window.StudioProofs = (() => {
               Modulus P = ${cert.P}, degree d = ${cert.d}, r = ${cert.r} colors, S = {${cert.S.join(', ')}}<br>
               d-th power subgroup |H<sub>${cert.d}</sub>| = <b>${ver.subgroupSize}</b> (checked ${ver.checked.toLocaleString()} homothets) → <b>${ver.bad} mono ✓</b> · LB = <b>${ver.lowerBound}</b>
             </div>
-            <div class="thm-box violet">
-              <span class="thm-label">Graham–Rothschild Linear-in-m Multiplier</span>
-              Under Condition (Z<sub>p,r</sub><sup>(m₀)</sup>): <b>GR<sub>ow</sub>(t, m, 0, r) ≥ m · m₀ p + 1</b>.<br>
-              <div class="slider-row" style="margin-top:8px">
-                <span class="nm">m</span>
-                <input type="range" id="b7-grm" min="1" max="10" value="${st.grM}">
-                <span class="val" id="b7-vgrm">${st.grM}</span>
-              </div>
-              <div class="mono" id="b7-grval" style="margin-top:6px;font-size:.76rem"></div>
+            <div class="thm-box" style="margin-top:10px">
+              <span class="thm-label">Interval &amp; Exact PHJ Certificates (phj_certificates.json)</span>
+              ${HJ_DATA.phj.interval.map(iv => `<b>${iv.claim}</b> (|S|=${iv.S.length}, d=${iv.d}, r=${iv.r})`).join(' · ')}<br>
+              Exact separation: <b>${HJ_DATA.phj.exact[0].claim}</b> — N = 2 parity witness vs. N = 3 odd 7-cycle obstruction (verified in <code>hj-vdw-reproducibility</code>).
             </div>
           </div>
         </div>
@@ -889,12 +866,6 @@ window.StudioProofs = (() => {
       };
     });
     $('b7-sel').onchange = e => { st.phjIdx = +e.target.value; buildB7(body); };
-    const updGR = () => {
-      const m = st.grM;
-      $('b7-grval').innerHTML = `At subspace dim m = <b>${m}</b>: GR(4,${m},0,5) ≥ <b>${(1555 * m + 1).toLocaleString()}</b> · GR(4,${m},0,6) ≥ <b>${(3837 * m + 1).toLocaleString()}</b> · GR(5,${m},0,6) ≥ <b>${(39014 * m + 1).toLocaleString()}</b>`;
-    };
-    $('b7-grm').oninput = e => { st.grM = +e.target.value; $('b7-vgrm').textContent = st.grM; updGR(); };
-    updGR();
   }
 
   function drawB7() {

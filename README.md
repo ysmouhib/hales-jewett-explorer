@@ -44,20 +44,20 @@ Switch cleanly between **Initiation Mode** (intuition-first guidance, playable p
    - Animate $120^\circ$ rotational equivariance, sweep corner scales $k$, or **click any cell to mutate it** and highlight monochromatic corner triangles.
 
 4. **Animated Proofs (`#proofs`)** — Seven interactive proof visualizations:
-   - **B1: $\mathrm{HJ}(4,2) \le 276$ & $6{,}931$** — Descent over Lavrov ($10^{11}$) via Simplex-Reweighted Nonparametric RL+TVMD ($\le 276$), Chevalley-10 Pure JSON ($\le 340$), and Multinomial SOS Quartic $Q_0$ + Halo10b ($\le 6{,}931$).
+   - **B1: $\mathrm{HJ}(4,2) \le 276$ & $6{,}931$** — Full 12-stage descent from Lavrov ($10^{11}$) through Multinomial exact LP ($20{,}500$), Halo10b + SOS Quartic $Q_0/Q_1$ ($6{,}931$), down to Simplex-Reweighted Nonparametric ($\le 276$) and Chevalley-10 Pure JSON ($\le 340$).
    - **B2: Subgroup $m$-Fold Cyclic Zippers ($\mathrm{Z}_{p,r}^{(m)}$)** — Live $\mathbb{F}_p \times \mathbb{Z}_m$ wheel animator + Central-Symmetry Mirror Folding across all 16 verified certificates ($\mathrm{HJ}(4,5) \ge 1{,}556$, $\mathrm{HJ}(4,6) \ge 3{,}838$, $\mathrm{HJ}(5,6) \ge 39{,}015$).
    - **B3: Decoupled Simplex Polychromatic Blow-Up** — Visual proof of $\pi_q : T_n^{(t)} \to T_{\lfloor n/q\rfloor}^{(t)}$ + 10 blow-up lower bounds up to $\mathrm{HJ}(8,6) \ge 1{,}745{,}308{,}218$ + live verifier for all 4 power-residue polychromatic blocks.
-   - **B4: Frame-Disjointness & Sunflower Upper Bounds for $\mathrm{HJ}(3,r)$** — Interactive $(n_2, n_3)$ heatmap showing optimal triples (e.g. $(446,85,40) \implies \mathrm{HJ}(3,3) \le 571$) + Part II Sunflower Diagonal Witnesses + exact `BigInt` verifier for $r=2\dots 6$ up to $2.58 \times 10^{43}$.
-   - **B5: Weil Greedy, Sharp Fourier-$L^1$ Optimality & Corner-Free Covering** — Sharpened binomial Weil primes, sharp $\operatorname{SNR}(P) \le ((M-2)2^{M-1}+1)^{-1}$ ceiling, and fixed-$t$ Green + JLLOS bounds.
-   - **B6: $S_4 \times \mathbb{Z}_2$ Equivariant SAT Atlas & 64-Cube Verification** — Subgroup table on $T_{13,14,15}^{(4)}$ + animated 64-cube sweep ($\mathrm{HJ}_{C_4\text{-flip}}(4,2) \ge 14$ Lean Tier 1, $\le 14$ SAT without DRUP proof trace).
-   - **B7: Polynomial Hales–Jewett & Graham–Rothschild** — Interactive Diagonal Shadow ($\gamma^2 \cap \Delta = \gamma$), live cyclic $H_d$ subgroup verifier ($\mathrm{PHJ}(2,2;3)\ge 42$, $\mathrm{PHJ}(2,2;4)\ge 98$, $\mathrm{PHJ}(2,3;3)\ge 74$), and linear-in-$m$ GR multiplier.
+   - **B4: Frame-Disjointness & Sunflower Upper Bounds for $\mathrm{HJ}(3,r)$** — Interactive $(n_2, n_3)$ heatmap showing all 46 minimizers attaining $\mathrm{HJ}(3,3) \le 571$ (including $(446,85,40)$) + Part II Sunflower Diagonal Witnesses + exact `BigInt` verifier for $r=2\dots 6$ up to $2.58 \times 10^{43}$.
+   - **B5: Weil Greedy & Sharp Fourier-$L^1$ Optimality** — Sharpened binomial Weil primes ($t=8\dots 20$ from `verify_all.py`), sharp $\operatorname{SNR}(P) \le ((M-2)2^{M-1}+1)^{-1}$ ceiling, and literature pointers (Green 2021, JLLOS 2025, HPSSS 2023).
+   - **B6: $S_4 \times \mathbb{Z}_2$ Equivariant SAT Atlas & 64-Cube Run** — Repository-backed $S_4 \times \mathbb{Z}_2$ subgroup table on $T_{13,14,15}^{(4)}$ (with unarchived non-transitive invariant subgroups omitted) + animated 64-cube sweep ($\mathrm{HJ}_{C_4\text{-flip}}(4,2) \ge 14$ Lean Tier 1, $\le 14$ CaDiCaL 1.9.5 UNSAT without DRUP trace).
+   - **B7: Polynomial Hales–Jewett & Diagonal Shadow** — Interactive Diagonal Shadow ($\gamma^2 \cap \Delta = \gamma$), live cyclic $H_d$ subgroup verifier ($\mathrm{PHJ}(2,2;3)\ge 42$, $\mathrm{PHJ}(2,2;4)\ge 98$, $\mathrm{PHJ}(2,3;3)\ge 74$), and interval/exact PHJ bounds ($\mathrm{PHJ}(1,2;2)=3$, $\mathrm{PHJ}(2,2;2)\ge 14$).
 
 5. **Forcing Graphs & Two Worlds (`#graphs`)** — Live synced with Cube Lab:
    - Line intersection graph $G([t]^n)$ with **Intrinsic 4-Clique-Coherence** non-pencil 2-parameter plane triangle inspector.
    - Corner hypergraph $\mathcal{C}_n^{(t)}$ with clean cell-rainbow $K_{t+1}$ toggle and live LLL bound.
    - Interactive **Two Worlds (Point vs. Edge Shadows) & Rado–Deuber Join** architectural map + live Paley $P(17)$ verifier proving $R(4,4)=18$.
 
-6. **Records & Vault (`#records`)** — Filterable Master Bounds Table, Related Ramsey tables, Open Problems, BibTeX export, Python/Lean 4 reproducibility commands, and GitHub Issues link.
+6. **Records & Vault (`#records`)** — Filterable Master Bounds Table, Related Ramsey tables, the 6 Open Problems matching the companion preprint, BibTeX export, Python/Lean 4 reproducibility commands, and GitHub Issues link.
 
 ---
 
