@@ -2,7 +2,7 @@
 
 **An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to work by **Y. Mouhib (ETH Zürich)** and collaborators ([arXiv:2606.22155](https://arxiv.org/abs/2606.22155), [arXiv:2607.02226](https://arxiv.org/abs/2607.02226), [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), and Lean 4.35.0 [`HJBounds`](https://github.com/ysmouhib/hj-vdw-reproducibility)).
 
-Live site: **https://ysmouhib.github.io/hales-jewett-explorer/**
+Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io/hales-jewett-explorer/)
 
 [![CI](https://github.com/ysmouhib/hales-jewett-explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/ysmouhib/hales-jewett-explorer/actions/workflows/ci.yml)
 [![Live demo](https://img.shields.io/badge/live%20demo-ysmouhib.github.io-1f6feb)](https://ysmouhib.github.io/hales-jewett-explorer/)

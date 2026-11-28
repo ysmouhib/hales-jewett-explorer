@@ -89,7 +89,7 @@ def weight_functional(omega, tp) -> int:
 
 
 # ----------------------------------------------------------------------
-# lines — the four families of Chapter 6
+# lines — combinatorial, unit-cyclic, geometric, and cyclic families
 # ----------------------------------------------------------------------
 
 @dataclass
@@ -230,7 +230,7 @@ FAMILIES = {
 def lines(t: int, n: int, family: str = 'comb', K: int | None = None,
           q: int | None = None):
     """Lines of the family, optionally restricted:
-       K — bracket L^[K]: at most K active coordinates (Chapter 4);
+       K — bracket L^[K]: at most K active coordinates;
        q — interval L^(q): active set a union of ≤ q subintervals."""
     ls = FAMILIES[family](t, n)
     if K is not None:
@@ -340,7 +340,7 @@ def is_line_free(colouring, t, n, family='comb', K=None, q=None) -> bool:
 
 
 # ----------------------------------------------------------------------
-# the simplex reduction (Chapter 3)
+# the simplex reduction (arXiv:2606.22155)
 # ----------------------------------------------------------------------
 
 def corner_tuples(t: int, n: int, K: int | None = None):
@@ -372,7 +372,7 @@ def monochromatic_corners(descent: dict, t, n, K=None):
 
 
 # ----------------------------------------------------------------------
-# exact counting by backtracking (census tools, Appendix A.4)
+# exact counting by backtracking (arXiv:2606.22155 census tools)
 # ----------------------------------------------------------------------
 
 def count_line_free_colourings(t, n, r, family='comb', K=None, q=None,
@@ -526,7 +526,7 @@ def count_line_free_symmetric(t, n, r, K=None, node_budget=50_000_000):
 
 
 # ----------------------------------------------------------------------
-# coordinate symmetry classification (Table A.5)
+# coordinate symmetry classification (arXiv:2606.22155 census)
 # ----------------------------------------------------------------------
 
 def _permutations(n):
@@ -536,7 +536,7 @@ def _permutations(n):
 
 def stabilizer_class(colouring, t, n) -> str:
     """Stabilizer of the colouring in the coordinate group S_n, named as
-    in Table A.5 (n = 3): 'S3' (symmetric), 'C3' (cyclic), 'C2'
+    in the arXiv:2606.22155 census (n = 3): 'S3' (symmetric), 'C3' (cyclic), 'C2'
     (block-symmetric, one transposition), '1' (asymmetric).  For n ≤ 2
     returns 'S{n}' or '1'."""
     W = words(t, n)
@@ -710,7 +710,7 @@ def frame_recursion_check(blocks: list[int]) -> dict:
 
 
 def verify_phj_cyclic(P: int, d: int, r: int, S, f_str: str, empty=None) -> dict:
-    """Verify Polynomial Hales-Jewett cyclic d-th power subgroup certificate."""
+    """Verify Polynomial Hales–Jewett cyclic d-th power subgroup certificate."""
     Hd = sorted({pow(m, d, P) for m in range(1, P)})
     f = [int(ch) for ch in f_str]
     bad = 0
