@@ -101,7 +101,7 @@ window.StudioRecords = (() => {
       <!-- Open Problems -->
       <div class="pane" style="margin-bottom:18px">
         <div class="pane-head">
-          <span class="pane-title">Open Problems &amp; Conjectures (6 Companion Problems)</span>
+          <span class="pane-title">Open Problems &amp; Structural Conjectures (${HJ_DATA.open_problems.length} Problems)</span>
           <span class="badge badge-violet">Research Roadmap</span>
         </div>
         <div class="pane-body">
@@ -114,7 +114,7 @@ window.StudioRecords = (() => {
         <div class="pane">
           <div class="pane-head"><span class="pane-title">Standalone Python &amp; Lean 4.35.0 Verification</span></div>
           <div class="pane-body">
-            <p class="field-note" style="margin-top:0;font-size:.78rem;color:var(--ink-2)">Dependency-free Python mirrors core combinatorics (<code>python/hj.py</code>). In <a href="https://github.com/ysmouhib/hj-vdw-reproducibility" target="_blank" rel="noopener">hj-vdw-reproducibility</a>, <b>Lean 4.35.0</b> (<code>HJBounds</code>) verifies core identities and bounds across two tiers: <b>Tier 1</b> (9 modules, 0 <code>sorry</code>, 0 <code>native_decide</code>, including <code>SOSQuartic</code>, <code>SimplexReweight</code>, <code>SpectralBridge</code>, and integer frame recursion + <code>top_block_pigeonhole</code> in <code>HJ3rRecursion</code>) and <b>Tier 2</b> (<code>AlgebraicCertificates</code>, using <code>native_decide</code> on zippers and blocks). Paper-proof reductions (<code>[4]ⁿ</code> simplex-reweight hypotheses, checked numerically on <code>[4]⁶</code> by <code>verify_simplex_identities_4_6.py</code>; combinatorial frame-forcing criterion), dense float64 + Gershgorin matrix audits, and SAT checks without archived DRUP proofs (<code>T₁₄⁽⁴⁾</code> C₄-flip) are documented with explicit scope boundaries.</p>
+            <p class="field-note" style="margin-top:0;font-size:.78rem;color:var(--ink-2)">Dependency-free Python mirrors core combinatorics (<code>python/hj.py</code>). In <a href="https://github.com/ysmouhib/hj-vdw-reproducibility" target="_blank" rel="noopener">hj-vdw-reproducibility</a>, <b>Lean 4.35.0</b> (<code>HJBounds</code>) verifies core identities and bounds across two tiers: <b>Tier 1</b> (12 modules, 0 <code>sorry</code>, 0 <code>native_decide</code>, including <code>SymmetricT2Parity</code> for <code>κ_sym(4,2) ≤ 19</code>, <code>ExactFejerKappaAll</code> for <code>κ_all(4,2) ≤ 45</code> &amp; <code>HJ(4,2) ≤ 10,950</code>, <code>HarmonicGapFrame</code> for <code>κ_all(3,3) ≤ 464</code>, <code>SOSQuartic</code>, <code>SimplexReweight</code>, <code>SpectralBridge</code>, and <code>HJ3rRecursion</code>) and <b>Tier 2</b> (<code>AlgebraicCertificates</code>, using <code>native_decide</code> on zippers and blocks). Paper-proof reductions, dense float64 + Gershgorin matrix audits (<code>HJ(4,2) ≤ 220</code>, <code>HJ_sym(4,2) ≤ 49</code>), and SAT checks without archived DRUP proofs (<code>T₁₄⁽⁴⁾</code> C₄-flip and <code>κ_sym(3,3) ≤ 190</code>) are documented with explicit scope boundaries.</p>
             <pre><code># Run full Python verification battery
 python3 python/test_hj.py
 

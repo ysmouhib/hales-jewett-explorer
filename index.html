@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Hales–Jewett Explorer v2.1 · Research &amp; Initiation Studio</title>
-  <meta name="description" content="Interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and verified bounds (HJ(4,2) ≤ 276 &amp; 6,931, HJ(3,3) ∈ [22, 571], m-fold cyclic zippers, decoupled simplex blow-ups, Lean 4 verified).">
+  <meta name="description" content="Interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and verified bounds (HJ(4,2) ≤ 220, HJ_sym(4,2) ≤ 49, HJ(3,3) ∈ [22, 571], κ_sym(4,2) ≤ 19, κ_all(4,2) ≤ 45, m-fold cyclic zippers, decoupled simplex blow-ups, Lean 4 verified).">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="The Hales–Jewett Explorer v2.1">
-  <meta property="og:description" content="Explore 3D hypercubes, inspect bounds (HJ(4,2) ≤ 276 &amp; 6,931, HJ(3,3) ≤ 571, HJ(8,6) ≥ 1,745,308,218), verify record simplices up to 877,975 corners, or learn Ramsey theory from scratch.">
+  <meta property="og:title" content="The Hales–Jewett Explorer v2.2">
+  <meta property="og:description" content="Explore 3D hypercubes, inspect bounds (HJ(4,2) ≤ 220, HJ_sym(4,2) ≤ 49, HJ(3,3) ≤ 571, HJ(8,6) ≥ 1,745,308,218), verify record simplices up to 877,975 corners, or learn Ramsey theory from scratch.">
   <meta property="og:url" content="https://ysmouhib.github.io/hales-jewett-explorer/">
   <meta property="og:image" content="https://ysmouhib.github.io/hales-jewett-explorer/hj-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,11 +70,11 @@
     <div class="hero-strip-inner">
       <div class="hero-metrics" role="region" aria-label="Current bounds">
         <span class="eyebrow" style="margin:0 4px 0 0;white-space:nowrap">Current bounds</span>
-        <button class="metric-pill gold" data-jump-tab="proofs" data-jump-sub="b1" title="Inspect HJ(4,2) ≤ 276 (simplex-reweighted) and ≤ 6,931 (multinomial)">
-          <span class="dot-live"></span> 14 ≤ HJ(4,2) ≤ <b>276</b> (340 / 6,931)
+        <button class="metric-pill gold" data-jump-tab="proofs" data-jump-sub="b1" title="Inspect HJ(4,2) ≤ 220 (Dirichlet SDP), HJ_sym(4,2) ≤ 49 (T₂⁽⁴⁾ SDP), and 10,688 (Exact ℚ)">
+          <span class="dot-live"></span> 14 ≤ HJ(4,2) ≤ <b>220</b> (HJ<sub>sym</sub> ≤ <b>49</b>)
         </button>
-        <button class="metric-pill" data-jump-tab="simplex" data-jump-sub="T21_33" title="Inspect T₂₁⁽³⁾ and HJ(3,3) ≤ 571">
-          <span class="dot-live"></span> 22 ≤ HJ(3,3) ≤ <b>571</b>
+        <button class="metric-pill" data-jump-tab="simplex" data-jump-sub="T21_33" title="Inspect T₂₁⁽³⁾, HJ(3,3) ≤ 571, κ_all ≤ 464, κ_sym ≤ 190">
+          <span class="dot-live"></span> 22 ≤ HJ(3,3) ≤ <b>571</b> (κ<sub>sym</sub> ≤ 190)
         </button>
         <button class="metric-pill violet" data-jump-tab="proofs" data-jump-sub="b3" title="Inspect decoupled simplex blow-up">
           <span class="dot-live"></span> HJ(8,6) ≥ <b>1,745,308,218</b>

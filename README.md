@@ -44,7 +44,7 @@ Switch cleanly between **Initiation Mode** (intuition-first guidance, playable p
    - Animate $120^\circ$ rotational equivariance, sweep corner scales $k$, or **click any cell to mutate it** and highlight monochromatic corner triangles.
 
 4. **Animated Proofs (`#proofs`)** — Seven interactive proof visualizations:
-   - **B1: $\mathrm{HJ}(4,2) \le 276$ & $6{,}931$** — Full 12-stage descent from Lavrov ($10^{11}$) through Multinomial exact LP ($20{,}500$), Halo10b + SOS Quartic $Q_0/Q_1$ ($6{,}931$), down to Simplex-Reweighted Nonparametric ($\le 276$) and Chevalley-10 Pure JSON ($\le 340$).
+   - **B1: $\mathrm{HJ}(4,2) \le 220$ & $\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 49$** — Full 15-stage descent from Lavrov ($10^{11}$) through exact zero-float rational Fejér ($10{,}688$; Lean kernel $\le 10{,}950$), Multinomial SOS $Q_0/Q_1$ ($6{,}931$), Simplex-Reweighted ($276$), down to Dirichlet Pooling-Cap + Per-Slice SDP ($\le 220$) and $T_2^{(4)}$ 5-corner parity SDP ($\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 49$, $\kappa_{\mathrm{sym}}(4,2) \le 19$, $\kappa_{\mathrm{all}}(4,2) \le 45$).
    - **B2: Subgroup $m$-Fold Cyclic Zippers ($\mathrm{Z}_{p,r}^{(m)}$ & Condition G)** — Live $\mathbb{F}_p \times \mathbb{Z}_m$ wheel animator + Central-Symmetry Mirror Folding across all 16 verified certificates ($\mathrm{HJ}(4,5) \ge 1{,}556$, $\mathrm{HJ}(4,6) \ge 3{,}838$; $\mathrm{HJ}_{\mathrm{ow}}(5,6) \ge 39{,}015$, superseded by $107{,}236$).
    - **B3: Decoupled Simplex Polychromatic Blow-Up** — Visual proof of $\pi_q : T_n^{(t)} \to T_{\lfloor n/q\rfloor}^{(t)}$ + verified blow-up lower bounds ($\mathrm{HJ}(3,6) \ge 162$, $\mathrm{HJ}(7,6) \ge 90{,}830{,}418$, $\mathrm{HJ}(8,6) \ge 1{,}745{,}308{,}218$, and $9 \le t \le 18$ up to $\mathrm{HJ}(18,6) \ge 3.51 \times 10^{18}$) + live verifier for all 4 power-residue polychromatic blocks.
    - **B4: Frame-Disjointness & Sunflower Upper Bounds for $\mathrm{HJ}(3,r)$** — Interactive $(n_2, n_3)$ heatmap showing all 46 minimizers attaining $\mathrm{HJ}(3,3) \le 571$ (including $(446,85,40)$) + sharp asymptotic $\mathrm{HJ}(3,r) \le (1+r^{-2})\Pi_r < r^{2^r}$ ($\mathrm{HJ}(3,r)^{2^{-r}} \le r - 1 - 1/r - 3/r^2 - 14/r^3 + O(r^{-4})$) + exact `BigInt` verifier for $r=2\dots 6$ up to $2.58 \times 10^{43}$.
@@ -57,7 +57,7 @@ Switch cleanly between **Initiation Mode** (intuition-first guidance, playable p
    - Corner hypergraph $\mathcal{C}_n^{(t)}$ with clean cell-rainbow $K_{t+1}$ toggle and live LLL bound.
    - Interactive **Two Worlds (Point vs. Edge Shadows) & Rado–Deuber Join** architectural map + live Paley $P(17)$ verifier proving $R(4,4)=18$.
 
-6. **Records & Vault (`#records`)** — Filterable Master Bounds Table, Related Ramsey tables, the 6 Open Problems matching the companion preprint, BibTeX export, Python/Lean 4 reproducibility commands, and GitHub Issues link.
+6. **Records & Vault (`#records`)** — Filterable Master Bounds Table (including $\kappa_{\mathrm{sym}}(4,2) \le 19$, $\kappa_{\mathrm{all}}(4,2) \le 45$, $\kappa_{\mathrm{sym}}(3,3) \le 190$, $\kappa_{\mathrm{all}}(3,3) \le 464$), Related Ramsey tables, Open Problems & Structural Conjectures (Collapse, Symmetric Extremality, Symmetric Offset), BibTeX export, Python/Lean 4 (12 Tier-1 modules) reproducibility commands, and GitHub Issues link.
 
 ---
 

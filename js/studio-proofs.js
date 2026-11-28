@@ -45,7 +45,7 @@ window.StudioProofs = (() => {
   };
 
   const MODS = [
-    { id: 'b1', num: 'B1', label: 'HJ(4,2) ≤ 276 & 6,931' },
+    { id: 'b1', num: 'B1', label: 'HJ(4,2) ≤ 220 & HJ_sym ≤ 49' },
     { id: 'b2', num: 'B2', label: 'm-Fold Zippers' },
     { id: 'b3', num: 'B3', label: 'Decoupled Blow-Up' },
     { id: 'b4', num: 'B4', label: 'HJ(3,r) Frames ≤ 571' },
@@ -99,39 +99,37 @@ window.StudioProofs = (() => {
     else buildB7(body);
   }
 
-  // ── B1: HJ(4,2) <= 6,931 ─────────────────────────────────────────────
+  // ── B1: HJ(4,2) <= 220 & HJ_sym <= 49 ────────────────────────────────
   function buildB1(body) {
     const d = HJ_DATA.hj42_upper;
     body.innerHTML = `
       <div class="proof-layout">
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">HJ(4,2) ≤ 276 (Simplex) &amp; 6,931 (Multinomial) — Spectral &amp; SOS Inspector</span>
-            <div class="seg" id="b1-seg" style="width:min(330px, 100%)">
-              <button data-t="waterfall" class="${st.b1Tab === 'waterfall' ? 'on' : ''}">10¹¹ → 276</button>
+            <span class="pane-title">HJ(4,2) ≤ 220 · HJ<sub>sym</sub>(4,2) ≤ 49 · Exact Q ≤ 10,688 — Spectral &amp; SOS Inspector</span>
+            <div class="seg" id="b1-seg" style="width:min(340px, 100%)">
+              <button data-t="waterfall" class="${st.b1Tab === 'waterfall' ? 'on' : ''}">10¹¹ → 220 / 49</button>
               <button data-t="sos" class="${st.b1Tab === 'sos' ? 'on' : ''}">SOS Quartic Q₀</button>
               <button data-t="tuples" class="${st.b1Tab === 'tuples' ? 'on' : ''}">Active Tuples</button>
             </div>
           </div>
           <div class="pane-body">
-            <div class="canvas-box"><canvas id="b1-cv" height="390"></canvas></div>
+            <div class="canvas-box"><canvas id="b1-cv" height="410"></canvas></div>
             <div class="info-line" id="b1-caption"></div>
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">Two-Phase Upper Bound: 10¹¹ → 6,931 → 276</span></div>
+          <div class="pane-head"><span class="pane-title">Upper-Bound Cascade: 10¹¹ → 10,688 (Exact ℚ) → 276 → 220 (HJ<sub>sym</sub> ≤ 49)</span></div>
           <div class="pane-body">
             <div class="thm-box gold" style="margin-top:0">
-              <span class="thm-label">Verified Upper Bounds (2026)</span>
-              <b>HJ(4, 2) ≤ 276</b> (Simplex-Reweighted Nonparametric) &amp; <b>≤ 340</b> (17.6 KB Chevalley-10 JSON) &amp; <b>≤ 6,931</b> (Multinomial SOS+Halo), improving on Lavrov’s 2016 bound (10¹¹).
+              <span class="thm-label">Verified Upper Bounds &amp; Bracket Ceilings (2026)</span>
+              <b>HJ(4, 2) ≤ 220</b> (Dirichlet PoolCap + Per-Slice SDP), <b>HJ<sub>sym</sub>(4, 2) ≤ 49</b> (T₂⁽⁴⁾ 5-corner parity + SDP), <b>HJ(4, 2) ≤ 10,688</b> (zero-float exact ℚ Fejér; <b>≤ 10,950</b> in Lean 4), <b>κ<sub>sym</sub>(4,2) ≤ 19</b> &amp; <b>κ<sub>all</sub>(4,2) ≤ 45</b> (Lean 4).
             </div>
             <p class="field-note" style="font-size:.77rem;color:var(--ink-2)">
-              <b>Phase I — Uniform Multinomial + SOS Quartics Q₀/Q₁ + Halo10b (≤ 6,931):</b> General (a₁,a₂,a₃,a₄)-embeddings + rational SOS quartic TV (Lean 4 <code>SOSQuartic</code>) + full-dense Gershgorin audit across all 467 integers m ∈ [3232, 3698] (<code>MARGIN = +1.041e-7</code>).<br><br>
-              <b>Phase II — Simplex-Reweighted Lavrov Bound (≤ 420 → 380 → 340 → 276):</b> Samples passive letter counts y ∈ T<sub>n−∑a</sub>⁽⁴⁾ with width σ = Θ(n) instead of Θ(√n). By <code>∑(4u_j−M)² = 8(u₀−u₁)² + 8(u₂−u₃)² + 4(2(u₀+u₁)−M)²</code> (Lean 4 <code>SimplexReweight</code>), the 3D simplex Gaussian target reduces algebraically to 1D sums over m ∈ [1, n].<br><br>
-              <b>Audited Contradiction Margin at n = 276 (84 tuples, σ = 38.45):</b><br>
-              <code>LHS_lower  = 0.490427391055</code> (Gershgorin pad <code>6.771e-17</code>)<br>
-              <code>RHS_upper  = 0.490419469597</code> (exact finite-simplex pooled TV)<br>
-              <span class="ok"><b>MARGIN     = +0.000007921458 &gt; 0</b></span>
+              <b>Zero-Float Exact Rational &amp; Lean Tier 1:</b> Uniform simplex + exact Fejér realization gives <code>κ_all(4,2) ≤ 45</code> and <code>HJ(4,2) ≤ 10,688</code> (<code>10,950</code> in <code>ExactFejerKappaAll.lean</code>), while T₂⁽⁴⁾ mod-4 parity + finite Fejér–Riesz SOS gives <code>κ_sym(4,2) ≤ 19</code> (<code>SymmetricT2Parity.lean</code>).<br><br>
+              <b>Dirichlet Product Target + Pooling Cap + Per-Slice SDP (≤ 220):</b> Profile <code>f(u) = ((u+0.5)/(n/4))^{1.75}</code> vanishes smoothly at simplex walls with zero M-drift; capping <code>w_j ≤ 0.0025</code> across 394 active tuples + exact per-slice diagonal SDP gives:<br>
+              <code>LHS_lower = 0.490621111264</code> · <code>RHS_upper = 0.490466524953</code> · <span class="ok"><b>MARGIN = +0.000154586311</b></span> (Gershgorin <code>8.65e-17</code>).<br><br>
+              <b>Symmetric / One-Weight T₂⁽⁴⁾ Bound (HJ<sub>sym</sub>(4,2) ≤ 49):</b> 5-corner parity cap <code>7/15</code> + finite-slice eigenvector SDP + exact sparse-LP TV gives <span class="ok"><b>MARGIN = +0.000003772396</b></span> at <code>n = 49</code>.
             </p>
           </div>
         </div>
@@ -144,15 +142,15 @@ window.StudioProofs = (() => {
 
   function drawB1() {
     const cv = $('b1-cv'); if (!cv) return;
-    const { g, w, h } = fitCanvas(cv, 390);
+    const { g, w, h } = fitCanvas(cv, 410);
     const d = HJ_DATA.hj42_upper;
     const cap = $('b1-caption');
 
     if (st.b1Tab === 'waterfall') {
       const stages = d.audit.waterfall;
       const narrow = w < 540;
-      const padL = narrow ? 156 : 236, padR = narrow ? 54 : 74, padT = 32, rowH = (h - padT - 26) / stages.length;
-      const maxLog = Math.log10(1e11), minLog = Math.log10(150);
+      const padL = narrow ? 162 : 244, padR = narrow ? 64 : 92, padT = 28, rowH = (h - padT - 26) / stages.length;
+      const maxLog = Math.log10(1e11), minLog = Math.log10(32);
       const xLog = v => padL + ((Math.log10(v) - minLog) / (maxLog - minLog)) * (w - padL - padR);
 
       // Grid lines
@@ -166,29 +164,29 @@ window.StudioProofs = (() => {
       }
 
       stages.forEach((s, i) => {
-        const y = padT + i * rowH + rowH * 0.2;
-        const bh = rowH * 0.56;
+        const y = padT + i * rowH + rowH * 0.18;
+        const bh = rowH * 0.58;
         const barW = Math.max(8, xLog(s.n) - padL);
-        const isBest = s.n === 276 || s.n === 340 || s.n === 6931;
-        const pulse = s.n === 276 ? (0.85 + 0.15 * Math.sin(clock * 4)) : 1;
+        const isBest = s.n === 220 || s.n === 49 || s.n === 10688;
+        const pulse = (s.n === 220 || s.n === 49) ? (0.85 + 0.15 * Math.sin(clock * 4)) : 1;
 
-        g.fillStyle = s.n === 276 ? '#f0a52b' : i === 0 ? '#f26d6d' : '#56b4e9';
+        g.fillStyle = s.n === 220 ? '#f0a52b' : s.n === 49 ? '#3dd697' : i === 0 ? '#f26d6d' : '#56b4e9';
         g.globalAlpha = pulse;
-        g.beginPath(); g.roundRect(padL, y, barW, bh, 5); g.fill();
+        g.beginPath(); g.roundRect(padL, y, barW, bh, 4); g.fill();
         g.globalAlpha = 1;
 
-        g.fillStyle = isBest ? '#f0a52b' : '#ece8dc';
-        g.font = isBest ? `700 ${narrow ? 9.5 : 11}px ui-monospace, monospace` : `500 ${narrow ? 9.5 : 11}px Inter, sans-serif`;
+        g.fillStyle = s.n === 49 ? '#3dd697' : isBest ? '#f0a52b' : '#ece8dc';
+        g.font = isBest ? `700 ${narrow ? 9 : 10.5}px ui-monospace, monospace` : `500 ${narrow ? 9 : 10.5}px Inter, sans-serif`;
         g.textAlign = 'right';
         const stLbl = (narrow && s.stage.length > 22) ? s.stage.slice(0, 21) + '…' : s.stage;
-        g.fillText(stLbl, padL - 10, y + bh * 0.65);
+        g.fillText(stLbl, padL - 10, y + bh * 0.68);
 
-        g.fillStyle = isBest ? '#f0a52b' : '#b9c3d0';
-        g.font = '700 11px ui-monospace, monospace';
+        g.fillStyle = s.n === 49 ? '#3dd697' : isBest ? '#f0a52b' : '#b9c3d0';
+        g.font = '700 10.5px ui-monospace, monospace';
         g.textAlign = 'left';
-        g.fillText(s.label, padL + barW + 8, y + bh * 0.65);
+        g.fillText(s.label, padL + barW + 8, y + bh * 0.68);
       });
-      if (cap) cap.innerHTML = 'Log₁₀ scale descent from Lavrov (2016) <b>10¹¹</b> down to <b>6,931</b> (Multinomial) and <b>276</b> (Simplex-Reweighted Nonparametric).';
+      if (cap) cap.innerHTML = 'Log₁₀ descent from Lavrov (2016) <b>10¹¹</b> to <b>10,688</b> (Exact ℚ), <b>220</b> (unrestricted Dirichlet SDP), and <b>49</b> (symmetric T₂⁽⁴⁾ SDP).';
     } else if (st.b1Tab === 'sos') {
       // Exact SOS Quartic Q0 vs Cauchy-Schwarz quadratic vs max(0, -t)
       const q0 = HJ.buildSOSQuartic(-1671 / 2500, 279 / 250, 233 / 50);
