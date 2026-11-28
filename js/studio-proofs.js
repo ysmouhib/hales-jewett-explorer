@@ -691,8 +691,8 @@ window.StudioProofs = (() => {
               Hence <code>(log₂ r / 2(r−1)) · (t−1) r^{t−1}</code> is the ceiling of single-step triangle-inequality Weil detectors.
             </div>
             <div class="thm-box good">
-              <span class="thm-label">Fixed-t Quasipolynomial Literature (Green · JLLOS · HPSSS)</span>
-              For fixed t = 3 and growing colour count r → ∞, Green (2021, <a href="https://arxiv.org/abs/2102.11702" target="_blank" rel="noopener">arXiv:2102.11702</a>) proved quasipolynomial bounds for 3-AP-free sets, JLLOS (2025, <a href="https://arxiv.org/abs/2504.07006" target="_blank" rel="noopener">arXiv:2504.07006</a>) proved quasipolynomial bounds for corner-free sets in ℤ², and HPSSS (2023, <a href="https://arxiv.org/abs/2309.06554" target="_blank" rel="noopener">arXiv:2309.06554</a>) links corner-free sets to symmetric Hales–Jewett (<code>HJ<sub>sym</sub>(t, r)</code>). Deriving certified explicit constants along this route remains future work.
+              <span class="thm-label">Corner-Free Sets: Related Literature</span>
+              By the simplex reduction, monochromatic lines of a symmetric colouring of [3]<sup>n</sup> correspond to monochromatic corners in T<sub>n</sub><sup>(3)</sup>, so results on corner-free sets bear on HJ<sub>sym</sub>(3, r). Relevant work: Green (2021, <a href="https://arxiv.org/abs/2102.11702" target="_blank" rel="noopener">arXiv:2102.11702</a>) gives lower-bound constructions for corner-free sets; Hambardzumyan–Pitassi–Sherif–Shirley–Shraibman (2023, <a href="https://arxiv.org/abs/2309.06554" target="_blank" rel="noopener">arXiv:2309.06554</a>) give constructions for higher-dimensional corners; Jaber–Liu–Lovett–Ostuni–Sawhney (2025, <a href="https://arxiv.org/abs/2504.07006" target="_blank" rel="noopener">arXiv:2504.07006</a>) prove quasipolynomial upper bounds for the corners theorem in finite abelian groups. No explicit constants for HJ<sub>sym</sub> are derived here.
             </div>
             <table class="stats">
               <tr><th>Alphabet t</th><th>Sharp Weil Prime p</th><th>Asymptotic Ceiling (t−1)·2^{t−2}</th><th>Ratio p / Ceiling</th></tr>

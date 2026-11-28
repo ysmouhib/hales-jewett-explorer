@@ -591,8 +591,9 @@ RECORD_PALETTE_26 = [1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0,
 
 
 def preset_record_42(n):
-    """arXiv:2606.22155 / HJBounds.hj42_ge_14_oneweight (HJ(4,2) ≥ 14):
-    ω = (0,2,3,5) with the 26-periodic palette; line-free on [4]^n for n ≤ 13."""
+    """arXiv:2606.22155 (HJ(4,2) ≥ 14): ω = (0,2,3,5) with the 26-periodic
+    palette; line-free on [4]^n for n ≤ 13. (Lean's hj42_ge_14_oneweight
+    checks the sibling ω = (0,1,5,6) witness.)"""
     return one_weight_colouring(4, n, (0, 2, 3, 5),
                                 periodic(RECORD_PALETTE_26))
 

@@ -177,4 +177,110 @@ check(`2026 Simplex T13^(4) C4-flip: ${v13.corners} corners + C4-flip verified`,
 const p17 = HJ.paleyVerify(17);
 check('Edge World Paley P(17): N_0={2,9,16} independent → R(4,4)=18', p17.k4Free && p17.N0.join(',') === '2,9,16');
 
+// ── 9. Cycle 3 Negative, Frame Minimizer & Lean Parity Checks ────────────
+// 9a. Corrupted witnesses must fail
+const t21AllZero = t21.rows.map(row => '0'.repeat(row.length));
+const v21Neg = HJ.verifySimplexT3(t21AllZero, 21);
+check('Negative verifySimplexT3 rejects all-zero T21', !v21Neg.ok && v21Neg.bad > 0);
+
+const vT4Zero = HJ.verifySimplexT4('0'.repeat(560), 13, false);
+check('Negative verifySimplexT4 rejects all-zero T13^(4)', !vT4Zero.ok && vT4Zero.bad > 0);
+
+const t13Flip0 = (t13.bits[0] === '0' ? '1' : '0') + t13.bits.slice(1);
+const v13Flip0 = HJ.verifySimplexT4(t13Flip0, 13, true);
+check('Negative verifySimplexT4 rejects single-bit flip on T13 C4-flip', !v13Flip0.ok && (v13Flip0.c4FlipBad > 0 || v13Flip0.bad > 0));
+
+const z0 = HJ_DATA.zippers[0];
+const z0Bad = HJ.verifyZipper(z0.p, z0.g, z0.r, z0.m, [0, 0, 0, 0], z0.epsilon);
+check('Negative verifyZipper rejects degenerate S=[0,0,0,0]', !z0Bad.ok && z0Bad.bad > 0);
+
+const pbBad = HJ.verifyPolychromaticBlock(13, 2, 3, [0]);
+check('Negative verifyPolychromaticBlock rejects S=[0]', !pbBad.ok && pbBad.bad > 0);
+
+const phj0 = HJ_DATA.phj.cyclic[0];
+const phjBad = HJ.verifyPHJCyclic(phj0.P, phj0.d, phj0.r, phj0.S, '0'.repeat(phj0.P), phj0.empty);
+check('Negative verifyPHJCyclic rejects all-zero f', !phjBad.ok && phjBad.bad > 0);
+
+// 9b. Single-cell mutation on T21 cross-checked against brute-force corner recount
+const t21Mut = t21.rows.slice();
+const mutOrig = t21Mut[5][3];
+t21Mut[5] = t21Mut[5].slice(0, 3) + (mutOrig === '0' ? '1' : '0') + t21Mut[5].slice(4);
+const v21Mut = HJ.verifySimplexT3(t21Mut, 21);
+let bruteBad21 = 0;
+for (let k = 1; k <= 21; k++) {
+  for (let a = 0; a <= 21 - k; a++) {
+    for (let b = 0; b <= 21 - k - a; b++) {
+      const x0 = t21Mut[a + k][b], x1 = t21Mut[a][b + k], x2 = t21Mut[a][b];
+      if (x0 === x1 && x1 === x2) bruteBad21++;
+    }
+  }
+}
+check(`Single-mutation T21 cross-check: verifySimplexT3 (${v21Mut.bad}) === brute (${bruteBad21})`, v21Mut.bad === bruteBad21 && !v21Mut.ok && bruteBad21 > 0);
+
+// 9c. Exhaustive frameR3Compute minimizers
+let minFrTotal = Infinity;
+const minFrPairs = [];
+for (let n2 = 45; n2 <= 150; n2++) {
+  for (let n3 = 20; n3 <= 80; n3++) {
+    const res = HJ.frameR3Compute(n2, n3);
+    if (!res.valid) continue;
+    if (res.total < minFrTotal) { minFrTotal = res.total; minFrPairs.length = 0; minFrPairs.push(`${n2},${n3}`); }
+    else if (res.total === minFrTotal) minFrPairs.push(`${n2},${n3}`);
+  }
+}
+check('Frame recursion minimum over [45..150]x[20..80] is 571 across 46 pairs incl. (85,40)',
+  minFrTotal === 571 && minFrPairs.length === 46 && minFrPairs.includes('85,40'));
+
+// 9d. SOS Quartic Q0 parity against Lean HJBounds/SOSQuartic.lean exact integers
+const q0D = 28717796530177908398437500000000000;
+const q0LeanInts = [
+  5742906785659060207031250000000000,
+  -12756182150348138671875000000000000,
+  9291681368943603515625000000000000,
+  -2452420361328125000000000000000000,
+  212294006347656250000000000000000
+];
+const q0Computed = HJ.buildSOSQuartic(-1671 / 2500, 279 / 250, 233 / 50);
+const q0Keys = ['c0', 'c1', 'c2', 'c3', 'c4'];
+const sosParityOk = q0Keys.every((k, idx) => {
+  const target = q0LeanInts[idx] / q0D;
+  return Math.abs(q0Computed[k] - target) / Math.abs(target) < 1e-12;
+});
+check('SOS Quartic Q0 c0..c4 match SOSQuartic.lean exact rationals (<1e-12 rel)', sosParityOk);
+
+// 9e. Lean Witnesses.lean parity for T13 C4-flip (t13C4Bits)
+const leanT13Hex = 0xe6e9ac170c530d736c32339b61dd614ceb0eab01afa2ec1bac06aecb86ac1a6c86ead61878dd8355b0cddac30dd8f1ab06bb619ab5861bb7602b1ab87ab611b95c61bb76361an;
+let leanT13BitsStr = '';
+for (let a = 0; a <= 13; a++) {
+  const m = 13 - a;
+  for (let b = 0; b <= m; b++) {
+    for (let c = 0; c <= m - b; c++) {
+      const idx = (560 - (14 - a) * (15 - a) * (16 - a) / 6) + b * (2 * (m + 1) - b + 1) / 2 + c;
+      leanT13BitsStr += ((leanT13Hex >> BigInt(idx)) & 1n).toString();
+    }
+  }
+}
+check('Lean Witnesses.lean t13C4Bits equals T13_42_C4.bits bit-for-bit', leanT13BitsStr === t13.bits);
+
+// 9f. Lean Witnesses.lean checkOW42 (0,1,5,6) positive + negative flip check
+const leanOwBits = 0x53c89e54f2a7953c89e4n;
+const ow42Ok = bitsVal => {
+  for (let k = 1; k <= 13; k++) {
+    const maxB = 6 * (13 - k);
+    for (let b = 0; b <= maxB; b++) {
+      const c0 = (bitsVal >> BigInt(b)) & 1n;
+      const c1 = (bitsVal >> BigInt(b + k)) & 1n;
+      const c2 = (bitsVal >> BigInt(b + 5 * k)) & 1n;
+      const c3 = (bitsVal >> BigInt(b + 6 * k)) & 1n;
+      if (c0 === c1 && c1 === c2 && c2 === c3) return false;
+    }
+  }
+  return true;
+};
+let owFlipBit = -1;
+for (let bit = 0; bit < 79; bit++) {
+  if (!ow42Ok(leanOwBits ^ (1n << BigInt(bit)))) { owFlipBit = bit; break; }
+}
+check(`Lean Witnesses.lean ow42Bits (0,1,5,6) verified + bit-${owFlipBit} flip fails check`, ow42Ok(leanOwBits) && owFlipBit >= 0);
+
 console.log(`\nAll ${ok} checks passed.`);

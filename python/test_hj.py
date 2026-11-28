@@ -166,4 +166,31 @@ check('2026 PHJ(2,2;3) ≥ 42 cyclic certificate verified', phj42['ok'] and phj4
 check('2026 Non-pencil plane triangle count formula G([3]^3) = 72',
       hj.non_pencil_triangle_formula(3, 3) == 72)
 
+# ---- 10. Negative & exhaustive frame minimizer parity checks ----------
+check('Negative frame_recursion_check rejects [445, 85, 40]',
+      hj.frame_recursion_check([445, 85, 40])['ok'] is False)
+check('Negative verify_polychromatic_block rejects S=[0]',
+      hj.verify_polychromatic_block(13, 2, 3, [0]) is False)
+check('Negative verify_phj_cyclic rejects all-zero f',
+      hj.verify_phj_cyclic(41, 2, 3, [0, 1, 2], '0' * 41, 1)['ok'] is False)
+check('Negative verify_zipper rejects degenerate S=[0,0,0,0]',
+      hj.verify_zipper(311, 17, 5, 5, [0, 0, 0, 0], [0, 1, 2, 3])['ok'] is False)
+
+min_fr_total = None
+min_fr_pairs = []
+for n2 in range(45, 151):
+    for n3 in range(20, 81):
+        res_fr = hj.frame_recursion_check([0, n2, n3])
+        if res_fr['s_final'] == 0:
+            continue
+        n1_min = res_fr['E_final'] // res_fr['s_final']
+        tot = n1_min + n2 + n3
+        if min_fr_total is None or tot < min_fr_total:
+            min_fr_total = tot
+            min_fr_pairs = [(n2, n3)]
+        elif tot == min_fr_total:
+            min_fr_pairs.append((n2, n3))
+check('Exhaustive 3-block frame minimizer = 571 across 46 pairs incl. (85,40)',
+      min_fr_total == 571 and len(min_fr_pairs) == 46 and (85, 40) in min_fr_pairs)
+
 print(f'\nAll {ok} checks passed.')
