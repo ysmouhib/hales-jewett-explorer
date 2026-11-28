@@ -13,13 +13,23 @@ window.HJApp = (() => {
   let theme = 'dark';            // dark | light
 
   function init() {
-    // Detect URL hash deep link e.g. #proofs or #proofs:b2 or #simplex:T85_35
+    // Detect URL query (?tab=cube&mode=research&theme=light) and hash (#proofs:b2 or #simplex:T85_35)
+    const params = new URLSearchParams(window.location.search || '');
     const rawHash = (window.location.hash || '').replace('#', '');
     const [hTab, hSub] = rawHash.split(':');
-    const h = (hTab || '').toLowerCase();
-    if (TABS.includes(h)) {
-      activeTab = h;
-      if (['simplex', 'proofs', 'graphs', 'records'].includes(h)) audienceMode = 'research';
+    const qTab = (params.get('tab') || hTab || '').toLowerCase();
+    const qSub = params.get('sub') || hSub || '';
+    if (TABS.includes(qTab)) {
+      activeTab = qTab;
+      if (['simplex', 'proofs', 'graphs', 'records'].includes(qTab)) audienceMode = 'research';
+    }
+    const qMode = (params.get('mode') || '').toLowerCase();
+    if (qMode === 'beginner' || qMode === 'research') {
+      audienceMode = qMode;
+    }
+    const qTheme = (params.get('theme') || '').toLowerCase();
+    if (qTheme === 'dark' || qTheme === 'light') {
+      theme = qTheme;
     }
 
     // Bind navigation tabs
@@ -37,14 +47,19 @@ window.HJApp = (() => {
     });
 
     // Theme switcher
+    const applyTheme = nextTheme => {
+      theme = nextTheme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const tb = document.getElementById('btn-theme');
+      if (tb) {
+        tb.textContent = theme === 'dark' ? '☀' : '☾';
+        tb.title = theme === 'dark' ? 'Switch to Monograph Light theme' : 'Switch to Observatory Dark theme';
+      }
+    };
+    applyTheme(theme);
     const themeBtn = document.getElementById('btn-theme');
     if (themeBtn) {
-      themeBtn.onclick = () => {
-        theme = theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', theme);
-        themeBtn.textContent = theme === 'dark' ? '☀' : '☾';
-        themeBtn.title = theme === 'dark' ? 'Switch to Monograph Light theme' : 'Switch to Observatory Dark theme';
-      };
+      themeBtn.onclick = () => applyTheme(theme === 'dark' ? 'light' : 'dark');
     }
 
     // Hero ticker quick-jump pills
@@ -69,9 +84,9 @@ window.HJApp = (() => {
     mountStudio('cube');
     setMode(audienceMode, false);
     switchTab(activeTab);
-    if (hSub) {
-      if (activeTab === 'proofs' && window.StudioProofs) StudioProofs.selectMod(hSub);
-      if (activeTab === 'simplex' && window.StudioSimplex) StudioSimplex.loadCert(hSub);
+    if (qSub) {
+      if (activeTab === 'proofs' && window.StudioProofs) StudioProofs.selectMod(qSub);
+      if (activeTab === 'simplex' && window.StudioSimplex) StudioSimplex.loadCert(qSub);
     }
   }
 
