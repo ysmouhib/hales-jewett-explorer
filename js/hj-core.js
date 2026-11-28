@@ -379,7 +379,7 @@ const HJ = (() => {
     return ind;
   }
 
-  // 2. Subgroup m-Fold Cyclic Zipper Theorem verifier (Condition Z_{p,r}^{(m)})
+  // 2. Subgroup m-Fold Cyclic Zipper Theorem verifier (Conditions Z_{p,r}^{(m)} and G)
   function verifyZipper(p, g, r, m, S, eps) {
     if (r % m !== 0 || (p - 1) % r !== 0) {
       return { ok: false, error: 'Require m | r and p ≡ 1 (mod r)' };
@@ -389,14 +389,29 @@ const HJ = (() => {
     for (let z = 1; z < p; z++) if (ind[z] < 0) return { ok: false, error: 'g not primitive root' };
     const step = r / m;
     const epsArr = eps || S.map(() => 0);
-    // check gcd condition for m >= 2
+    if (S.length < 3 || epsArr.length !== S.length) {
+      return { ok: false, error: 'Require |S| = |eps| >= 3' };
+    }
+    if (new Set(S.map(x => ((x % p) + p) % p)).size !== S.length) {
+      return { ok: false, bad: m * p, error: 'S must have distinct elements mod p' };
+    }
+    // check s_1 = 0, eps_1 = 0, gcd = 1, and Condition (G) for m >= 2
     let gDiff = m;
+    let condGOk = true;
     if (m >= 2) {
+      if (S[0] !== 0 || epsArr[0] !== 0) return { ok: false, bad: 1, error: 'Require S[0] = 0 and eps[0] = 0' };
       for (let a = 1; a < S.length; a++) {
         const diff = (((epsArr[a] - epsArr[0]) % m) + m) % m;
         gDiff = gcd(gDiff, diff);
       }
-      if (gDiff !== 1) return { ok: false, error: 'gcd(eps differences, m) != 1' };
+      if (gDiff !== 1) return { ok: false, bad: 1, error: 'gcd(eps differences, m) != 1' };
+      for (let q = 1; q < m; q++) {
+        const resSet = new Set();
+        for (let a = 1; a < S.length; a++) {
+          resSet.add((((q * epsArr[a]) % m) + m) % m);
+        }
+        if (resSet.size < 2) { condGOk = false; break; }
+      }
     }
     let bad = 0;
     const badPairs = [];
@@ -421,7 +436,8 @@ const HJ = (() => {
       ? S.map((w, a) => w + p * ((((epsArr[a] - w) % m) + m) % m))
       : S.slice();
     return {
-      ok: bad === 0,
+      ok: bad === 0 && condGOk,
+      condGOk,
       checked: m * p,
       bad,
       badPairs,

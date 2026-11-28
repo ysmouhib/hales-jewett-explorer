@@ -302,14 +302,17 @@ window.StudioProofs = (() => {
           <div class="pane-body">
             <select id="b2-sel" style="margin-bottom:10px">
               ${HJ_DATA.zippers.map((rec, i) => {
-                const badge = rec.status === 'demonstration' ? '(demonstration)' : rec.status.includes('direct') ? '(direct)' : '(record)';
+                const badge = rec.status === 'demonstration' ? '(demonstration)'
+                  : rec.status.startsWith('valid_not') ? '(valid, below 24,686)'
+                  : rec.status.startsWith('valid_superseded') ? '(superseded by 107,236)'
+                  : '(record)';
                 return `<option value="${i}" ${i === st.zipIdx ? 'selected' : ''}>(t=${rec.t}, r=${rec.r}) m=${rec.m}, p=${rec.p} → HJ ≥ ${rec.HJ_lower_bound.toLocaleString()} ${badge}</option>`;
               }).join('')}
             </select>
             <div class="thm-box ${ver.ok ? 'good' : ''}">
               <span class="thm-label">Live In-Browser Verification</span>
-              Checked ALL <b>${ver.checked.toLocaleString()}</b> pairs (y, q) ∈ 𝔽<sub>${z.p}</sub> × ℤ<sub>${z.m}</sub> → <b>${ver.bad} monochromatic translates ✓</b><br>
-              Certifies <b>HJ(${z.t}, ${z.r}) ≥ ${ver.hjBound.toLocaleString()}</b> and <b>κ<sub>ow</sub> ≥ ${ver.kappaBound.toLocaleString()}</b>.
+              Checked ALL <b>${ver.checked.toLocaleString()}</b> pairs (y, q) ∈ 𝔽<sub>${z.p}</sub> × ℤ<sub>${z.m}</sub> → <b>${ver.bad} monochromatic translates ✓</b> · Condition <b>(G) ${ver.condGOk ? '✓' : '✗'}</b><br>
+              Certifies <b>HJ(${z.t}, ${z.r}) ≥ ${ver.hjBound.toLocaleString()}</b> and <b>κ<sub>ow</sub> ≥ ${ver.kappaBound.toLocaleString()}</b> (recolouring only <code>1^{mp}</code>).
             </div>
             <div class="info-line">
               <b>Prime &amp; Root:</b> p = ${z.p}, g = ${z.g} (m = ${z.m} | r = ${z.r})<br>
@@ -428,18 +431,18 @@ window.StudioProofs = (() => {
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">10 Lower-Bound Factorizations &amp; 4 Polychromatic Blocks</span></div>
+          <div class="pane-head"><span class="pane-title">${HJ_DATA.blowups.length} Lower-Bound Factorizations &amp; 4 Polychromatic Blocks</span></div>
           <div class="pane-body">
             <div class="thm-box gold" style="margin-top:0">
-              <span class="thm-label">Decoupled Simplex Blow-Up (arXiv:2611.22205 · HJBounds.simplex_quotient_step)</span>
-              <b>HJ<sub>ow</sub>(t, r) ≥ q · HJ<sub>ow</sub>(t, r − ⌈r / h⌉)</b><br>
-              Avoids arithmetic-progression restriction and division by (t − 1).
+              <span class="thm-label">Decoupled Simplex Blow-Up (HJBounds.simplex_quotient_step)</span>
+              <b>HJ<sub>sym</sub>(t, r) ≥ q · HJ<sub>sym</sub>(t, r − ⌈r / h⌉)</b><br>
+              Avoids arithmetic-progression restriction and division by (t − 1); improves 54 of 56 pairs for 5 ≤ t ≤ 18, 3 ≤ r ≤ 6.
             </div>
             <select id="b3-sel" style="margin-bottom:10px">
               ${HJ_DATA.blowups.map((b, i) => `<option value="${i}" ${i === st.buRecordIdx ? 'selected' : ''}>HJ(${b.t}, ${b.r}) ≥ ${b.HJ_lower_bound.toLocaleString()}  (q=${b.q}, h=${b.h} × ${b.base_HJ.toLocaleString()})</option>`).join('')}
             </select>
             <div class="info-line">
-              <b>Selected Record:</b> HJ(${rec.t}, ${rec.r}) ≥ <b class="ok">${rec.HJ_lower_bound.toLocaleString()}</b> (κ<sub>ow</sub> ≥ ${rec.kappa_ow_lower_bound.toLocaleString()})<br>
+              <b>Selected Record:</b> HJ(${rec.t}, ${rec.r}) ≥ <b class="ok">${rec.HJ_lower_bound.toLocaleString()}</b>${rec.kappa_ow_lower_bound != null ? ` (κ<sub>ow</sub> ≥ ${rec.kappa_ow_lower_bound.toLocaleString()})` : ' (symmetric blow-up on T₁₆₁⁽³⁾)'}<br>
               <b>Factorization:</b> Block <code>${rec.block_type}</code> (h=${rec.h}, q=${rec.q}) × base s=${rec.s_base_colours} coloring (HJ ≥ ${rec.base_HJ.toLocaleString()})
             </div>
             <div style="margin-top:12px">
@@ -695,8 +698,8 @@ window.StudioProofs = (() => {
               Hence <code>(log₂ r / 2(r−1)) · (t−1) r^{t−1}</code> is the ceiling of single-step triangle-inequality Weil detectors.
             </div>
             <div class="thm-box good">
-              <span class="thm-label">Corner-Free Sets: Related Literature</span>
-              By the simplex reduction, monochromatic lines of a symmetric colouring of [3]<sup>n</sup> correspond to monochromatic corners in T<sub>n</sub><sup>(3)</sup>, so results on corner-free sets bear on HJ<sub>sym</sub>(3, r). Relevant work: Green (2021, <a href="https://arxiv.org/abs/2102.11702" target="_blank" rel="noopener">arXiv:2102.11702</a>) gives lower-bound constructions for corner-free sets; Hambardzumyan–Pitassi–Sherif–Shirley–Shraibman (2023, <a href="https://arxiv.org/abs/2309.06554" target="_blank" rel="noopener">arXiv:2309.06554</a>) give constructions for higher-dimensional corners; Jaber–Liu–Lovett–Ostuni–Sawhney (2025, <a href="https://arxiv.org/abs/2504.07006" target="_blank" rel="noopener">arXiv:2504.07006</a>) prove quasipolynomial upper bounds for the corners theorem in finite abelian groups. No explicit constants for HJ<sub>sym</sub> are derived here.
+              <span class="thm-label">Corner-Free Asymptotics for HJ(3, r)</span>
+              Covering [N]² by random translates of Green's corner-free sets (<a href="https://arxiv.org/abs/2102.11702" target="_blank" rel="noopener">arXiv:2102.11702</a>) gives <b>log₂ HJ(3, r) ≥ (1 / (8 log₂(4/3)) − o(1))(log₂ r)² ≈ 0.3011 (log₂ r)²</b> (more than double the best known 3-AP transfer ≈ 0.141 (log₂ r)²). Conversely, Jaber–Liu–Lovett–Ostuni–Sawhney (<a href="https://arxiv.org/abs/2504.07006" target="_blank" rel="noopener">arXiv:2504.07006</a>) implies <b>HJ<sub>sym</sub>(3, r) ≤ exp((log r)<sup>O(1)</sup>)</b>, separating symmetric colourings from the frame upper bound.
             </div>
             <table class="stats">
               <tr><th>Alphabet t</th><th>Sharp Weil Prime p</th><th>Asymptotic Ceiling (t−1)·2^{t−2}</th><th>Ratio p / Ceiling</th></tr>

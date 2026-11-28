@@ -643,16 +643,26 @@ def discrete_log_table(p: int, g: int) -> list[int]:
 
 
 def verify_zipper(p: int, g: int, r: int, m: int, S, eps=None) -> dict:
-    """Verify Subgroup m-Fold Cyclic Zipper Condition (Z_{p,r}^{(m)})."""
+    """Verify Subgroup m-Fold Cyclic Zipper Conditions (Z_{p,r}^{(m)}) and (G)."""
     assert r % m == 0 and (p - 1) % r == 0, 'Require m | r and p ≡ 1 (mod r)'
     ind = discrete_log_table(p, g)
     assert all(ind[z] >= 0 for z in range(1, p)), 'g is not a primitive root'
     eps_arr = list(eps) if eps is not None else [0] * len(S)
+    if len(S) < 3 or len(eps_arr) != len(S) or len({w % p for w in S}) != len(S):
+        return {'ok': False, 'cond_g_ok': False, 'checked': m * p, 'bad': m * p}
+    cond_g_ok = True
     if m >= 2:
+        if S[0] != 0 or eps_arr[0] != 0:
+            return {'ok': False, 'cond_g_ok': False, 'checked': m * p, 'bad': 1}
         g_diff = m
         for a in range(1, len(S)):
             g_diff = gcd(g_diff, (eps_arr[a] - eps_arr[0]) % m)
-        assert g_diff == 1, 'gcd of eps differences with m must be 1'
+        if g_diff != 1:
+            return {'ok': False, 'cond_g_ok': False, 'checked': m * p, 'bad': 1}
+        for q in range(1, m):
+            if len({(q * eps_arr[a]) % m for a in range(1, len(S))}) < 2:
+                cond_g_ok = False
+                break
     step = r // m
     bad = 0
     for q in range(m):
@@ -666,7 +676,8 @@ def verify_zipper(p: int, g: int, r: int, m: int, S, eps=None) -> dict:
                 bad += 1
     crt = [w + p * ((eps_arr[a] - w) % m) for a, w in enumerate(S)] if m >= 2 else list(S)
     return {
-        'ok': bad == 0,
+        'ok': bad == 0 and cond_g_ok,
+        'cond_g_ok': cond_g_ok,
         'checked': m * p,
         'bad': bad,
         'crt_weights': crt,

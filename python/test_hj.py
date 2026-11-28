@@ -175,6 +175,9 @@ check('Negative verify_phj_cyclic rejects all-zero f',
       hj.verify_phj_cyclic(41, 2, 3, [0, 1, 2], '0' * 41, 1)['ok'] is False)
 check('Negative verify_zipper rejects degenerate S=[0,0,0,0]',
       hj.verify_zipper(311, 17, 5, 5, [0, 0, 0, 0], [0, 1, 2, 3])['ok'] is False)
+z_no_g = hj.verify_zipper(13, 2, 4, 4, [0, 1, 2, 3], [0, 1, 3, 1])
+check('Negative verify_zipper rejects (Z)+gcd=1 tuple failing Condition (G) at q=2',
+      z_no_g['ok'] is False and z_no_g['bad'] == 0 and z_no_g['cond_g_ok'] is False)
 
 min_fr_total = None
 min_fr_pairs = []

@@ -193,6 +193,8 @@ check('Negative verifySimplexT4 rejects single-bit flip on T13 C4-flip', !v13Fli
 const z0 = HJ_DATA.zippers[0];
 const z0Bad = HJ.verifyZipper(z0.p, z0.g, z0.r, z0.m, [0, 0, 0, 0], z0.epsilon);
 check('Negative verifyZipper rejects degenerate S=[0,0,0,0]', !z0Bad.ok && z0Bad.bad > 0);
+const zNoG = HJ.verifyZipper(13, 2, 4, 4, [0, 1, 2, 3], [0, 1, 3, 1]);
+check('Negative verifyZipper rejects (Z)+gcd=1 tuple failing Condition (G) at q=2', !zNoG.ok && zNoG.bad === 0 && zNoG.condGOk === false);
 
 const pbBad = HJ.verifyPolychromaticBlock(13, 2, 3, [0]);
 check('Negative verifyPolychromaticBlock rejects S=[0]', !pbBad.ok && pbBad.bad > 0);
