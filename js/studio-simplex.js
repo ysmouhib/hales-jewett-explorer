@@ -59,9 +59,9 @@ window.StudioSimplex = (() => {
     root.innerHTML = `
       <div class="studio-header">
         <div>
-          <span class="eyebrow">Live High-Dimensional Observatory · Real 2026 Witnesses</span>
+          <span class="eyebrow">Simplex Colorings · Direct Browser Verification</span>
           <h1>Simplex Atlas &amp; Zero-Trust Certificate Verifier</h1>
-          <p>Inspect and independently re-verify the actual 2026 record simplex colourings directly in your browser — up to <b>15,225 cells</b> and <b>877,975 corner triples</b>. Click any cell to mutate its colour and watch forcing traps explode in crimson.</p>
+          <p>Inspect and independently re-verify the simplex colourings directly in your browser — up to <b>15,225 cells</b> and <b>877,975 corner triples</b>. Click any cell to mutate its colour and highlight any monochromatic corners.</p>
         </div>
         <div class="btnrow">
           <button class="btn btn-good" id="sa-verify">✓ Re-Verify All Corners Live</button>
@@ -71,12 +71,12 @@ window.StudioSimplex = (() => {
       </div>
 
       <div class="beginner-tip">
-        <b>Initiation Tip:</b> Every dot in this triangle represents an entire orbit of cube words with the same letter counts. A valid record has <b>zero monochromatic upward triangles</b>. Try clicking any cell to flip its color and see how tightly packed these records are!
+        <b>Initiation Tip:</b> Every dot in this triangle represents an entire orbit of cube words with the same letter counts. A valid certificate has <b>zero monochromatic upward triangles</b>. Try clicking any cell to flip its color and see how single-cell mutations create monochromatic corners.
       </div>
 
       <div class="atlas-grid">
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">Certified 2026 Simplices</span></div>
+          <div class="pane-head"><span class="pane-title">Simplex Certificates</span></div>
           <div class="pane-body">
             <div class="cert-list" id="sa-list"></div>
           </div>
@@ -104,7 +104,7 @@ window.StudioSimplex = (() => {
                   <span class="val" id="sa-val-a4">0</span>
                 </div>
               </div>
-              <div class="info-line" id="sa-hover">Hover any cell to inspect its type coordinates (a₁,…,aₜ) and Sₙ-orbit size; click to mutate its color!</div>
+              <div class="info-line" id="sa-hover">Hover any cell to inspect its type coordinates (a₁,…,aₜ) and Sₙ-orbit size; click to mutate its color.</div>
               <div class="info-line" id="sa-meta"></div>
             </div>
           </div>
@@ -181,7 +181,7 @@ window.StudioSimplex = (() => {
       const res = HJ.verifySimplexT3(workingRows, c.n);
       verifyResult = res;
       if (!res.ok) {
-        // Collect up to 40 violated corners for crimson overlay!
+        // Collect up to 45 violated corners for crimson overlay
         const n = c.n;
         outer: for (let k = 1; k <= n; k++) {
           for (let a = 0; a <= n - k; a++) {
@@ -206,12 +206,12 @@ window.StudioSimplex = (() => {
     if (verifyResult.ok) {
       banner.innerHTML = `<div class="thm-box good" style="margin:0;padding:9px 13px">
         <span class="thm-label">Zero-Trust In-Browser Verification Passed</span>
-        Checked <b>${verifyResult.corners.toLocaleString()}</b> corner ${c.t === 3 ? 'triples' : 'quadruples'} in <b>${verifyResult.elapsedMs.toFixed(1)} ms</b> → <b>0 monochromatic corners ✓</b>${c.id === 'T13_42_C4' && mutatedCount === 0 ? ' · C₄-flip equivariance verified ✓' : ''}${mutatedCount > 0 ? ` (after ${mutatedCount} mutation${mutatedCount > 1 ? 's' : ''}, still valid!)` : ''}
+        Checked <b>${verifyResult.corners.toLocaleString()}</b> corner ${c.t === 3 ? 'triples' : 'quadruples'} in <b>${verifyResult.elapsedMs.toFixed(1)} ms</b> → <b>0 monochromatic corners ✓</b>${c.id === 'T13_42_C4' && mutatedCount === 0 ? ' · C₄-flip equivariance verified ✓' : ''}${mutatedCount > 0 ? ` (after ${mutatedCount} mutation${mutatedCount > 1 ? 's' : ''}, still valid)` : ''}
       </div>`;
     } else {
       banner.innerHTML = `<div class="thm-box" style="margin:0;padding:9px 13px;border-left-color:var(--bad);background:var(--bad-soft)">
         <span class="thm-label" style="color:var(--bad)">Certificate Broken by Mutation (${mutatedCount} flipped cell${mutatedCount > 1 ? 's' : ''})</span>
-        Detected <b>${verifyResult.bad} monochromatic corner${verifyResult.bad > 1 ? 's' : ''}</b> across ${verifyResult.corners.toLocaleString()} checked (${verifyResult.elapsedMs.toFixed(1)} ms) — flashing crimson below!
+        Detected <b>${verifyResult.bad} monochromatic corner${verifyResult.bad > 1 ? 's' : ''}</b> across ${verifyResult.corners.toLocaleString()} checked (${verifyResult.elapsedMs.toFixed(1)} ms) — highlighted below.
       </div>`;
     }
     if (!silentScan) scanProgress = 0;
@@ -243,9 +243,9 @@ window.StudioSimplex = (() => {
         hoverCell = hit;
         if (hit) {
           const col = workingRows[hit.a][hit.b];
-          $('sa-hover').innerHTML = `Cell <b>(${hit.a}, ${hit.b}, ${hit.c})</b> · color <b>${col}</b> · click to cycle color (mod ${c.r}) &amp; test rigidity!`;
+          $('sa-hover').innerHTML = `Cell <b>(${hit.a}, ${hit.b}, ${hit.c})</b> · color <b>${col}</b> · click to cycle color (mod ${c.r}).`;
         } else {
-          $('sa-hover').textContent = 'Hover any cell to inspect coordinates; click any cell to mutate and watch monochromatic corners flash!';
+          $('sa-hover').textContent = 'Hover any cell to inspect coordinates; click any cell to mutate and highlight monochromatic corners.';
         }
       } else if (t4View === 'slices') {
         const size = c.n - t4Slice;
@@ -254,7 +254,7 @@ window.StudioSimplex = (() => {
         hoverCell = hit ? { a1: hit.a, a2: hit.b, a3: hit.c, a4: t4Slice } : null;
         if (hoverCell) {
           const idx = t4FlatIdx(hoverCell.a1, hoverCell.a2, hoverCell.a3, c.n);
-          $('sa-hover').innerHTML = `Cell <b>(${hoverCell.a1}, ${hoverCell.a2}, ${hoverCell.a3}, ${hoverCell.a4})</b> · bit <b>${workingBits[idx]}</b> · click to flip bit!`;
+          $('sa-hover').innerHTML = `Cell <b>(${hoverCell.a1}, ${hoverCell.a2}, ${hoverCell.a3}, ${hoverCell.a4})</b> · bit <b>${workingBits[idx]}</b> · click to flip bit.`;
         }
       }
     });
@@ -381,7 +381,7 @@ window.StudioSimplex = (() => {
       g.fillText(`Sweeping scale k = ${k} / ${n} (${HJ.binom(n - k + 2, 2)} corners at this scale)`, 14, 24);
     }
 
-    // Bad corners flashing crimson!
+    // Bad corners highlighted in crimson
     if (badCorners.length) {
       const pulse = 0.55 + 0.45 * Math.sin(performance.now() * 0.008);
       g.save();

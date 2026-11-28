@@ -51,7 +51,7 @@ def report(col, t, n, family, K, q, label=''):
     if sym and family == 'comb':
         d = hj.descent_of(col, t, n)
         mc = hj.monochromatic_corners(d, t, n, K)
-        print(f'    simplex cross-check (Lemma 3.1): '
+        print(f'    simplex cross-check (reduction): '
               f'{len(hj.corner_tuples(t, n, K))} corner tuples, '
               f'{len(mc)} monochromatic '
               f'{"✓ agrees" if bool(mc) == bool(mono) else "✗ DISAGREES"}')
@@ -59,23 +59,23 @@ def report(col, t, n, family, K, q, label=''):
 
 
 def demo():
-    print('Certificates from the thesis, re-verified from the definitions:\n')
+    print('Reference certificates re-verified from the definitions:\n')
     cases = [
-        ('Prop. 3.14   ⌊(σ mod 4)/2⌋ on [3]^3 (r=2) — HJ(3,2)=4',
+        ('arXiv:2606.22155   ⌊(σ mod 4)/2⌋ on [3]^3 (r=2) — HJ(3,2)=4',
          hj.preset_halbeisen_33(), 3, 3, 'comb', None, None),
-        ('Thm 4.10     ω=(0,5,7), ψ mod 13 on [3]^3 (r=3)',
+        ('arXiv:2606.22155   ω=(0,5,7), ψ mod 13 on [3]^3 (r=3)',
          hj.preset_ow_057(3), 3, 3, 'comb', None, None),
-        ('Thm 4.11     ω=(0,2,3,5), χ₀ mod 13 on [4]^3 (r=2)',
+        ('arXiv:2606.22155   ω=(0,2,3,5), χ₀ mod 13 on [4]^3 (r=2)',
          hj.preset_ow_0235_mod13(3), 4, 3, 'comb', None, None),
-        ('Thm 3.10     record palette mod 26 on [4]^3 (r=2) — HJ(4,2)≥14',
+        ('arXiv:2606.22155   record palette mod 26 on [4]^3 (r=2) — HJ(4,2)≥14',
          hj.preset_record_42(3), 4, 3, 'comb', None, None),
-        ('Prop. 4.5    12-periodic sum palette on [3]^3 (r=3)',
+        ('12-periodic sum    palette on [3]^3 (r=3)',
          hj.preset_sum_1233(3), 3, 3, 'comb', None, None),
-        ('Lemma 3.3    Table A.1 slice on [3]^3 (r=3)',
+        ('HJBounds           T21^(3) slice on [3]^3 (r=3)',
          hj.preset_record_33_slice(), 3, 3, 'comb', None, None),
-        ('Prop. 6.6    (i+j) mod 4 ∈ {0,1} on Z_4^2, unit lines (r=2)',
+        ('unit-line-free     (i+j) mod 4 ∈ {0,1} on Z_4^2, unit lines (r=2)',
          hj.preset_unitfree_n2(4), 4, 2, 'unit', None, None),
-        ('Prop. 4.1    parity σ mod 2 on [4]^3, bracket K=1 (r=2)',
+        ('bracket K=1        parity σ mod 2 on [4]^3, bracket K=1 (r=2)',
          hj.preset_parity(4, 3), 4, 3, 'comb', 1, None),
     ]
     ok = True
@@ -94,7 +94,7 @@ def main():
     ap.add_argument('--K', type=int, help='bracket restriction L^[K]')
     ap.add_argument('--q', type=int, help='interval restriction L^(q)')
     ap.add_argument('--demo', action='store_true',
-                    help='verify the thesis certificates instead of a file')
+                    help='verify the reference certificates instead of a file')
     args = ap.parse_args()
 
     if args.demo:

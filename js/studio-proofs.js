@@ -1,8 +1,8 @@
 /* =====================================================================
-   Studio 4 — 2026 Breakthrough Theater (7 Interactive Animated Proofs)
-     B1: HJ(4,2) ≤ 276 & 6,931 (3.62×10⁸× collapse, Simplex-Reweight & SOS)
+   Studio 4 — Interactive Proof Visualizations (7 Animated Proofs)
+     B1: HJ(4,2) ≤ 276 & 6,931 (Simplex-Reweight & SOS)
      B2: Subgroup m-Fold Cyclic Zippers (Z_{p,r}^{(m)}) & Mirror Folding
-     B3: Decoupled Simplex Polychromatic Blow-Up (HJ(8,6) ≥ 1.74×10⁹)
+     B3: Decoupled Simplex Polychromatic Blow-Up (HJ(8,6) ≥ 1,745,308,218)
      B4: Frame & Sunflower Upper Bounds for HJ(3,r) (≤ 571, BigInt r=2..6)
      B5: Asymptotic Landscapes (Weil Greedy, Sharp Fourier-L¹, Corner Covers)
      B6: S₄×ℤ₂ Equivariant SAT Atlas & 64-Cube Resolution of T₁₄⁽⁴⁾
@@ -62,9 +62,9 @@ window.StudioProofs = (() => {
     root.innerHTML = `
       <div class="studio-header">
         <div>
-          <span class="eyebrow">Research Observatory · November 2026 Monograph</span>
-          <h1>Animated 2026 Breakthrough Theater</h1>
-          <p>Seven interactive, mathematically verified animations of the latest Hales–Jewett, Polynomial HJ, Graham–Rothschild, spectral SDP, and SAT breakthroughs — every calculation re-verified live in JavaScript.</p>
+          <span class="eyebrow">Interactive Proof Visualizations · Bounds &amp; Certificates</span>
+          <h1>Interactive Proofs &amp; Certificate Animations</h1>
+          <p>Seven interactive visualizations of Hales–Jewett upper and lower bounds, Polynomial HJ, Graham–Rothschild, spectral SDP, and SAT checks — with parameters and certificates checked in JavaScript.</p>
         </div>
       </div>
       <div class="proof-pills" id="pr-pills"></div>
@@ -120,19 +120,19 @@ window.StudioProofs = (() => {
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">Two-Phase Breakthrough: 10¹¹ → 6,931 → 276</span></div>
+          <div class="pane-head"><span class="pane-title">Two-Phase Upper Bound: 10¹¹ → 6,931 → 276</span></div>
           <div class="pane-body">
             <div class="thm-box gold" style="margin-top:0">
-              <span class="thm-label">Headline Breakthrough (2026)</span>
-              <b>HJ(4, 2) ≤ 276</b> (Simplex-Reweighted Nonparametric) &amp; <b>≤ 340</b> (17.6 KB Chevalley-10 JSON) &amp; <b>≤ 6,931</b> (Multinomial SOS+Halo) — a <b>&gt; 3.62 × 10⁸×</b> collapse over Lavrov’s 2016 bound (10¹¹ / 7.55 × 10¹⁰), shattering the uniform Multinomial O(√n) floor (~3,300) by <b>12×</b>!
+              <span class="thm-label">Verified Upper Bounds (2026)</span>
+              <b>HJ(4, 2) ≤ 276</b> (Simplex-Reweighted Nonparametric) &amp; <b>≤ 340</b> (17.6 KB Chevalley-10 JSON) &amp; <b>≤ 6,931</b> (Multinomial SOS+Halo), improving on Lavrov’s 2016 bound (10¹¹).
             </div>
             <p class="field-note" style="font-size:.77rem;color:var(--ink-2)">
-              <b>Phase I — Uniform Multinomial + SOS Quartics Q₀/Q₁ + Halo10b (≤ 6,931):</b> General (a₁,a₂,a₃,a₄)-embeddings + exact rational SOS quartic TV (−14.3%, Lean 4 <code>SOSQuartic</code>) + full-dense Gershgorin audit across all 467 integers m ∈ [3232, 3698] (<code>MARGIN = +1.041e-7</code>).<br><br>
-              <b>Phase II — Simplex-Reweighted Lavrov Theorem (≤ 420 → 380 → 340 → 276):</b> Samples passive letter counts y ∈ T<sub>n−∑a</sub>⁽⁴⁾ with width σ = Θ(n) instead of Θ(√n). By <code>∑(4u_j−M)² = 8(u₀−u₁)² + 8(u₂−u₃)² + 4(2(u₀+u₁)−M)²</code> (Lean 4 <code>SimplexReweight</code>), the Pure 3D Simplex Gaussian target collapses 100% exactly to 1D over m ∈ [1, n]!<br><br>
+              <b>Phase I — Uniform Multinomial + SOS Quartics Q₀/Q₁ + Halo10b (≤ 6,931):</b> General (a₁,a₂,a₃,a₄)-embeddings + rational SOS quartic TV (Lean 4 <code>SOSQuartic</code>) + full-dense Gershgorin audit across all 467 integers m ∈ [3232, 3698] (<code>MARGIN = +1.041e-7</code>).<br><br>
+              <b>Phase II — Simplex-Reweighted Lavrov Bound (≤ 420 → 380 → 340 → 276):</b> Samples passive letter counts y ∈ T<sub>n−∑a</sub>⁽⁴⁾ with width σ = Θ(n) instead of Θ(√n). By <code>∑(4u_j−M)² = 8(u₀−u₁)² + 8(u₂−u₃)² + 4(2(u₀+u₁)−M)²</code> (Lean 4 <code>SimplexReweight</code>), the 3D simplex Gaussian target reduces algebraically to 1D sums over m ∈ [1, n].<br><br>
               <b>Audited Contradiction Margin at n = 276 (84 tuples, σ = 38.45):</b><br>
-              <code>LHS_lower  = 0.490427391055</code> (Gershgorin pad <code>9.45e-17</code>)<br>
+              <code>LHS_lower  = 0.490427391055</code> (Gershgorin pad <code>6.771e-17</code>)<br>
               <code>RHS_upper  = 0.490419469597</code> (exact finite-simplex pooled TV)<br>
-              <span class="ok"><b>MARGIN     = +0.000007921458 &gt; 0</b></span> (&gt; 8.37 × 10¹⁰× larger than Gershgorin error pad!)
+              <span class="ok"><b>MARGIN     = +0.000007921458 &gt; 0</b></span>
             </p>
           </div>
         </div>
@@ -188,7 +188,7 @@ window.StudioProofs = (() => {
         g.textAlign = 'left';
         g.fillText(s.label, padL + barW + 8, y + bh * 0.65);
       });
-      if (cap) cap.innerHTML = 'Log₁₀ scale descent from Lavrov (2016) <b>7.55 × 10¹⁰</b> down to <b>6,931</b> (Multinomial) and <b>276 ★</b> (Simplex-Reweighted Nonparametric, 12× below the ~3,300 Multinomial floor)!';
+      if (cap) cap.innerHTML = 'Log₁₀ scale descent from Lavrov (2016) <b>10¹¹</b> down to <b>6,931</b> (Multinomial) and <b>276</b> (Simplex-Reweighted Nonparametric).';
     } else if (st.b1Tab === 'sos') {
       // Exact SOS Quartic Q0 vs Cauchy-Schwarz quadratic vs max(0, -t)
       const q0 = HJ.buildSOSQuartic(-1671 / 2500, 279 / 250, 233 / 50);
@@ -242,8 +242,8 @@ window.StudioProofs = (() => {
       g.font = '600 11px ui-monospace, monospace'; g.textAlign = 'left';
       g.fillStyle = '#ece8dc'; g.fillText('— max(0, −t) (exact TV)', padL + 10, 22);
       g.fillStyle = '#f26d6d'; g.fillText('--- Cauchy–Schwarz ½(t−1)²/2 → 0.500σ', padL + 10, 38);
-      g.fillStyle = '#3dd697'; g.fillText('— SOS Quartic Q₀(t) = a(t−v)²((t−w)²+η) → 0.428σ (−14.3%!)', padL + 10, 54);
-      if (cap) cap.innerHTML = 'Because the Radon–Nikodym ratio ρ is positively skewed (purple shading, γ₁ ≈ 1.95), exact SOS quartic <b>Q₀</b> hugs <code>max(0, −t)</code> tightly near the bulk, cutting TV error by <b>14.3%</b> with zero algebraic error!';
+      g.fillStyle = '#3dd697'; g.fillText('— SOS Quartic Q₀(t) = a(t−v)²((t−w)²+η) (Lean 4 SOSQuartic)', padL + 10, 54);
+      if (cap) cap.innerHTML = 'Because the Radon–Nikodym ratio ρ is positively skewed, exact rational SOS quartic <b>Q₀</b> closely approximates <code>max(0, −t)</code> over its bulk while keeping a rigorous polynomial upper bound.';
     } else {
       // 69 Active 4-Tuples weight spectrum
       const tups = d.active_tuples;
@@ -261,8 +261,8 @@ window.StudioProofs = (() => {
       g.fillStyle = '#ece8dc'; g.font = '600 11px ui-monospace, monospace'; g.textAlign = 'left';
       g.fillText(`69 Active 4-Tuples (out of 53,145 candidates) in RD17 Certificate at n = 6,931`, padL, 20);
       g.fillStyle = '#9aa8b8'; g.font = '10px ui-monospace, monospace';
-      g.fillText('Color = (a₁+a₂+a₃+a₄) mod 4  ·  All 4 residue classes balanced → ∑R_k drops from 0.52 to 0.0388!', padL, h - 14);
-      if (cap) cap.innerHTML = 'Highest-weight tuple: <code>(1,3,3,4)</code> (weight 0.0751), <code>(1,1,1,1)</code> (0.0726), <code>(1,1,4,4)</code> (0.0587). Mixing residue classes mod 4 kills Lavrov’s parity oscillation!';
+      g.fillText('Color = (a₁+a₂+a₃+a₄) mod 4  ·  All 4 residue classes balanced (∑R_k = 0.0388 at n=6,931)', padL, h - 14);
+      if (cap) cap.innerHTML = 'Highest-weight tuples mix residue classes mod 4, avoiding parity concentration across blocks.';
     }
   }
 
@@ -301,12 +301,12 @@ window.StudioProofs = (() => {
           <div class="pane-head"><span class="pane-title">16 Verified Zipper Certificates</span></div>
           <div class="pane-body">
             <select id="b2-sel" style="margin-bottom:10px">
-              ${HJ_DATA.zippers.map((rec, i) => `<option value="${i}" ${i === st.zipIdx ? 'selected' : ''}>(t=${rec.t}, r=${rec.r}) m=${rec.m}, p=${rec.p} → HJ ≥ ${rec.HJ_lower_bound.toLocaleString()} ${rec.status.includes('record') ? '★ RECORD' : ''}</option>`).join('')}
+              ${HJ_DATA.zippers.map((rec, i) => `<option value="${i}" ${i === st.zipIdx ? 'selected' : ''}>(t=${rec.t}, r=${rec.r}) m=${rec.m}, p=${rec.p} → HJ ≥ ${rec.HJ_lower_bound.toLocaleString()} ${rec.status.includes('record') ? '(record)' : ''}</option>`).join('')}
             </select>
             <div class="thm-box ${ver.ok ? 'good' : ''}">
               <span class="thm-label">Live In-Browser Verification</span>
               Checked ALL <b>${ver.checked.toLocaleString()}</b> pairs (y, q) ∈ 𝔽<sub>${z.p}</sub> × ℤ<sub>${z.m}</sub> → <b>${ver.bad} monochromatic translates ✓</b><br>
-              Certifies <b>HJ(${z.t}, ${z.r}) ≥ ${ver.hjBound.toLocaleString()}</b> and <b>κ<sub>ow</sub> ≥ ${ver.kappaBound.toLocaleString()}</b>!
+              Certifies <b>HJ(${z.t}, ${z.r}) ≥ ${ver.hjBound.toLocaleString()}</b> and <b>κ<sub>ow</sub> ≥ ${ver.kappaBound.toLocaleString()}</b>.
             </div>
             <div class="info-line">
               <b>Prime &amp; Root:</b> p = ${z.p}, g = ${z.g} (m = ${z.m} | r = ${z.r})<br>
@@ -425,12 +425,12 @@ window.StudioProofs = (() => {
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">10 New World Records &amp; 4 Polychromatic Blocks</span></div>
+          <div class="pane-head"><span class="pane-title">10 Lower-Bound Factorizations &amp; 4 Polychromatic Blocks</span></div>
           <div class="pane-body">
             <div class="thm-box gold" style="margin-top:0">
-              <span class="thm-label">Decoupled Simplex Blow-Up Theorem (2026)</span>
+              <span class="thm-label">Decoupled Simplex Blow-Up (arXiv:2611.22205 · HJBounds.simplex_quotient_step)</span>
               <b>HJ<sub>ow</sub>(t, r) ≥ q · HJ<sub>ow</sub>(t, r − ⌈r / h⌉)</b><br>
-              Eliminates BOTH arithmetic-progression restriction AND division by (t − 1)!
+              Avoids arithmetic-progression restriction and division by (t − 1).
             </div>
             <select id="b3-sel" style="margin-bottom:10px">
               ${HJ_DATA.blowups.map((b, i) => `<option value="${i}" ${i === st.buRecordIdx ? 'selected' : ''}>HJ(${b.t}, ${b.r}) ≥ ${b.HJ_lower_bound.toLocaleString()}  (q=${b.q}, h=${b.h} × ${b.base_HJ.toLocaleString()})</option>`).join('')}
@@ -485,7 +485,7 @@ window.StudioProofs = (() => {
     g.fillText('π_q(a) = ⌊a / q⌋', w * 0.525, h * 0.5 - 10);
 
     if (st.buCase === 1) {
-      // Case 1: q does not divide k — 3 corner vertices land in ALL h polychromatic classes -> disjoint forbidden blocks!
+      // Case 1: q does not divide k — corner vertices land in all h polychromatic classes -> disjoint forbidden blocks.
       const pts = [
         { x: big.A.x + 38, y: big.A.y - 26, c: 0, blk: '∉ B₁' },
         { x: big.B.x - 38, y: big.B.y - 26, c: 1, blk: '∉ B₂' },
@@ -504,9 +504,9 @@ window.StudioProofs = (() => {
       g.fillText('Since [r] = B₁ ⊔ B₂ ⊔ … ⊔ Bₕ,', w * 0.76, h * 0.24);
       g.fillStyle = '#3dd697';
       g.fillText('no single color lies outside all Bᵢ ✓', w * 0.76, h * 0.31);
-      $('b3-info').innerHTML = '<b>Case 1 (q ∤ k):</b> The modular residue ⟨ω⁽¹⁾, v + k eⱼ⟩ mod q hits every polychromatic class m⁻¹(1)…m⁻¹(h), forbidding every color block Bᵢ simultaneously!';
+      $('b3-info').innerHTML = '<b>Case 1 (q ∤ k):</b> The modular residue ⟨ω⁽¹⁾, v + k eⱼ⟩ mod q hits every polychromatic class m⁻¹(1)…m⁻¹(h), forbidding every color block Bᵢ simultaneously.';
     } else {
-      // Case 2: q divides k — constant residue u0, corner maps onto smaller corner in base simplex!
+      // Case 2: q divides k — constant residue u0, corner maps onto smaller corner in base simplex.
       const bPts = [
         { x: big.A.x + 28, y: big.A.y - 20 },
         { x: big.B.x - 28, y: big.B.y - 20 },
@@ -530,7 +530,7 @@ window.StudioProofs = (() => {
         g.beginPath(); g.arc(px, py, 6, 0, Math.PI * 2); g.fillStyle = PAL[sPts[i].c]; g.fill();
         g.beginPath(); g.arc(sPts[i].x, sPts[i].y, 9, 0, Math.PI * 2); g.fillStyle = PAL[sPts[i].c]; g.fill();
       }
-      $('b3-info').innerHTML = '<b>Case 2 (q | k):</b> Residue u₀ = ⟨ω⁽¹⁾, v⟩ mod q is constant across the corner; injection φ_{u₀} preserves distinctness while π_q maps C_{qk\',v} cleanly onto C_{k\',v\'} in the corner-free base simplex!';
+      $('b3-info').innerHTML = '<b>Case 2 (q | k):</b> Residue u₀ = ⟨ω⁽¹⁾, v⟩ mod q is constant across the corner; injection φ_{u₀} preserves distinctness while π_q maps C_{qk\',v} onto C_{k\',v\'} in the corner-free base simplex.';
     }
   }
 
@@ -564,8 +564,8 @@ window.StudioProofs = (() => {
           <div class="pane-head"><span class="pane-title">Exact BigInt Frame Verifier (r = 2..6)</span></div>
           <div class="pane-body">
             <div class="thm-box" style="margin-top:0">
-              <span class="thm-label">Why Naive 1D Pigeonhole (≤ 61) Fails vs True Frame Bound (571)</span>
-              Two rows x₁ &lt; x₂ in Block 1 force a mono line only when colliding on <b>both</b> color pair (c, c') <b>and</b> the full frame pair (π₂, π₃) ∈ F₂ × F₃ (size C(n₂+1,2)·C(n₃+1,2)). At (n₂,n₃)=(35,3), CaDiCaL finds a line-free coloring with <b>zero</b> valid pairs!
+              <span class="thm-label">Balanced-Pair Frame Criterion</span>
+              Two rows x₁ &lt; x₂ in Block 1 force a mono line when colliding on both color pair (c, c') and the full frame pair (π₂, π₃) ∈ F₂ × F₃ (size C(n₂+1,2)·C(n₃+1,2)). At (n₂,n₃)=(35,3), CaDiCaL finds a line-free coloring with zero valid pairs.
             </div>
             <div id="b4-table"></div>
             <button class="btn btn-sm btn-good" id="b4-vbig" style="margin-top:10px">✓ Re-Verify All 5 Bounds via Exact BigInt</button>
@@ -598,10 +598,10 @@ window.StudioProofs = (() => {
     const el = $('b4-res');
     if (!el) return;
     if (!res.valid) {
-      el.innerHTML = `<span class="no">s₂ = 0 (insufficient density for pigeonhole) — increase n₂ or n₃!</span>`;
+      el.innerHTML = `<span class="no">s₂ = 0 (insufficient density for pigeonhole) — increase n₂ or n₃.</span>`;
     } else {
-      const isOpt = st.frN2 === 85 && st.frN3 === 40;
-      el.innerHTML = `Blocks (n₁, n₂, n₃) = <b>(${res.n1}, ${st.frN2}, ${st.frN3})</b> → <b>HJ(3,3) ≤ ${res.total}</b> ${isOpt ? '<span class="ok">★ UNIQUE GLOBAL MINIMUM!</span>' : `(E₂=${res.E2.toLocaleString()}, s₂=${res.s2.toLocaleString()})`}`;
+      const isOpt = res.total === 571;
+      el.innerHTML = `Blocks (n₁, n₂, n₃) = <b>(${res.n1}, ${st.frN2}, ${st.frN3})</b> → <b>HJ(3,3) ≤ ${res.total}</b> ${isOpt ? '<span class="ok">(GLOBAL MINIMUM · 46 optimal triples)</span>' : `(E₂=${res.E2.toLocaleString()}, s₂=${res.s2.toLocaleString()})`}`;
     }
   }
 
@@ -639,7 +639,7 @@ window.StudioProofs = (() => {
     g.strokeStyle = '#ffffff'; g.lineWidth = 2;
     g.beginPath(); g.arc(ox, oy, 8, 0, Math.PI * 2); g.stroke();
     g.fillStyle = '#ffffff'; g.font = '700 10px ui-monospace, monospace';
-    g.fillText('★ 571 (85,40)', ox + 11, oy + 4);
+    g.fillText('min 571 ((85,40) & 45 other pairs)', ox + 11, oy + 4);
 
     // Current crosshair
     const cx = xOf(st.frN2), cy = yOf(st.frN3);
@@ -673,16 +673,16 @@ window.StudioProofs = (() => {
           <div class="pane-head"><span class="pane-title">Sharp Fourier-L¹ Optimality &amp; Corner-Free Covering</span></div>
           <div class="pane-body">
             <div class="thm-box" style="margin-top:0">
-              <span class="thm-label">Sharp Fourier-L¹ Optimality Theorem (Breakthrough 3)</span>
+              <span class="thm-label">Sharp Fourier-L¹ Optimality (arXiv:2611.22205)</span>
               Over all non-negative polynomial detectors P : μ<sub>r</sub><sup>M</sup> → ℝ<sub>≥0</sub> vanishing outside Ω = (μ<sub>r</sub>\\{1})<sup>M</sup>:<br>
               <b>SNR(P) ≤ [(M−2)2<sup>M−1</sup> + 1]⁻¹</b> (for all M, r ≥ 2; attained by <b>1<sub>Ω</sub></b>, uniquely for r = 2).<br>
-              Hence <code>(log₂ r / 2(r−1)) · (t−1) r^{t−1}</code> is the exact mathematical ceiling of single-step triangle-inequality Weil detectors!
+              Hence <code>(log₂ r / 2(r−1)) · (t−1) r^{t−1}</code> is the ceiling of single-step triangle-inequality Weil detectors.
             </div>
             <div class="thm-box good">
               <span class="thm-label">Fixed-t Corner-Free Covering &amp; JLLOS Quasipolynomial Sandwich</span>
               Covering T<sub>n</sub><sup>(t)</sup> by random translates of a corner-free subset of [0,n]<sup>t−1</sup> yields for t = 3 (Green 2021 + JLLOS 2025):<br>
               <b>2<sup>(0.30118 − o(1))(log₂ r)²</sup> ≤ HJ<sub>sym</sub>(3, r) ≤ exp(O((log r)¹²⁰⁰))</b><br>
-              More than doubling the best 3-AP vdW transfer (0.14074 (log₂ r)²), and for general t ≥ 3 giving <b>log₂ HJ<sub>sym</sub>(t, r) ≥ c<sub>t</sub> (log₂ r)<sup>⌈log₂ t⌉</sup></b>!
+              More than doubling the 3-AP vdW transfer (0.14074 (log₂ r)²), and for general t ≥ 3 giving <b>log₂ HJ<sub>sym</sub>(t, r) ≥ c<sub>t</sub> (log₂ r)<sup>⌈log₂ t⌉</sup></b>.
             </div>
             <table class="stats">
               <tr><th>t</th><th>s = ⌈log₂ t⌉</th><th>Baseline Coeff</th><th>Simplex Corner</th><th>Gain</th></tr>
@@ -734,7 +734,7 @@ window.StudioProofs = (() => {
       });
       g.font = '600 11px ui-monospace, monospace'; g.textAlign = 'left';
       g.fillStyle = '#f0a52b'; g.fillText('— Asymptotic Weil Ceiling (t−1)·2^{t−2}', padL + 10, 22);
-      g.fillStyle = '#3dd697'; g.fillText('— Sharpened Binomial Weil Primes (1.09×–1.66× larger!)', padL + 10, 38);
+      g.fillStyle = '#3dd697'; g.fillText('— Sharpened Binomial Weil Primes (1.09×–1.66× larger)', padL + 10, 38);
       g.fillStyle = '#56b4e9'; g.fillText('— Original Majorized Weil Primes', padL + 10, 54);
       if (cap) cap.innerHTML = 'Exact binomial sums increase certified greedy primes at r=2 from <code>167…3,170,281</code> up to <b>277…3,454,967</b> (t=8..20).';
     } else {
@@ -760,7 +760,7 @@ window.StudioProofs = (() => {
       g.font = '600 11px ui-monospace, monospace'; g.textAlign = 'left';
       g.fillStyle = '#3dd697'; g.fillText('■ Direct Simplex Corner-Free Covering Multiplier (log₂ r)^s', padL + 8, 22);
       g.fillStyle = '#56b4e9'; g.fillText('■ 1D Van der Waerden / Behrend Transfer Baseline (1.00×)', padL + 8, 38);
-      if (cap) cap.innerHTML = 'At t = 3, Green (2021) + JLLOS (2025) trap <b>HJ<sub>sym</sub>(3,r)</b> inside the quasipolynomial window <code>2^{(0.30118−o(1))(log₂ r)²} ≤ HJ<sub>sym</sub>(3,r) ≤ exp(O((log r)¹²⁰⁰))</code>!';
+      if (cap) cap.innerHTML = 'At t = 3, Green (2021) + JLLOS (2025) give corner-free / quasipolynomial bounds for <b>HJ<sub>sym</sub>(3,r)</b>.';
     }
   }
 
@@ -778,7 +778,7 @@ window.StudioProofs = (() => {
             <div class="canvas-box"><canvas id="b6-cv" height="320"></canvas></div>
             <div class="info-line">
               <b>Resolution of Open Timeout:</b> T₁₄⁽⁴⁾ (680 cells, 172 orbits, 1,190 clauses) split into <b>2⁶ = 64 cubes</b> on the 6 highest-degree orbits across <b>16 parallel CaDiCaL 1.9.5 threads</b> (plus triple-solver verification with CryptoMiniSat 5.18 &amp; CaDiCaL 3.0.0).<br>
-              <b>Wall-clock:</b> ${cu.wall_clock_seconds}s · <b>CPU:</b> ${cu.total_cpu_seconds}s · <b>Cube range:</b> ${cu.min_cube_seconds}s – ${cu.max_cube_seconds}s · <b>Exact Reach: HJ<sub>C₄-flip</sub>(4,2) = 14!</b>
+              <b>Wall-clock:</b> ${cu.wall_clock_seconds}s · <b>CPU:</b> ${cu.total_cpu_seconds}s · <b>Cube range:</b> ${cu.min_cube_seconds}s – ${cu.max_cube_seconds}s · <b>Reach: HJ<sub>C₄-flip</sub>(4,2) ≥ 14 (Lean), ≤ 14 (SAT, no proof trace).</b>
             </div>
           </div>
         </div>
@@ -797,7 +797,7 @@ window.StudioProofs = (() => {
               `).join('')}
             </table>
             <div class="info-line" style="margin-top:10px">
-              <b>Additional 2026 Eliminations:</b> All <b>142 / 142</b> normalized 4-letter one-weight vectors of diameter D ≤ 13 are <b>UNSAT</b> at n=14; and <b>t22rot</b> (rotation-equivariant T₂₂⁽³⁾) is <b>double-solver UNSAT</b> (<code>cadical195</code> + <code>cadical300</code>)!
+              <b>Solver Benchmark Note:</b> Permutation/flip symmetry checks are cataloged in <code>hj-vdw-reproducibility/docs/RESULTS_AND_TABLES.md</code>; <code>t22rot_independent.cnf</code> remains an open SAT benchmark without a checked proof trace.
             </div>
           </div>
         </div>
@@ -851,7 +851,7 @@ window.StudioProofs = (() => {
               <span class="mono" style="font-size:.74rem;color:var(--ink-2)">Toggle active subset γ ⊆ [5]:</span>
               ${[1, 2, 3, 4, 5].map(j => `<button class="btn btn-sm ${st.phjGamma.includes(j) ? 'btn-primary' : ''}" data-gj="${j}">${j}</button>`).join('')}
             </div>
-            <div class="info-line">Click indices 1..5 to mutate γ: watch the <b>Cartesian product γ² ⊆ [5]²</b> expand while its intersection with the <b>main diagonal Δ</b> recovers γ identically — giving an exact shadow map onto [q+1]<sup>N</sup>!</div>
+            <div class="info-line">Click indices 1..5 to mutate γ: watch the <b>Cartesian product γ² ⊆ [5]²</b> expand while its intersection with the <b>main diagonal Δ</b> recovers γ identically — giving an exact shadow map onto [q+1]<sup>N</sup>.</div>
           </div>
         </div>
         <div class="pane">
@@ -867,8 +867,8 @@ window.StudioProofs = (() => {
               d-th power subgroup |H<sub>${cert.d}</sub>| = <b>${ver.subgroupSize}</b> (checked ${ver.checked.toLocaleString()} homothets) → <b>${ver.bad} mono ✓</b> · LB = <b>${ver.lowerBound}</b>
             </div>
             <div class="thm-box violet">
-              <span class="thm-label">Graham–Rothschild Linear-in-m Multiplier (Breakthrough 5)</span>
-              Under Condition (Z<sub>p,r</sub><sup>(m₀)</sup>): <b>GR<sub>ow</sub>(t, m, 0, r) ≥ m · m₀ p + 1</b>!<br>
+              <span class="thm-label">Graham–Rothschild Linear-in-m Multiplier</span>
+              Under Condition (Z<sub>p,r</sub><sup>(m₀)</sup>): <b>GR<sub>ow</sub>(t, m, 0, r) ≥ m · m₀ p + 1</b>.<br>
               <div class="slider-row" style="margin-top:8px">
                 <span class="nm">m</span>
                 <input type="range" id="b7-grm" min="1" max="10" value="${st.grM}">

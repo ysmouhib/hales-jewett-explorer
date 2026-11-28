@@ -1,6 +1,6 @@
 /* =====================================================================
-   The Hales–Jewett Explorer v2.0 — Observatory & Initiation Design System
-   Dark Observatory default + Monograph Light mode
+   The Hales–Jewett Explorer v2.1 — Research & Initiation Design System
+   Dark default + Light mode
    ===================================================================== */
 
 :root,
@@ -115,7 +115,7 @@ pre {
 pre code { background: none; border: 0; padding: 0; white-space: pre; }
 .math { font-family: var(--serif); font-style: italic; }
 
-/* ── Top Observatory Navbar ─────────────────────────────────────────── */
+/* ── Top Navigation Bar ──────────────────────────────────────────────── */
 .topbar {
   position: sticky;
   top: 0;
@@ -240,7 +240,7 @@ pre code { background: none; border: 0; padding: 0; white-space: pre; }
 }
 .icon-btn:hover { border-color: var(--accent); color: var(--ink); }
 
-/* ── Live Breakthrough Ticker Strip ─────────────────────────────────── */
+/* ── Current Bounds Strip ────────────────────────────────────────────── */
 .hero-strip {
   border-bottom: 1px solid var(--hair);
   background: linear-gradient(90deg, rgba(86, 180, 233, 0.06), rgba(182, 142, 255, 0.05), rgba(240, 165, 43, 0.06));

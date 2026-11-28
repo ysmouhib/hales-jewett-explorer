@@ -1,8 +1,8 @@
 /* =====================================================================
-   Extras — Pure Rado (§2.4) & Gallai math (Node-testable HJPURE)
+   Extras — Pure Rado & Gallai homothety math (Node-testable HJPURE, arXiv:2606.22155)
    ---------------------------------------------------------------------
    UI panels now live cleanly in js/studio-cube.js and js/studio-graphs.js;
-   this module stays 100% pure and passes js/test-extras.js directly.
+   this module stays pure and passes js/test-extras.js directly.
    ===================================================================== */
 'use strict';
 const HJPURE = (() => {
@@ -13,7 +13,7 @@ const HJPURE = (() => {
   };
 
   // sorted distinct values, translated to min 0 and divided by the gcd
-  // (Lemma 2.17: the pattern matters only up to ±c·S + d)
+  // (homothet avoidance depends on S only up to ±c·S + d)
   function normaliseS(vals) {
     const raw = [...new Set(vals)].sort((a, b) => a - b);
     if (raw.length < 2) return { raw, S0: raw.map(x => x - (raw[0] || 0)), g: 1 };
@@ -22,7 +22,7 @@ const HJPURE = (() => {
     return { raw, S0: raw.map(s => (s - raw[0]) / g), g };
   }
 
-  // Prop. 2.19: a basis of the lattice Λ_s of affine dependencies of s,
+  // Basis of the lattice Λ_s of affine dependencies of s,
   // one 3-term relation per consecutive triple; each equation has
   // coefficient sum 0 (Rado's column condition) and ⟨c, s⟩ = 0.
   function radoEquations(S0) {
@@ -48,7 +48,7 @@ const HJPURE = (() => {
     return eqs;
   }
 
-  // Exact scan of Lemma 2.14: forward homothets b + k·S_ω vs reflected b + k·(−S_ω)
+  // Exact homothet scan: forward b + k·S_ω vs reflected b + k·(−S_ω)
   function homothetScan(HJref, t, n, omega, chi, reflected) {
     const mn = Math.min(...omega), mx = Math.max(...omega);
     const pat = reflected ? omega.map(o => mn + mx - o) : omega;
@@ -83,14 +83,14 @@ const HJPURE = (() => {
     '3|0,1,3': { G: '42', bound: '14', note: 'exact (Mouhib 2026); R₃(z+2x=3y) = 29' },
     '3|0,1,4': { G: '57', bound: '14', note: 'exact (Mouhib 2026); R₃(z+3x=4y) = 54' },
     '3|0,1,5': { G: '70', bound: '14', note: 'exact (Mouhib 2026); R₃(z+4x=5y) = 55' },
-    '3|0,2,5': { G: '77', bound: '16', note: 'exact (76-cell witness + 119 MB DRAT UNSAT proof!)' },
+    '3|0,2,5': { G: '77', bound: '16', note: 'exact (76-cell witness + Kissat & CryptoMiniSat UNSAT, arXiv:2606.22155)' },
     '4|0,1,3': { G: '≥ 94', bound: '≥ 31', note: 'while R₄(z+2x=3y) ≥ 59 (58-cell witness, refuting 44)' },
     '2|0,1,2,3': { G: '35', bound: '12', note: '= W(4;2)' },
     '3|0,1,2,3': { G: '293', bound: '98', note: '= W(4;3)' },
     '2|0,2,3,5': { G: '67', bound: '14', note: 'AGL(1,13)-orbit champion for HJ(4,2) ≥ 14' },
     '2|0,1,5,6': { G: '80', bound: '14', note: 'second AGL(1,13)-orbit champion for HJ(4,2) ≥ 14' },
-    '2|0,1,6,7': { G: '79', bound: '12', note: 'exact (Mouhib–Halbeisen 2026, Table 4)' },
-    '2|0,3,4,7': { G: '79', bound: '12', note: 'exact (Mouhib–Halbeisen 2026, Table 4)' }
+    '2|0,1,6,7': { G: '79', bound: '12', note: 'exact (Mouhib–Halbeisen 2026, arXiv:2606.22155)' },
+    '2|0,3,4,7': { G: '79', bound: '12', note: 'exact (Mouhib–Halbeisen 2026, arXiv:2606.22155)' }
   };
 
   return { normaliseS, radoEquations, homothetScan, KNOWN_G };

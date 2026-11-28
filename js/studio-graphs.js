@@ -1,8 +1,8 @@
 /* =====================================================================
    Studio 5 — Forcing Structures, Intrinsic 4-Clique-Coherence & Two Worlds
    • Live Line Intersection Graph G([t]^n) synced with Cube Lab
-   • Breakthrough 6: Non-Pencil 2-Parameter Plane Triangles (Size 3) vs
-     Word-Pencil Cliques (Size ≥ 4 for n ≥ 4) — resolving Question 7.35!
+   • Non-Pencil 2-Parameter Plane Triangles (Size 3) vs
+     Word-Pencil Cliques (Size ≥ 4 for n ≥ 4)
    • Live Corner Hypergraph C^(t)_n + Clean Cell-Rainbow K_{t+1} toggle
    • Interactive Two Worlds & Rado–Deuber Join Map + Paley P(17) Demo
    ===================================================================== */
@@ -36,19 +36,19 @@ window.StudioGraphs = (() => {
     POINT: {
       title: 'Point World — Hales–Jewett, Type Simplex & Additive Shadows',
       badge: 'Translation-Invariant · Density-Forcing',
-      desc: 'Projects cubes [t]ⁿ via type(w) onto the Type Simplex Tₙ⁽ᵗ⁾ (and Disjointness Complex Dₙ⁽ᵗ⁾), and via ⟨ω, type(w)⟩ onto 1D additive homothets b + k·S_ω (Gallai & Van der Waerden). Because configurations are translation-invariant, they survive at positive density (Roth, Szemerédi, Density Hales–Jewett)!',
+      desc: 'Projects cubes [t]ⁿ via type(w) onto the Type Simplex Tₙ⁽ᵗ⁾ (and Disjointness Complex Dₙ⁽ᵗ⁾), and via ⟨ω, type(w)⟩ onto 1D additive homothets b + k·S_ω (Gallai & Van der Waerden). Because configurations are translation-invariant, they survive at positive density (Roth, Szemerédi, Density Hales–Jewett).',
       formula: 'HJ(t,r) ≥ ⌈(G_r(S_ω)−1)/D_ω⌉  ·  DHJ(t,δ) < ∞  ·  Product Rule: CRT & Decoupled Blow-Up'
     },
     EDGE: {
       title: 'Edge World — Dual Ramsey, Graph Ramsey, Paley & Schur',
       badge: '0-Anchored · Thresholds Only (No Density)',
-      desc: 'The Minima Pre-Adjunction Φ sends (k+1)-block partitions to their non-first minima, transferring Dual Ramsey to Graph/Hypergraph Ramsey R_r^{(k)}(m), Folkman finite sums, and Schur numbers s(r). Not translation-invariant (odd numbers have density 1/2 yet are sum-free!), so density versions fail.',
+      desc: 'The Minima Pre-Adjunction Φ sends (k+1)-block partitions to their non-first minima, transferring Dual Ramsey to Graph/Hypergraph Ramsey R_r^{(k)}(m), Folkman finite sums, and Schur numbers s(r). Not translation-invariant (odd numbers have density 1/2 yet are sum-free), so density versions fail.',
       formula: 's(m+n) ≥ (2s(m)+1)s(n)+s(m)  ·  R₃(3)=17 (Clebsch 𝔽₁₆)  ·  R(4,4)=18 (Paley P(17))'
     },
     RADO: {
       title: 'The Join Hom(S) ∨ BS_{m+1}: Rado & Deuber (m, p, c)-Sets',
       badge: 'Reunification of Both Worlds',
-      desc: 'Rado’s Columns Condition for Ax = 0 reunites both worlds inside Deuber’s (m,p,c)-sets: Row R₀ carries the translation-invariant Point Homothet block I₁ (∑ c_j = 0, density regular!), while Rows R₁…R_{ℓ−1} carry the 0-anchored Edge Block Sums I₂…I_ℓ!',
+      desc: 'Rado’s Columns Condition for Ax = 0 reunites both worlds inside Deuber’s (m,p,c)-sets: Row R₀ carries the translation-invariant Point Homothet block I₁ (∑ c_j = 0, density regular), while Rows R₁…R_{ℓ−1} carry the 0-anchored Edge Block Sums I₂…I_ℓ.',
       formula: 'D(m,p,1) ⪯ Hom(S) ∨ BS_{m+1}  ·  Density regular iff single block I₁=[n] (∑ a_i = 0)'
     }
   };
@@ -58,9 +58,9 @@ window.StudioGraphs = (() => {
     root.innerHTML = `
       <div class="studio-header">
         <div>
-          <span class="eyebrow">Structural Forcing &amp; Category Architecture · Breakthrough 6</span>
+          <span class="eyebrow">Structural Forcing &amp; Category Architecture</span>
           <h1>Forcing Graphs, Intrinsic Coherence &amp; The Two Worlds</h1>
-          <p>Both forcing canvases stay <b>live-synced</b> with your colouring in Cube Lab. Inspect the 2026 Intrinsic 4-Clique-Coherence theorem resolving Question 7.35, and explore the unified Point vs. Edge Ramsey Shadow architecture.</p>
+          <p>Both forcing canvases stay <b>live-synced</b> with your colouring in Cube Lab. Inspect Intrinsic 4-Clique-Coherence of G([t]ⁿ) and explore the unified Point vs. Edge Ramsey Shadow architecture.</p>
         </div>
         <button class="btn btn-sm btn-primary" id="gr-goto-cube">← Edit Coloring in Cube Lab</button>
       </div>
@@ -78,8 +78,8 @@ window.StudioGraphs = (() => {
             <div class="canvas-box"><canvas id="igraph" height="350"></canvas></div>
             <div class="info-line" id="igraphInfo"></div>
             <div class="thm-box violet" id="np-thm" style="margin-bottom:0">
-              <span class="thm-label">Breakthrough 6 · Intrinsic 4-Clique-Coherence (Resolving Q7.35)</span>
-              Every non-pencil clique in G([t]ⁿ) is a <b>2-parameter plane triangle of size 3</b>: <code>{Π(∗,v), Π(u,∗), Π(∗,∗)}</code> (count = C(t,2)·[(t+2)ⁿ − 2(t+1)ⁿ + tⁿ]). Since every word-pencil P(x) has size λ(x) ≥ 4 for n ≥ 4, <b>word-pencils are intrinsically the maximal cliques of size ≥ 4 in the unlabeled graph G([t]ⁿ)</b>!
+              <span class="thm-label">Intrinsic 4-Clique Coherence (HJBounds.pencil_size_ge_4_all · hj.py)</span>
+              Every non-pencil clique in G([t]ⁿ) is a <b>2-parameter plane triangle of size 3</b>: <code>{Π(∗,v), Π(u,∗), Π(∗,∗)}</code> (count = C(t,2)·[(t+2)ⁿ − 2(t+1)ⁿ + tⁿ]). Since every word-pencil P(x) has size λ(x) ≥ 4 for n ≥ 4, <b>word-pencils are intrinsically the maximal cliques of size ≥ 4 in the unlabeled graph G([t]ⁿ)</b>.
             </div>
           </div>
         </div>
@@ -259,7 +259,7 @@ window.StudioGraphs = (() => {
     });
     g.globalAlpha = 1;
 
-    // Highlight active Non-Pencil Plane Triangle (Breakthrough 6!)
+    // Highlight active Non-Pencil Plane Triangle
     let npMsg = '';
     if (showNonPencil && C.npTris.length) {
       const tri = C.npTris[npTriIdx % C.npTris.length];
@@ -271,7 +271,7 @@ window.StudioGraphs = (() => {
       g.moveTo(pos[i1].x, pos[i1].y); g.lineTo(pos[i2].x, pos[i2].y); g.lineTo(pos[i3].x, pos[i3].y);
       g.closePath(); g.fill(); g.stroke();
       g.restore();
-      npMsg = `<br><span style="color:var(--violet)"><b>Non-Pencil Plane Triangle #${(npTriIdx % C.npTris.length) + 1}/${C.npTris.length}</b></span> (formula exact = ${HJ.nonPencilTriangleFormula(S.t, S.n)} ✓): plane <code>${tri.plane}</code> (u=${tri.u}, v=${tri.v}) → lines <code>{${tri.labels.join(', ')}}</code> with <b>empty triple intersection</b>!`;
+      npMsg = `<br><span style="color:var(--violet)"><b>Non-Pencil Plane Triangle #${(npTriIdx % C.npTris.length) + 1}/${C.npTris.length}</b></span> (formula exact = ${HJ.nonPencilTriangleFormula(S.t, S.n)} ✓): plane <code>${tri.plane}</code> (u=${tri.u}, v=${tri.v}) → lines <code>{${tri.labels.join(', ')}}</code> with <b>empty triple intersection</b>.`;
     }
 
     C.lines.forEach((l, i) => {
@@ -289,11 +289,11 @@ window.StudioGraphs = (() => {
       const sm = starCols.size === 1 && C.starOf[hovV].length > 0;
       const lm = l.points.every(p => col[p] === col[l.points[0]]);
       HJX.boostWords(l.points);
-      $('igraphInfo').innerHTML = `Line <b>${l.label}</b>: star of ${C.starOf[hovV].length} edges — star mono: <b>${sm ? 'yes' : 'no'}</b> ⇔ line mono: <b>${lm ? 'yes' : 'no'}</b> <span class="ok">✓ (Lemma 7.5)</span>${npMsg}`;
+      $('igraphInfo').innerHTML = `Line <b>${l.label}</b>: star of ${C.starOf[hovV].length} edges — star mono: <b>${sm ? 'yes' : 'no'}</b> ⇔ line mono: <b>${lm ? 'yes' : 'no'}</b> <span class="ok">✓ (line–star correspondence)</span>${npMsg}`;
     } else if (hovClass) {
       const e = C.edges[igHover.i];
       HJX.boostWords([e.word]);
-      $('igraphInfo').innerHTML = `Edge at word <b>${W[e.word].join('')}</b>: word-pencil coherence clique has <b>${hovClass.size}</b> edges (Prop. 7.6).${npMsg}`;
+      $('igraphInfo').innerHTML = `Edge at word <b>${W[e.word].join('')}</b>: word-pencil coherence clique has <b>${hovClass.size}</b> edges (pencil size ≥ 4 for n ≥ 4).${npMsg}`;
     } else {
       $('igraphInfo').innerHTML = base;
     }
@@ -407,13 +407,13 @@ window.StudioGraphs = (() => {
       }
     }
     const b = $('b-k4');
-    if (b) { b.disabled = S.n < 2; b.innerHTML = (k4on ? 'Hide' : 'Show') + ` Clean K<sub>${S.t + 1}</sub> (Prop. 7.26)`; b.classList.toggle('btn-gold', k4on); }
+    if (b) { b.disabled = S.n < 2; b.innerHTML = (k4on ? 'Hide' : 'Show') + ` Clean K<sub>${S.t + 1}</sub>`; b.classList.toggle('btn-gold', k4on); }
     $('chyperStats').innerHTML = `|V| = <b>${HJ.binom(S.n + S.t - 1, S.t - 1)}</b> cells · |E| = <b>${HJ.binom(S.n + S.t - 1, S.t)}</b> corner tuples · each cell in exactly n=${S.n} edges (pencil K<sub>${S.n}</sub>)` + (descent ? ` · mono corners: <b>${monoCount}</b>` : '');
     const lll = 2 + Math.floor((Math.pow(S.r, S.t - 1) / Math.E - 1) / S.t);
-    $('lllVal').innerHTML = `Lovász Local Lemma on C⁽${S.t}⁾ₙ (Thm 7.28): HJ<sub>sym</sub>(${S.t},${S.r}) ≥ 2 + ⌊(r<sup>t−1</sup>/e − 1)/t⌋ = <b>${lll}</b>`;
+    $('lllVal').innerHTML = `Lovász Local Lemma on C⁽${S.t}⁾ₙ: HJ<sub>sym</sub>(${S.t},${S.r}) ≥ 2 + ⌊(r<sup>t−1</sup>/e − 1)/t⌋ = <b>${lll}</b>`;
     $('chyperInfo').innerHTML = chHoverCell ? `Cell <b>(${chHoverCell})</b> — pencil of ${S.n} highlighted corner tuples.`
       : chHoverTuple !== null ? `Corner C<sub>${C.tuples[chHoverTuple].k},(${C.tuples[chHoverTuple].v.join(',')})</sub>`
-        : 'Hover a cell to illuminate its Kₙ pencil, or toggle the clean cell-rainbow K<sub>t+1</sub>!';
+        : 'Hover a cell to illuminate its Kₙ pencil, or toggle the clean cell-rainbow K<sub>t+1</sub>.';
   }
 
   function chHit(x, y) {
@@ -480,7 +480,7 @@ window.StudioGraphs = (() => {
       <div class="thm-box gold" style="margin-bottom:0">
         <span class="thm-label">Live Edge-World Verification · Paley Graph P(17) ⇒ R(4,4) = 18</span>
         Quadratic residues C₀ in 𝔽₁₇: <code>{${p17.C0.join(', ')}}</code><br>
-        Common neighborhood N₀ = C₀ ∩ (1 + C₀) = <b>{${p17.N0.join(', ')}}</b> → internal edges in C₀: <b>${p17.n0Edges}</b> → <span class="ok"><b>K₄-free ✓ (proves R(4,4) &gt; 17 by hand!)</b></span>
+        Common neighborhood N₀ = C₀ ∩ (1 + C₀) = <b>{${p17.N0.join(', ')}}</b> → internal edges in C₀: <b>${p17.n0Edges}</b> → <span class="ok"><b>K₄-free ✓ (proves R(4,4) &gt; 17)</b></span>
       </div>
     `;
   }

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Hales–Jewett Explorer v2.0 · Research &amp; Initiation Observatory</title>
-  <meta name="description" content="Interactive research observatory and beginner initiation studio for the Hales–Jewett theorem, Ramsey theory, and the November 2026 breakthroughs (HJ(4,2) ≤ 276 &amp; 6,931, HJ(3,3) ∈ [22,571], m-fold cyclic zippers, decoupled simplex blow-ups, Lean 4 verified).">
+  <title>The Hales–Jewett Explorer v2.1 · Research &amp; Initiation Studio</title>
+  <meta name="description" content="Interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and verified bounds (HJ(4,2) ≤ 276 &amp; 6,931, HJ(3,3) ∈ [22, 571], m-fold cyclic zippers, decoupled simplex blow-ups, Lean 4 verified).">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="The Hales–Jewett Explorer v2.0">
-  <meta property="og:description" content="Explore 3D hypercubes, animate the 2026 breakthroughs (HJ(4,2) ≤ 276 &amp; 6,931, HJ(3,3) ≤ 571, HJ(8,6) ≥ 1.74×10⁹), verify live record simplices up to 877,975 corners, or learn Ramsey theory from scratch.">
+  <meta property="og:title" content="The Hales–Jewett Explorer v2.1">
+  <meta property="og:description" content="Explore 3D hypercubes, inspect bounds (HJ(4,2) ≤ 276 &amp; 6,931, HJ(3,3) ≤ 571, HJ(8,6) ≥ 1,745,308,218), verify record simplices up to 877,975 corners, or learn Ramsey theory from scratch.">
   <meta property="og:url" content="https://ysmouhib.github.io/hales-jewett-explorer/">
   <meta property="og:image" content="https://ysmouhib.github.io/hales-jewett-explorer/hj-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,14 +17,14 @@
 </head>
 <body>
 
-  <!-- Top Observatory Navbar -->
+  <!-- Top Navigation Bar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand" id="brand-home" title="Return to home studio">
         <div class="brand-mark">HJ</div>
         <div class="brand-text">
           <span class="brand-title">The Hales–Jewett Explorer</span>
-          <span class="brand-sub">ETH Zürich · Nov 2026 Observatory</span>
+          <span class="brand-sub">v2.1 · Research &amp; Initiation</span>
         </div>
       </div>
 
@@ -60,26 +60,27 @@
           <button class="mode-btn on" data-mode="beginner">Initiation</button>
           <button class="mode-btn" data-mode="research">Research</button>
         </div>
-        <button class="icon-btn" id="btn-theme" title="Switch to Monograph Light theme" aria-label="Toggle theme">☀</button>
+        <button class="icon-btn" id="btn-theme" title="Switch to Light theme" aria-label="Toggle theme">☀</button>
       </div>
     </div>
   </header>
 
-  <!-- Live 2026 Headline Breakthrough Strip -->
+  <!-- Current bounds strip -->
   <div class="hero-strip">
     <div class="hero-strip-inner">
-      <div class="hero-metrics">
-        <button class="metric-pill gold" data-jump-tab="proofs" data-jump-sub="b1" title="Inspect HJ(4,2) ≤ 276 (Simplex) &amp; 6,931 (Multinomial) breakthrough">
+      <div class="hero-metrics" role="region" aria-label="Current bounds">
+        <span class="eyebrow" style="margin:0 4px 0 0;white-space:nowrap">Current bounds</span>
+        <button class="metric-pill gold" data-jump-tab="proofs" data-jump-sub="b1" title="Inspect HJ(4,2) ≤ 276 (simplex-reweighted) and ≤ 6,931 (multinomial)">
           <span class="dot-live"></span> 14 ≤ HJ(4,2) ≤ <b>276</b> (340 / 6,931)
         </button>
-        <button class="metric-pill" data-jump-tab="simplex" data-jump-sub="T21_33" title="Inspect T₂₁⁽³⁾ & HJ(3,3) ≤ 571">
+        <button class="metric-pill" data-jump-tab="simplex" data-jump-sub="T21_33" title="Inspect T₂₁⁽³⁾ and HJ(3,3) ≤ 571">
           <span class="dot-live"></span> 22 ≤ HJ(3,3) ≤ <b>571</b>
         </button>
-        <button class="metric-pill violet" data-jump-tab="proofs" data-jump-sub="b3" title="Inspect Decoupled Simplex Blow-Up">
-          <span class="dot-live"></span> HJ(8,6) ≥ <b>1.74 × 10⁹</b>
+        <button class="metric-pill violet" data-jump-tab="proofs" data-jump-sub="b3" title="Inspect decoupled simplex blow-up">
+          <span class="dot-live"></span> HJ(8,6) ≥ <b>1,745,308,218</b>
         </button>
-        <button class="metric-pill" data-jump-tab="proofs" data-jump-sub="b6" title="Inspect S₄×ℤ₂ Equivariant Atlas">
-          <span class="dot-live"></span> HJ<sub>C₄-flip</sub>(4,2) = <b>14 (Exact)</b>
+        <button class="metric-pill" data-jump-tab="proofs" data-jump-sub="b6" title="Inspect S₄×ℤ₂ equivariant SAT atlas">
+          <span class="dot-live"></span> HJ<sub>C₄-flip</sub>(4,2): <b>≥14 (Lean), ≤14 (SAT, no proof trace)</b>
         </button>
       </div>
       <div class="audience-banner" id="audience-banner-txt"></div>
@@ -91,7 +92,7 @@
     <section id="studio-learn" class="studio-view active" aria-label="Beginner Initiation Studio"></section>
     <section id="studio-cube" class="studio-view" aria-label="3D Hypercube Laboratory"></section>
     <section id="studio-simplex" class="studio-view" aria-label="High-Dimensional Simplex Atlas"></section>
-    <section id="studio-proofs" class="studio-view" aria-label="Animated 2026 Breakthrough Proofs"></section>
+    <section id="studio-proofs" class="studio-view" aria-label="Animated Proof Visualizations"></section>
     <section id="studio-graphs" class="studio-view" aria-label="Forcing Graphs and Two Worlds"></section>
     <section id="studio-records" class="studio-view" aria-label="Records Matrix and Verification Vault"></section>
   </main>
@@ -99,8 +100,9 @@
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div>
-        <b>The Hales–Jewett Explorer v2.0</b> · Companion to Y. Mouhib’s 2026 ETH Zürich corpus
+        <b>The Hales–Jewett Explorer v2.1</b> · Y. Mouhib (ETH Zürich)
         (<a href="https://arxiv.org/abs/2606.22155" target="_blank" rel="noopener">arXiv:2606.22155</a>,
+         <a href="https://arxiv.org/abs/2607.02226" target="_blank" rel="noopener">arXiv:2607.02226</a>,
          <a href="https://arxiv.org/abs/2611.22205" target="_blank" rel="noopener">arXiv:2611.22205</a>,
          Lean 4.35.0 <code>HJBounds</code>).
       </div>

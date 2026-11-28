@@ -1,39 +1,33 @@
 """
 hj.py — Hales–Jewett toolkit
 ============================
-Companion library to the thesis
+Companion Python library to The Hales–Jewett Explorer, mirroring core
+combinatorics and certificate verifiers (arXiv:2606.22155, arXiv:2607.02226,
+arXiv:2611.22205, and Lean 4.35.0 HJBounds):
 
-    "Improving Bounds on Hales–Jewett Numbers: Symmetric Colorings, SAT
-     Solvers, Line-Family Variants, and Forcing Structures"
-     (Y. Mouhib, ETH Zürich, 2026)
-
-Implements, from the definitions in the thesis:
-
-  * the grid [t]^n, words, the type map (Lemma 2.4) and weight
-    functionals <ω, type(·)> (Section 2.2);
-  * the four line families of Chapter 6 —
+  * the grid [t]^n, words, the type map type(·) and weight
+    functionals <ω, type(·)>;
+  * the four line families —
         combinatorial  L([t]^n)          (roots τ over [t] ∪ {*})
         unit-cyclic                       (directions v ∈ {0,1}^n)
         geometric                         (± roots, ∗ ascending / ∗̄ descending)
         cyclic                            (directions v ∈ (Z_t^× ∪ {0})^n)
-    with the containments comb ⊆ unit ⊆ cyclic and geom ⊆ cyclic of (6.1);
+    with the containments comb ⊆ unit ⊆ cyclic and geom ⊆ cyclic;
   * the bracket restriction L^[K] (≤ K active coordinates) and the
-    interval restriction L^(q) (active set a union of ≤ q subintervals),
-    Chapter 4;  for the coset families "active set" = support of the
-    direction, which is well defined on the line;
-  * colouring classes  sum ⊆ ow ⊆ sym ⊆ all  (Definition 2.6 / 2.8):
+    interval restriction L^(q) (active set a union of ≤ q subintervals);
+    for the coset families "active set" = support of the direction;
+  * colouring classes  sum ⊆ ow ⊆ sym ⊆ all:
     random, symmetric (descents on the simplex T^(t)_n), one-weight
     c_{ω,χ}, sum-type;
   * the simplex reduction: corner tuples C_{k,v} and the equivalence
     "symmetric colouring line-free  ⇔  no monochromatic corner tuple"
-    (Lemma 3.1);
+    (HJBounds.simplex_lift);
   * line-free / monochromatic / rainbow checkers, and exact
-    backtracking counters (used to reproduce the [3]^3 census of
-    Appendix A.4).
+    backtracking counters (reproducing the [3]^3 census of arXiv:2606.22155).
 
 Colours are integers 0..r-1.  A colouring of [t]^n is a list of length
 t^n indexed by word_index().  Letters are 1..t; in the cyclic families
-[t] is identified with Z_t via  t ↔ 0  (Section 6.1).
+[t] is identified with Z_t via  t ↔ 0.
 
 Pure standard library; Python ≥ 3.9.
 """
@@ -106,7 +100,7 @@ class Line:
     active   : sorted tuple of active coordinates (0-based)
     family   : 'comb' | 'unit' | 'geom' | 'cyc'
     label    : human-readable description (root / base + direction)
-    invariant: for combinatorial lines, the pair (k, v) of Lemma 2.5
+    invariant: for combinatorial lines, the pair (k, v) (fixed-sum / active count invariant)
     """
     points: tuple
     active: tuple
@@ -247,7 +241,7 @@ def lines(t: int, n: int, family: str = 'comb', K: int | None = None,
 
 
 def line_count_formula(t: int, n: int, family: str) -> int:
-    """Closed-form counts of Section 6.1."""
+    """Closed-form line counts for all four families."""
     phi = len(_units(t))
     if family == 'comb':
         return (t + 1) ** n - t ** n
@@ -271,7 +265,7 @@ def random_colouring(t, n, r, rng=None):
 
 def lift(descent: dict, t, n):
     """Lift a descent c̄ : T^(t)_n → colours to the symmetric colouring
-    c = c̄ ∘ type (Lemma 2.4)."""
+    c = c̄ ∘ type (HJBounds.simplex_lift)."""
     return [descent[type_of(w, t)] for w in words(t, n)]
 
 
@@ -282,7 +276,7 @@ def random_symmetric_colouring(t, n, r, rng=None):
 
 
 def one_weight_colouring(t, n, omega, chi):
-    """c_{ω,χ}(w) = χ(<ω, type(w)>)  (Definition 2.6). chi: int → colour."""
+    """c_{ω,χ}(w) = χ(<ω, type(w)>)  (one-weight colouring). chi: int → colour."""
     return [chi(weight_functional(omega, type_of(w, t))) for w in words(t, n)]
 
 
@@ -352,7 +346,7 @@ def is_line_free(colouring, t, n, family='comb', K=None, q=None) -> bool:
 def corner_tuples(t: int, n: int, K: int | None = None):
     """Corner tuples C_{k,v} = {v + k e_1, ..., v + k e_t} ⊆ T^(t)_n for
     1 ≤ k ≤ K (default K = n), v ∈ T^(t)_{n−k}.  Total at K = n:
-    C(n+t−1, t)  (Remark 3.2)."""
+    C(n+t−1, t)."""
     K = n if K is None else min(K, n)
     tuples = []
     for k in range(1, K + 1):
@@ -367,8 +361,8 @@ def corner_tuples(t: int, n: int, K: int | None = None):
 
 
 def monochromatic_corners(descent: dict, t, n, K=None):
-    """Monochromatic corner tuples of a descent — by Lemma 3.1 these are
-    exactly the (orbit classes of) monochromatic lines of the lift."""
+    """Monochromatic corner tuples of a descent — by simplex reduction
+    these correspond bijectively to orbit classes of monochromatic lines."""
     out = []
     for inv, cells in corner_tuples(t, n, K):
         cols = {descent[c] for c in cells}
@@ -476,7 +470,7 @@ def count_line_free_colourings(t, n, r, family='comb', K=None, q=None,
 
 def count_line_free_symmetric(t, n, r, K=None, node_budget=50_000_000):
     """Exact number of line-free SYMMETRIC r-colourings of [t]^n, i.e.
-    of descents on T^(t)_n with no monochromatic corner tuple (Lemma 3.1)."""
+    of descents on T^(t)_n with no monochromatic corner tuple."""
     cells = simplex(t, n)
     idx = {c: i for i, c in enumerate(cells)}
     cts = [tuple(idx[c] for c in cs) for _, cs in corner_tuples(t, n, K)]
@@ -560,23 +554,23 @@ def stabilizer_class(colouring, t, n) -> str:
 
 
 # ----------------------------------------------------------------------
-# certificates from the thesis (used as presets and in tests)
+# reference certificates (used as presets and in tests)
 # ----------------------------------------------------------------------
 
 def preset_halbeisen_33():
-    """Proposition 3.14: c(w) = ⌊((Σ w_i) mod 4)/2⌋ is a symmetric
-    line-free 2-colouring of [3]^3 — the witness for HJ(3,2) = 4."""
+    """arXiv:2606.22155: c(w) = ⌊((Σ w_i) mod 4)/2⌋ is a symmetric
+    line-free 2-colouring of [3]^3 — witness for HJ(3,2) = 4."""
     return sum_type_colouring(3, 3, lambda s: (s % 4) // 2)
 
 
 def preset_sum_mod_r(t, n, r):
-    """Proposition 2.2 / Remark 6.5: w ↦ σ(w) mod r; line-free on [t]^n
-    whenever n < r (along a k-active line the sum advances by k ≢ 0)."""
+    """Modular sum w ↦ σ(w) mod r; line-free on [t]^n whenever n < r
+    (along a k-active line the sum advances by k ≢ 0)."""
     return sum_type_colouring(t, n, lambda s: s % r)
 
 
 def preset_ow_057(n):
-    """Theorem 4.10: ω = (0,5,7), 13-periodic palette ψ — no
+    """arXiv:2606.22155: ω = (0,5,7), 13-periodic palette ψ — no
     monochromatic combinatorial line with ≤ 12 active coordinates in any
     dimension (hence fully line-free on [3]^n for n ≤ 12).  r = 3."""
     psi = periodic([1, 0, 0, 1, 0, 1, 0, 0, 1, 2, 2, 2, 2])
@@ -584,7 +578,7 @@ def preset_ow_057(n):
 
 
 def preset_ow_0235_mod13(n):
-    """Theorem 4.11: ω = (0,2,3,5), χ₀ mod 13 with χ₀⁻¹(1) =
+    """arXiv:2606.22155: ω = (0,2,3,5), χ₀ mod 13 with χ₀⁻¹(1) =
     {4,5,7,9,11,12} — no monochromatic line with ≤ 12 active
     coordinates, any dimension.  r = 2."""
     ones = {4, 5, 7, 9, 11, 12}
@@ -597,22 +591,22 @@ RECORD_PALETTE_26 = [1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0,
 
 
 def preset_record_42(n):
-    """Theorem 3.10 (the HJ(4,2) ≥ 14 record): ω = (0,2,3,5) with the
-    26-periodic palette; line-free on [4]^n for every n ≤ 13."""
+    """arXiv:2606.22155 / HJBounds.hj42_ge_14_oneweight (HJ(4,2) ≥ 14):
+    ω = (0,2,3,5) with the 26-periodic palette; line-free on [4]^n for n ≤ 13."""
     return one_weight_colouring(4, n, (0, 2, 3, 5),
                                 periodic(RECORD_PALETTE_26))
 
 
 def preset_sum_1233(n):
-    """Proposition 4.5: the 12-periodic sum-type palette at (3,3) —
-    no monochromatic 3-AP of gap ≤ 11, hence line-free on [3]^n, n ≤ 11."""
+    """12-periodic sum-type palette at (3,3) — no monochromatic 3-AP
+    of gap ≤ 11, hence line-free on [3]^n, n ≤ 11."""
     return sum_type_colouring(3, n, periodic([2, 0, 1, 2, 1, 1,
                                               0, 1, 2, 0, 0, 2]))
 
 
 def preset_unitfree_n2(t):
-    """Proposition 6.6: c(i,j) = 1 ⇔ (i+j) mod t ∈ {0,1} has no
-    monochromatic unit line on Z_t^2 (t ≥ 3)."""
+    """Unit-line-free colouring on Z_t^2 (t ≥ 3):
+    c(i,j) = 1 ⇔ (i+j) mod t ∈ {0,1}."""
     col = [0] * (t * t)
     for w in words(t, 2):
         i, j = w[0] % t, w[1] % t
@@ -620,21 +614,21 @@ def preset_unitfree_n2(t):
     return col
 
 
-# rows a = 18..21 of Table A.1 (the 253-cell witness for HJ(3,3) ≥ 22);
-# by monotonicity (Lemma 3.3), shifting the descent by 18·e1 restricts the
-# record witness to a line-free symmetric 3-colouring of [3]^3.
-_TABLE_A1_TAIL = {18: '1001', 19: '120', 20: '20', 21: '0'}
+# tail rows a = 18..21 of T_21^(3) (HJBounds.hj33_sym_ge_22);
+# by monotonicity, shifting the descent by 18·e1 restricts the witness
+# to a line-free symmetric 3-colouring of [3]^3.
+_T21_TAIL = {18: '1001', 19: '120', 20: '20', 21: '0'}
 
 
 def preset_record_33_slice():
     descent = {}
     for (a, b, c) in simplex(3, 3):
-        descent[(a, b, c)] = int(_TABLE_A1_TAIL[18 + a][b])
+        descent[(a, b, c)] = int(_T21_TAIL[18 + a][b])
     return lift(descent, 3, 3)
 
 
 # ----------------------------------------------------------------------
-# 2026 Research Extensions (mirrors js/hj-core.js v2.0)
+# Certificate & Bounds Extensions (mirrors js/hj-core.js v2.1)
 # ----------------------------------------------------------------------
 
 def discrete_log_table(p: int, g: int) -> list[int]:
@@ -734,8 +728,8 @@ def non_pencil_triangle_formula(t: int, n: int) -> int:
 
 
 def preset_parity(t, n):
-    """Proposition 4.1: σ(w) mod 2 — every line of L^[1] alternates, so
-    the colouring is line-free for the bracket restriction K = 1."""
+    """σ(w) mod 2 — every line of L^[1] alternates, so the colouring
+    is line-free for the bracket restriction K = 1."""
     return sum_type_colouring(t, n, lambda s: s % 2)
 
 

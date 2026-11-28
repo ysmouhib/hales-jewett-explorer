@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-census_333.py — reproduce the [3]^3 census of Appendix A.4 (Tables A.5 / A.6)
+census_333.py — reproduce the [3]^3 census (arXiv:2606.22155)
 by exhaustive backtracking from the definitions.  Runs in a few seconds.
 
 Expected output:
@@ -10,8 +10,8 @@ Expected output:
       stabiliser C3 (cyclic) ...............   24
       stabiliser 1  (asymmetric) ........... 1080
       sum-type (palettes on σ ∈ [3,9]) .....   16
-    symmetric, counted on the simplex ......   36   (Lemma 3.1 cross-check)
-    diagonal-only 2-colourings (Table A.6) . 6456
+    symmetric, counted on the simplex ......   36   (simplex reduction check)
+    diagonal-only 2-colourings ............. 6456
 """
 import hj
 
@@ -43,18 +43,18 @@ def main():
     sym, done_s = hj.count_line_free_symmetric(3, 3, 2)
     assert done_s
     print(f'symmetric, counted on the simplex ...... {sym:5d}'
-          f'   (Lemma 3.1 cross-check: {"agrees ✓" if sym == tally.get("S3") else "DISAGREES ✗"})')
+          f'   (simplex reduction check: {"agrees ✓" if sym == tally.get("S3") else "DISAGREES ✗"})')
 
     diag = frozenset(hj.word_index((a, a, a), 3) for a in (1, 2, 3))
     d_total, done_d = hj.count_line_free_colourings(3, 3, 2, extra_equal=diag)
     assert done_d
-    print(f'diagonal-only 2-colourings (Table A.6) . {d_total:5d}')
+    print(f'diagonal-only 2-colourings ............. {d_total:5d}')
 
     ok = (total == 1644 and tally.get('S3') == 36 and tally.get('C2') == 504
           and tally.get('C3') == 24 and tally.get('1') == 1080
           and n_sum == 16 and sym == 36 and d_total == 6456)
     print()
-    print('matches Tables A.5 / A.6 ✓' if ok else 'MISMATCH with the thesis ✗')
+    print('matches arXiv:2606.22155 census ✓' if ok else 'MISMATCH with census ✗')
     return 0 if ok else 1
 
 

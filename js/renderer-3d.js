@@ -156,7 +156,7 @@ class CubeRenderer3D {
           z: 0
         };
       }
-      // t === 4: regular tetrahedron in 3D!
+      // t === 4: regular tetrahedron in 3D
       const m = Math.max(1, n);
       const V = [
         { x:  1, y:  1, z:  1 },

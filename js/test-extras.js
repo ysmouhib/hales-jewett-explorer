@@ -4,7 +4,7 @@ const P = require('./extras.js');
 let ok = 0;
 function check(name, cond){ console.log(`[${cond?'PASS':'FAIL'}] ${name}`); if(!cond) process.exit(1); ok++; }
 
-// Rado systems (Prop 2.19 / Example 2.20)
+// Rado systems (arXiv:2606.22155)
 const eq013 = P.radoEquations([0,1,3]);
 check('E_s for {0,1,3} is z + 2x = 3y (one equation)',
   eq013.length === 1 && eq013[0].text === '2·X₁ + X₃ = 3·X₂');
@@ -29,12 +29,12 @@ for (const S0 of [[0,1,3],[0,2,5],[0,1,4],[0,2,3,5],[0,1,5,6]]) {
   }
   check(`a·1 + d·s solves E_s for S0={${S0}}`, good);
 }
-// normalisation (Lemma 2.17)
+// normalisation (affine equivalence)
 const nrm = P.normaliseS([10, 4, 16, 4]);
 check('normaliseS: {4,10,16} → {0,1,2}, degenerate detected',
   nrm.raw.join(',')==='4,10,16' && nrm.S0.join(',')==='0,1,2');
 
-// Lemma 2.14: forward-scan boolean == grid mono boolean (200 random ow colourings)
+// Forward-scan boolean == grid mono boolean (200 random ow colourings)
 let agree = true;
 for (let trial = 0; trial < 200; trial++) {
   const t = 2 + (trial % 3), n = 1 + ((trial*5) % 3), r = 2 + (trial % 3);
@@ -49,9 +49,9 @@ for (let trial = 0; trial < 200; trial++) {
   const grid = HJ.monoLines(col, HJ.lines(t, n, 'comb')).length;
   if ((fwd.count > 0) !== (grid > 0)) { agree = false; break; }
 }
-check('Lemma 2.14: forward homothet classes ⇔ grid mono lines (200 trials)', agree);
+check('homothet duality: forward homothet classes ⇔ grid mono lines (200 trials)', agree);
 
-// the Rem. 2.24 gap: line-free yet reflected copies present (ω=(0,1,3))
+// Reflected-only gap: line-free yet reflected copies present (ω=(0,1,3))
 let found = false;
 for (let trial = 0; trial < 4000 && !found; trial++) {
   const map = new Map();
@@ -61,7 +61,7 @@ for (let trial = 0; trial < 4000 && !found; trial++) {
   const rf = P.homothetScan(HJ, 3, 3, [0,1,3], chi, true);
   if (f.count === 0 && rf.count > 0) found = true;
 }
-check('gap of Rem. 2.24 realisable: forward-free palette with reflected copies', found);
+check('reflected-only gap realisable: forward-free palette with reflected copies', found);
 
 // KNOWN_G rows are internally consistent: bound = ceil((G-1)/D)
 for (const [key, row] of Object.entries(P.KNOWN_G)) {
@@ -69,6 +69,6 @@ for (const [key, row] of Object.entries(P.KNOWN_G)) {
   const D = S0[S0.length-1];
   if (row.G.startsWith('≥')) continue;
   const G = +row.G, want = Math.ceil((G-1)/D);
-  check(`Thm 2.15 ceiling for ${key}: ⌈(${G}−1)/${D}⌉ = ${row.bound}`, want === +row.bound);
+  check(`Gallai ceiling for ${key}: ⌈(${G}−1)/${D}⌉ = ${row.bound}`, want === +row.bound);
 }
 console.log(`\nAll ${ok} extras checks passed.`);

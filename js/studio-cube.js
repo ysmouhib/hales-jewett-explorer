@@ -1,9 +1,9 @@
 /* =====================================================================
    Studio 2 — 3D Cube Lab ([t]^n, 4 Line Families, Linked Simplex & Rado)
-   Upgraded from v1 with zero-dependency CubeRenderer3D, live Cube↔Simplex
+   Upgraded with zero-dependency CubeRenderer3D, live Cube↔Simplex
    ↔Strip morphing, animated wildcard tracer, equivariant painting, and
-   2026 presets (Rabung p=13, m=2 Zipper p=37, T13 C4-flip slice).
-   Exposes window.HJX so Studio 5 (Forcing Graphs) stays 100% live-synced.
+   2026 presets (Rabung p=13, m=3 Zipper p=37, T13 C4-flip slice).
+   Exposes window.HJX so Studio 5 (Forcing Graphs) stays live-synced.
    ===================================================================== */
 'use strict';
 
@@ -65,17 +65,17 @@ window.StudioCube = (() => {
 
   const PRESETS = [
     {
-      id: 'p314', label: '⌊(σ mod 4)/2⌋ — HJ(3,2)=4 witness (Prop. 3.14)', t: 3, n: 3, r: 2,
+      id: 'p314', label: '⌊(σ mod 4)/2⌋ — HJ(3,2)=4 witness (arXiv:2606.22155)', t: 3, n: 3, r: 2,
       note: 'Classic symmetric 2-coloring of [3]³ with 0 monochromatic combinatorial lines.',
       make: () => {
         const chi = s => Math.floor((s % 4) / 2);
-        const info = { kind: 'sum', desc: '⌊(σ mod 4)/2⌋ (Prop. 3.14)', omega: [1, 2, 3], chi };
+        const info = { kind: 'sum', desc: '⌊(σ mod 4)/2⌋ (arXiv:2606.22155)', omega: [1, 2, 3], chi };
         return { mk: (t, n) => t === 3 ? { col: HJ.sumType(3, n, chi), info } : null };
       }
     },
     {
-      id: 'a1', label: 'T₂₁⁽³⁾ slice — HJ(3,3) ≥ 22 (Table A.1 / Lemma 3.3)', t: 3, n: 3, r: 3,
-      note: 'Monotonicity shift of the 253-cell HJ(3,3) ≥ 22 record witness down to [3]³.',
+      id: 'a1', label: 'T₂₁⁽³⁾ slice — HJ(3,3) ≥ 22 (HJBounds.hj33_sym_ge_22)', t: 3, n: 3, r: 3,
+      note: 'Monotonicity shift of the 253-cell HJ(3,3) ≥ 22 witness down to [3]³.',
       make: () => {
         const tail = { 18: '1001', 19: '120', 20: '20', 21: '0' };
         return {
@@ -83,62 +83,62 @@ window.StudioCube = (() => {
             if (t !== 3 || n !== 3 || r < 3) return null;
             const d = new Map();
             for (const c of HJ.simplex(3, 3)) d.set(HJ.cellKey(c), +tail[18 + c[0]][c[1]]);
-            return { col: HJ.liftDescent(d, 3, 3), info: { kind: 'sym', desc: 'T₂₁⁽³⁾ record slice (Lemma 3.3)', omega: null, chi: null } };
+            return { col: HJ.liftDescent(d, 3, 3), info: { kind: 'sym', desc: 'T₂₁⁽³⁾ monotonicity slice (HJBounds.hj33_sym_ge_22)', omega: null, chi: null } };
           }
         };
       }
     },
     {
-      id: 'rec26', label: 'Record ω=(0,2,3,5) mod 26 — HJ(4,2) ≥ 14 (Thm 3.10)', t: 4, r: 2,
+      id: 'rec26', label: 'ω=(0,2,3,5) mod 26 — HJ(4,2) ≥ 14 (arXiv:2606.22155)', t: 4, r: 2,
       note: 'Line-free on [4]ⁿ for all n ≤ 13; bracket cap 12 + boundary scale 1.',
       make: () => ({
         mk: owPreset([0, 2, 3, 5],
           HJ.periodic([1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0]),
-          'record ω=(0,2,3,5) mod 26 (HJ(4,2)≥14)')
+          'ω=(0,2,3,5) mod 26 (HJ(4,2)≥14, HJBounds.hj42_ge_14_oneweight)')
       })
     },
     {
-      id: 'rab13', label: '★ 2026 Gen. Rabung p=13, S={0,1,3,11} — HJ(4,2) ≥ 14', t: 4, r: 2,
-      note: 'Power-residue one-weight coloring on 𝔽₁₃ (unique maximal prime for (4,2) by Weil ceiling!).',
+      id: 'rab13', label: 'Gen. Rabung p=13, S={0,1,3,11} — HJ(4,2) ≥ 14', t: 4, r: 2,
+      note: 'Power-residue one-weight coloring on 𝔽₁₃ (maximal prime for (4,2) under single-step Weil ceiling).',
       make: () => ({
         mk: owPreset([0, 1, 3, 11], HJ.zipperPalette(13, 2, 2, 1, [0, 1, 3, 11]),
           'Gen. Rabung p=13, g=2, S={0,1,3,11}')
       })
     },
     {
-      id: 'zip37', label: '★ 2026 m=3 Cyclic Zipper p=37 — HJ(4,3) ≥ 112', t: 4, r: 3,
-      note: 'CRT-lifted weights (0,75,76,110) mod 111 using Subgroup m-Fold Cyclic Zipper Theorem!',
+      id: 'zip37', label: 'm=3 Cyclic Zipper p=37 — HJ(4,3) ≥ 112', t: 4, r: 3,
+      note: 'CRT-lifted weights (0,75,76,110) mod 111 using Subgroup m-Fold Cyclic Zipper (HJBounds.AlgebraicCertificates).',
       make: () => ({
         mk: owPreset([0, 75, 76, 110], HJ.zipperPalette(37, 2, 3, 3, [0, 1, 2, 36], [0, 0, 1, 2]),
           'm=3 Zipper p=37, CRT=(0,75,76,110)')
       })
     },
     {
-      id: 'psi13', label: 'ω=(0,5,7), ψ mod 13 — HJ^[12](3,3) = ∞ (Thm 4.10)', t: 3, r: 3,
-      note: 'Optimal periodic one-weight palette at (3,3): beats vdW ceiling κ_sum(3,3)=11.',
+      id: 'psi13', label: 'ω=(0,5,7), ψ mod 13 — HJ^[12](3,3) = ∞ (arXiv:2606.22155)', t: 3, r: 3,
+      note: 'Periodic one-weight palette at (3,3): exceeds sum-type ceiling κ_sum(3,3)=11.',
       make: () => ({
         mk: owPreset([0, 5, 7], HJ.periodic([1, 0, 0, 1, 0, 1, 0, 0, 1, 2, 2, 2, 2]),
-          'ω=(0,5,7), ψ mod 13 (κ_ow ≥ 12)')
+          'ω=(0,5,7), ψ mod 13 (κ_ow ≥ 12, arXiv:2606.22155)')
       })
     },
     {
-      id: 'sum1233', label: '12-periodic sum palette — κ_sum(3,3) = 11 (Prop. 4.5)', t: 3, r: 3,
+      id: 'sum1233', label: '12-periodic sum palette — κ_sum(3,3) = 11', t: 3, r: 3,
       note: 'No monochromatic 3-AP of gap ≤ 11 in any dimension.',
       make: () => ({
         mk: owPreset([1, 2, 3], HJ.periodic([2, 0, 1, 2, 1, 1, 0, 1, 2, 0, 0, 2]),
-          '12-periodic sum palette (Prop. 4.5)')
+          '12-periodic sum palette (κ_sum(3,3)=11)')
       })
     },
     {
-      id: 'chi13', label: 'ω=(0,2,3,5), χ₀ mod 13 — HJ^[12](4,2) = ∞ (Thm 4.11)', t: 4, r: 2,
+      id: 'chi13', label: 'ω=(0,2,3,5), χ₀ mod 13 — HJ^[12](4,2) = ∞ (arXiv:2606.22155)', t: 4, r: 2,
       note: 'Line-free at every bracket K ≤ 12 in arbitrary dimension.',
       make: () => ({
         mk: owPreset([0, 2, 3, 5], x => [4, 5, 7, 9, 11, 12].includes(((x % 13) + 13) % 13) ? 1 : 0,
-          'ω=(0,2,3,5), χ₀ mod 13 (Thm 4.11)')
+          'ω=(0,2,3,5), χ₀ mod 13 (arXiv:2606.22155)')
       })
     },
     {
-      id: 'summodr', label: 'σ mod r — Boolean level witness HJ(2,r) = r (Prop. 2.2)',
+      id: 'summodr', label: 'σ mod r — Boolean level witness HJ(2,r) = r',
       note: 'Line-free iff n < r; tight for t = 2.',
       make: () => ({
         mk: (t, n, r) => {
@@ -148,7 +148,7 @@ window.StudioCube = (() => {
       })
     },
     {
-      id: 'parity', label: 'Parity σ mod 2 — kills L^[1] (Prop. 4.1)',
+      id: 'parity', label: 'Parity σ mod 2 — avoids L^[1]',
       note: 'Switches restriction to K = 1: every 1-active line alternates colors.',
       make: () => {
         const chi = x => ((x % 2) + 2) % 2;
@@ -156,13 +156,13 @@ window.StudioCube = (() => {
           restrict: { mode: 'K', val: 1 },
           mk: (t, n, r) => r < 2 ? null : {
             col: HJ.sumType(t, n, chi),
-            info: { kind: 'sum', desc: 'parity σ mod 2 (Prop. 4.1)', omega: Array.from({ length: t }, (_, i) => i + 1), chi }
+            info: { kind: 'sum', desc: 'parity σ mod 2 (L^[1] free)', omega: Array.from({ length: t }, (_, i) => i + 1), chi }
           }
         };
       }
     },
     {
-      id: 'block', label: 'Block palette 0^{t−1}…(r−1)^{t−1} (Thm 4.3)',
+      id: 'block', label: 'Block palette 0^{t−1}…(r−1)^{t−1}',
       note: 'Avoids every line with < (t−1)r active coordinates in any dimension.',
       make: () => ({
         mk: (t, n, r) => {
@@ -173,19 +173,19 @@ window.StudioCube = (() => {
       })
     },
     {
-      id: 'unit2', label: '(i+j) mod t ∈ {0,1} — unit-line-free on ℤ_t² (Prop. 6.6)',
+      id: 'unit2', label: '(i+j) mod t ∈ {0,1} — unit-line-free on ℤ_t²',
       n: 2, r: 2, family: 'unit',
       note: 'Switches family to unit-cyclic; separates HJ_cyc(3,2)=2 < HJ_unit(3,2)=3.',
       make: () => ({
         mk: (t, n) => {
           if (t < 3 || n !== 2) return null;
           const col = HJ.words(t, 2).map(w => ((w[0] % t) + (w[1] % t)) % t <= 1 ? 1 : 0);
-          return { col, info: { kind: 'preset', desc: '(i+j) mod t ∈ {0,1} (Prop. 6.6)', omega: null, chi: null } };
+          return { col, info: { kind: 'preset', desc: '(i+j) mod t ∈ {0,1} (unit-line-free)', omega: null, chi: null } };
         }
       })
     },
     {
-      id: 'radix', label: 'Radix one-weight ω=(0,1,p,p²) — ow = sym (Thm 3.5)',
+      id: 'radix', label: 'Radix one-weight ω=(0,1,p,p²) — ow = sym (HJBounds.radix_encoding_injective)',
       note: 'p = n + 1 makes ⟨ω, type⟩ injective on T_n^(t), realizing any symmetric coloring.',
       make: () => ({
         mk: (t, n, r) => {
@@ -193,7 +193,7 @@ window.StudioCube = (() => {
           const map = new Map();
           HJ.realizedLevels(t, n, omega).forEach(l => map.set(l, Math.floor(Math.random() * r)));
           const chi = x => map.has(x) ? map.get(x) : 0;
-          return { col: HJ.oneWeight(t, n, omega, chi), info: { kind: 'ow', desc: `radix ω=(${omega.join(',')}) (Thm 3.5)`, omega, chi } };
+          return { col: HJ.oneWeight(t, n, omega, chi), info: { kind: 'ow', desc: `radix ω=(${omega.join(',')})`, omega, chi } };
         }
       })
     }
@@ -206,7 +206,7 @@ window.StudioCube = (() => {
         <div>
           <span class="eyebrow">Interactive 3D Laboratory · [t]ⁿ ↔ Tₙ⁽ᵗ⁾ ↔ Λ_ω</span>
           <h1>3D Hypercube Lab &amp; Linked Reductions</h1>
-          <p>Orbit, paint words or full Sₙ-orbits, morph smoothly from the 3D hypercube into the Type Simplex or Weight Strip, verify all 4 line families against §6.1 closed forms, inspect Rado equations, and run exact backtracking censuses.</p>
+          <p>Orbit, paint words or full Sₙ-orbits, morph smoothly from the 3D hypercube into the Type Simplex or Weight Strip, verify all 4 line families against closed-form formulas, inspect Rado equations, and run exact backtracking censuses.</p>
         </div>
         <div class="btnrow">
           <button class="btn btn-sm" id="b-export">↓ Export JSON</button>
@@ -215,7 +215,7 @@ window.StudioCube = (() => {
       </div>
 
       <div class="beginner-tip">
-        <b>Initiation Tip:</b> Try clicking <b>Morph → Simplex</b> above the 3D cube to watch all 27 words fly into their 10 boson cells, or click <b>▶ Trace Line</b> to watch wildcard substitution in real time!
+        <b>Initiation Tip:</b> Try clicking <b>Morph → Simplex</b> above the 3D cube to watch all 27 words move into their 10 simplex cells, or click <b>▶ Trace Line</b> to watch wildcard substitution in real time.
       </div>
 
       <div class="cube-lab-grid">
@@ -339,7 +339,7 @@ window.StudioCube = (() => {
           <!-- Live Rado & Homothets Panel -->
           <div class="pane">
             <div class="pane-head">
-              <span class="pane-title">Live Rado System E<sub>s</sub> &amp; Forward vs Reflected Homothets (§2.4)</span>
+              <span class="pane-title">Live Rado System E<sub>s</sub> &amp; Forward vs Reflected Homothets (arXiv:2606.22155)</span>
             </div>
             <div class="pane-body">
               <div class="info-line" id="radoS" style="margin-top:0"></div>
@@ -380,7 +380,7 @@ window.StudioCube = (() => {
             </div>
             <div class="pane-body">
               <div class="canvas-box"><canvas id="simplex" height="210"></canvas></div>
-              <div class="info-line" id="cellInfo">Click a simplex cell to paint its full Sₙ-orbit!</div>
+              <div class="info-line" id="cellInfo">Click a simplex cell to paint its full Sₙ-orbit.</div>
               <div class="info-line" id="cornerInfo"></div>
             </div>
           </div>
@@ -423,7 +423,7 @@ window.StudioCube = (() => {
     bindControls();
     populatePresets();
     loadPreset('p314');
-    log('Loaded <b>Prop. 3.14</b> (line-free 2-coloring of [3]³). Try Morph → Simplex or load a 2026 Zipper/Rabung preset!');
+    log('Loaded <b>symmetric 2-coloring of [3]³</b> (arXiv:2606.22155). Try Morph → Simplex or load a Zipper/Rabung preset.');
   }
 
   function handlePaintPoint(idx) {
@@ -438,7 +438,7 @@ window.StudioCube = (() => {
     } else if (S.paintMode === 'orbit') {
       W.forEach((w, i) => { if (HJ.cellKey(HJ.typeOf(w, S.t)) === tpKey) S.col[i] = paint; });
     } else {
-      // Equivariant paint: cyclic letter rotation (1->2->...->t) shifts color mod r!
+      // Equivariant paint: cyclic letter rotation (1->2->...->t) shifts color mod r
       const rotOrbit = new Map();
       let curTp = tp.slice(), curCol = paint;
       for (let step = 0; step < S.t; step++) {
@@ -540,7 +540,7 @@ window.StudioCube = (() => {
       tr.onclick = () => setFamily(tr.dataset.f);
     });
     const okAll = ['comb', 'unit', 'geom', 'cyc'].every(f => stats[f].total === stats[f].formula);
-    $('formulaOK').textContent = okAll ? '✓ §6.1 exact' : '⚠ mismatch';
+    $('formulaOK').textContent = okAll ? '✓ formula exact' : '⚠ mismatch';
 
     // Verdict
     const stF = stats[S.family];
@@ -677,7 +677,7 @@ window.StudioCube = (() => {
     const K = S.restrict === 'K' ? S.K : null;
     $('simplexLabel').textContent = `T(${S.t})_${S.n} · ${HJ.simplex(S.t, S.n).length} cells`;
     if (!descent) {
-      $('cornerInfo').innerHTML = 'Not symmetric — mixed cells shown hatched (Lemma 3.1 applies to symmetric descents).';
+      $('cornerInfo').innerHTML = 'Not symmetric — mixed cells shown hatched (simplex reduction applies to symmetric descents).';
     } else {
       const mono = HJ.monoCorners(descent, S.t, S.n, K).length;
       const tot = HJ.cornerTuples(S.t, S.n, K).length;
@@ -749,7 +749,7 @@ window.StudioCube = (() => {
     const gridMono = HJ.monoLines(S.col, HJ.lines(S.t, S.n, 'comb')).length;
     $('radoCounts').innerHTML =
       `Forward b + k·S: <b>${fwd.count}</b> mono (grid: <b>${gridMono}</b> ${(fwd.count > 0) === (gridMono > 0) ? '<span class="ok">✓ agree</span>' : '<span class="no">✗</span>'}) · ` +
-      `Reflected b + k·(−S): <b>${rfl.count}</b> mono (Rado-only, invisible to grid!${fwd.count === 0 && rfl.count > 0 ? ' <b>— Remark 2.24 gap!</b>' : ''})`;
+      `Reflected b + k·(−S): <b>${rfl.count}</b> mono (Rado-only, not grid lines${fwd.count === 0 && rfl.count > 0 ? ' <b>— reflected-only gap</b>' : ''})`;
 
     const realized = HJ.realizedLevels(S.t, S.n, vals);
     const lo = realized[0], hi = realized[realized.length - 1];
@@ -911,7 +911,7 @@ window.StudioCube = (() => {
       log(`Applied one-weight ω=(${omega.join(',')})`);
     };
 
-    // Simplex canvas hover + click-to-paint orbit!
+    // Simplex canvas hover + click-to-paint orbit
     const scv = $('simplex');
     scv.addEventListener('mousemove', e => {
       const rect = scv.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
@@ -927,7 +927,7 @@ window.StudioCube = (() => {
         $('cellInfo').innerHTML = `Cell (${best.cell.join(',')}) · orbit of <b>${idxs.length}</b> words — click to paint orbit`;
       } else {
         renderer3d.setBoost([]);
-        $('cellInfo').innerHTML = 'Click a simplex cell to paint its full Sₙ-orbit!';
+        $('cellInfo').innerHTML = 'Click a simplex cell to paint its full Sₙ-orbit.';
       }
       drawSimplex();
     });
@@ -962,21 +962,21 @@ window.StudioCube = (() => {
     };
     $('b-countsym').onclick = () => {
       const K = S.restrict === 'K' ? S.K : null;
-      if (S.restrict === 'q') log('Note: symmetric colorings are interval-blind (Prop. 4.15); counting unrestricted.');
+      if (S.restrict === 'q') log('Note: symmetric colorings are interval-blind (arXiv:2607.02226); counting unrestricted.');
       const res = HJ.countLineFreeSymmetric(S.t, S.n, S.r, K, 4500);
-      log(`Symmetric line-free on T(${S.t})_${S.n}: <b>${res.exhausted ? '=' : '≥'} ${res.count}</b>${S.t === 3 && S.n === 3 && S.r === 2 && !K ? ' (Table A.5 ✓)' : ''}`);
+      log(`Symmetric line-free on T(${S.t})_${S.n}: <b>${res.exhausted ? '=' : '≥'} ${res.count}</b>${S.t === 3 && S.n === 3 && S.r === 2 && !K ? ' (arXiv:2606.22155 census ✓)' : ''}`);
     };
     $('b-countall').onclick = () => {
       const [fam, K, q] = famArgs();
       const res = HJ.countLineFree(S.t, S.n, S.r, fam, K, q, 5500);
-      log(`All line-free on [${S.t}]${SUP(S.n)} (${FAMNAME[fam]}): <b>${res.exhausted ? '=' : '≥'} ${res.count}</b>${S.t === 3 && S.n === 3 && S.r === 2 && fam === 'comb' && !K && !q ? ' (Table A.5 ✓)' : ''}`);
+      log(`All line-free on [${S.t}]${SUP(S.n)} (${FAMNAME[fam]}): <b>${res.exhausted ? '=' : '≥'} ${res.count}</b>${S.t === 3 && S.n === 3 && S.r === 2 && fam === 'comb' && !K && !q ? ' (arXiv:2606.22155 census ✓)' : ''}`);
     };
     $('b-minmono').onclick = () => {
       const [fam, K, q] = famArgs();
       const states = Math.pow(S.r, Math.pow(S.t, S.n));
-      if (states > 2097152) { log(`Too many states (${S.r}^${Math.pow(S.t, S.n)}). Try t=3, n=2, r=2 cyclic → Prop. 7.9!`); return; }
+      if (states > 2097152) { log(`Too many states (${S.r}^${Math.pow(S.t, S.n)}). Try t=3, n=2, r=2 cyclic (min = 2).`); return; }
       const m = HJ.minMonochromatic(S.t, S.n, S.r, fam, K, q);
-      log(`Min # mono ${FAMNAME[fam]} lines over all ${states} colorings: <b>${m}</b>${S.t === 3 && S.n === 2 && S.r === 2 && fam === 'cyc' ? ' (Prop. 7.9 ✓)' : ''}`);
+      log(`Min # mono ${FAMNAME[fam]} lines over all ${states} colorings: <b>${m}</b>${S.t === 3 && S.n === 2 && S.r === 2 && fam === 'cyc' ? ' (exhaustive ✓)' : ''}`);
     };
     $('b-export').onclick = () => {
       const data = { t: S.t, n: S.n, r: S.r, colours: S.col, family: S.family, meta: { desc: S.info.desc, page: 'hales-jewett-explorer-v2' } };

@@ -3,10 +3,10 @@
    6 Guided Animated Chapters:
      01. Why Complete Disorder Is Impossible (Frustration & R(3,3)=6)
      02. Multidimensional Tic-Tac-Toe: Combinatorial vs Geometric Lines
-     03. Play "Beat Hales–Jewett!" (3-Level Interactive Puzzle)
+     03. Play: Hales–Jewett Puzzle (3-Level Interactive Puzzle)
      04. The Shadow Principle (HJ ⇒ Van der Waerden Animation)
-     05. Boson Symmetry & The Simplex Collapse (Cube → T_n^(t) Morph)
-     06. From 1963 to the 2026 Frontier (Animated Scale Timeline)
+     05. Permutation Symmetry & The Simplex Reduction (Cube → T_n^(t) Morph)
+     06. From 1963 to Current Bounds (Animated Scale Timeline)
    ===================================================================== */
 'use strict';
 
@@ -25,13 +25,13 @@ window.StudioLearn = (() => {
       heading: 'Why Complete Disorder Is Impossible',
       prose: `
         <p>Imagine inviting guests to a party, or placing spins on a crystal lattice. Between every pair of vertices, we paint the connecting edge either <b>Gold</b> or <b>Cyan</b> — trying as hard as we can to avoid any monochromatic triangle (<b>K₃</b>).</p>
-        <p>With <b>5 vertices (K₅)</b>, you can succeed! Color the outer pentagon Gold and the inner pentagram Cyan. Neither color contains a triangle — so <b>R(3,3) &gt; 5</b>.</p>
-        <p>Now add just <b>one more vertex (K₆)</b>. Suddenly it becomes <i>mathematically impossible</i> to avoid a monochromatic triangle! Pick any vertex <i>v₁</i>: it has 5 edges in 2 colors, so by the <b>Pigeonhole Principle</b> at least 3 edges share a color (say Gold, to <i>v₂, v₃, v₄</i>). Now look at the triangle between <i>v₂, v₃, v₄</i>: if any edge is Gold it closes a Gold triangle with <i>v₁</i>; if none is Gold, all three are Cyan and form a Cyan triangle!</p>
+        <p>With <b>5 vertices (K₅)</b>, you can succeed: color the outer pentagon Gold and the inner pentagram Cyan. Neither color contains a triangle — so <b>R(3,3) &gt; 5</b>.</p>
+        <p>Now add just <b>one more vertex (K₆)</b>. It becomes <i>mathematically impossible</i> to avoid a monochromatic triangle: pick any vertex <i>v₁</i> (5 edges in 2 colors), so by the <b>Pigeonhole Principle</b> at least 3 edges share a color (say Gold, to <i>v₂, v₃, v₄</i>). Now look at the triangle between <i>v₂, v₃, v₄</i>: if any edge is Gold it closes a Gold triangle with <i>v₁</i>; if none is Gold, all three are Cyan and form a Cyan triangle.</p>
         <div class="thm-box">
           <span class="thm-label">Theorem (Ramsey, 1930 · Six-Particle Theorem)</span>
           <b>R(3,3) = 6.</b> Complete disorder is impossible: in any sufficiently large system, structured monochromatic patterns are unavoidable.
         </div>
-        <p><b>Try it right:</b> Click edges to flip their colors on K₅ or K₆, then press <b>Animate Pigeonhole Proof</b> on K₆ to watch the trap snap shut!</p>
+        <p><b>Try it right:</b> Click edges to flip their colors on K₅ or K₆, then press <b>Animate Pigeonhole Proof</b> on K₆.</p>
       `
     },
     {
@@ -47,25 +47,25 @@ window.StudioLearn = (() => {
           <span class="thm-label">Root → Combinatorial Line</span>
           Root <code>∗∗</code> on [3]² generates <code>{11, 22, 33}</code> (the ascending main diagonal).<br>
           Root <code>2∗</code> generates <code>{21, 22, 23}</code> (a vertical column).<br>
-          <b>Crucial distinction:</b> the anti-diagonal <code>{13, 22, 31}</code> is a <i>geometric</i> tic-tac-toe line, NOT a combinatorial line, because one coordinate goes up while the other goes down!
+          <b>Crucial distinction:</b> the anti-diagonal <code>{13, 22, 31}</code> is a <i>geometric</i> tic-tac-toe line, NOT a combinatorial line, because one coordinate goes up while the other goes down.
         </div>
         <p>Because each root has <i>t + 1</i> choices per coordinate (excluding no-wildcard words), there are exactly <b>(t + 1)ⁿ − tⁿ</b> combinatorial lines — e.g. <b>37</b> in [3]³ vs <b>49</b> geometric lines.</p>
-        <p><b>Try it right:</b> Click the root-word buttons to toggle any coordinate between <code>1, 2, 3, ∗</code> and watch the animated wildcard sweep through the board!</p>
+        <p><b>Try it right:</b> Click the root-word buttons to toggle any coordinate between <code>1, 2, 3, ∗</code> and watch the animated wildcard sweep through the board.</p>
       `
     },
     {
       num: '03',
-      title: 'Play: Beat Hales–Jewett!',
+      title: 'Play: Hales–Jewett Puzzle',
       meta: 'Interactive 3-Level Puzzle',
       eyebrow: 'Chapter 3 · Hands-On Intuition',
       heading: 'Can You Beat the Hales–Jewett Threshold?',
       prose: `
         <p>The <b>Hales–Jewett number HJ(t, r)</b> is the smallest dimension <i>n</i> where <i>every</i> r-coloring of [t]ⁿ is forced to contain a monochromatic combinatorial line.</p>
-        <p>Because <b>HJ(3, 2) = 4</b> (proved by Hindman–Tressler in 2014), you <i>can</i> 2-color the 3×3 square [3]² and even the 3×3×3 cube [3]³ without a single monochromatic combinatorial line — there are exactly <b>1,644</b> winning 2-colorings of [3]³!</p>
-        <p>By contrast, if we switch to <b>cyclic lines</b> on ℤ₃² (allowing wrap-around directions), the threshold crashes to <b>HJ<sub>cyc</sub>(3, 2) = 2</b> — making Level 3 provably unwinnable (every 2-coloring leaves at least 2 monochromatic lines)!</p>
+        <p>Because <b>HJ(3, 2) = 4</b> (proved by Hindman–Tressler in 2014), you <i>can</i> 2-color the 3×3 square [3]² and even the 3×3×3 cube [3]³ without a single monochromatic combinatorial line — there are exactly <b>1,644</b> line-free 2-colorings of [3]³ (<code>census_333.py</code>).</p>
+        <p>By contrast, if we switch to <b>cyclic lines</b> on ℤ₃² (allowing wrap-around directions), the threshold drops to <b>HJ<sub>cyc</sub>(3, 2) = 2</b> — making Level 3 provably unsolvable (every 2-coloring leaves at least 2 monochromatic lines).</p>
         <div class="thm-box good">
           <span class="thm-label">Interactive Challenge</span>
-          Click tiles on the right to toggle Gold / Cyan. Clear all glowing red conflicts to solve Levels 1 &amp; 2 — then feel the Ramsey wall firsthand in Level 3!
+          Click tiles on the right to toggle Gold / Cyan. Clear all glowing red conflicts to solve Levels 1 &amp; 2, then inspect the unavoidable lines in Level 3.
         </div>
       `
     },
@@ -76,50 +76,50 @@ window.StudioLearn = (() => {
       eyebrow: 'Chapter 4 · Projections & Pullbacks',
       heading: 'How Cubes Cast Arithmetic Shadows',
       prose: `
-        <p>Why is the Hales–Jewett Theorem called the <b>master theorem</b> of arithmetic Ramsey theory? Because it implies <b>Van der Waerden’s Theorem</b> (1927) in two lines!</p>
+        <p>Why is the Hales–Jewett Theorem called the <b>master theorem</b> of arithmetic Ramsey theory? Because it implies <b>Van der Waerden’s Theorem</b> (1927) in two lines.</p>
         <p>Assign every word <code>w = (w₁,…,wₙ)</code> in [t]ⁿ its <b>letter sum</b> <code>σ(w) = w₁ + … + wₙ</code>. Watch what happens to any combinatorial line with <i>k</i> wildcards and fixed-part sum <i>b</i>:</p>
         <div class="thm-box">
           <span class="thm-label">The Shadow Lemma (Forward &amp; Backward Duality)</span>
-          Under <code>σ</code>, the line <code>{τ(1), τ(2), …, τ(t)}</code> projects onto the <b>t-term arithmetic progression</b> <code>{b + k, b + 2k, …, b + tk}</code> of step <i>k</i>!<br>
-          • <b>Going Forward:</b> Any coloring of integers pulls back to [t]ⁿ; HJ forces a mono line ⇒ Van der Waerden forces a mono t-AP!<br>
-          • <b>Going Backward (Lower Bounds):</b> Any AP-free coloring of <code>{1,…,N}</code> lifts to a line-free coloring of [t]ⁿ, giving <b>HJ(t, r) ≥ ⌈(W(t; r) − 1)/(t − 1)⌉</b>!
+          Under <code>σ</code>, the line <code>{τ(1), τ(2), …, τ(t)}</code> projects onto the <b>t-term arithmetic progression</b> <code>{b + k, b + 2k, …, b + tk}</code> of step <i>k</i>.<br>
+          • <b>Going Forward:</b> Any coloring of integers pulls back to [t]ⁿ; HJ forces a mono line ⇒ Van der Waerden forces a mono t-AP.<br>
+          • <b>Going Backward (Lower Bounds):</b> Any AP-free coloring of <code>{1,…,N}</code> lifts to a line-free coloring of [t]ⁿ, giving <b>HJ(t, r) ≥ ⌈(W(t; r) − 1)/(t − 1)⌉</b>.
         </div>
-        <p><b>Try it right:</b> Drag the <b>Shadow Projection</b> slider (or press Animate) to watch the 2D cube flatten onto the 1D number line while combinatorial lines turn into equally spaced arithmetic progressions!</p>
+        <p><b>Try it right:</b> Drag the <b>Shadow Projection</b> slider (or press Animate) to watch the 2D cube flatten onto the 1D number line while combinatorial lines turn into equally spaced arithmetic progressions.</p>
       `
     },
     {
       num: '05',
-      title: 'Boson Symmetry & The Simplex Collapse',
+      title: 'Permutation Symmetry & The Simplex Reduction',
       meta: '10 Billion Words → 253 Cells',
-      eyebrow: 'Chapter 5 · The Secret Behind 2026 World Records',
+      eyebrow: 'Chapter 5 · Symmetry Compression',
       heading: 'Symmetry Compresses Exponential Space to a Triangle',
       prose: `
-        <p>Suppose you want to prove <b>HJ(3, 3) ≥ 22</b> by exhibiting a line-free 3-coloring of [3]²¹. That cube has <b>3²¹ = 10,460,353,203</b> points — impossible to search directly!</p>
-        <p>Here is the breakthrough idea (inspired by identical <i>bosons</i> in physics): restrict to <b>coordinate-symmetric colorings</b> that only care <i>how many</i> 1s, 2s, and 3s appear in a word, never their order! This <b>type map</b> sends every word <code>w</code> to a point <code>(a₁, a₂, a₃)</code> with <code>a₁ + a₂ + a₃ = n</code> — a discrete triangle called the <b>Type Simplex Tₙ⁽ᵗ⁾</b>.</p>
+        <p>Suppose you want to prove <b>HJ(3, 3) ≥ 22</b> by exhibiting a line-free 3-coloring of [3]²¹. That cube has <b>3²¹ = 10,460,353,203</b> points — too large to search word-by-word directly.</p>
+        <p>The symmetry reduction restricts to <b>coordinate-symmetric (permutation-invariant) colorings</b> that depend only on <i>how many</i> 1s, 2s, and 3s appear in a word, never their order. This <b>type map</b> sends every word <code>w</code> to a point <code>(a₁, a₂, a₃)</code> with <code>a₁ + a₂ + a₃ = n</code> — a discrete triangle called the <b>Type Simplex Tₙ⁽ᵗ⁾</b>.</p>
         <div class="thm-box gold">
-          <span class="thm-label">Simplex Reduction (Lemma 3.1 · Radix Equivalence)</span>
-          On Tₙ⁽³⁾, every combinatorial line collapses to an <b>upward equilateral corner triangle</b> <code>{(a₁+k, a₂, a₃), (a₁, a₂+k, a₃), (a₁, a₂, a₃+k)}</code>!<br>
-          Instead of <b>10.46 billion</b> words, T₂₁⁽³⁾ has just <b>C(23, 2) = 253 cells</b> — a <b>41-million-fold compression</b> that SAT solvers &amp; tabu search can conquer!
+          <span class="thm-label">Simplex Reduction (arXiv:2606.22155 · HJBounds.simplex_lift)</span>
+          On Tₙ⁽³⁾, every combinatorial line reduces to an <b>upward equilateral corner triangle</b> <code>{(a₁+k, a₂, a₃), (a₁, a₂+k, a₃), (a₁, a₂, a₃+k)}</code>.<br>
+          Instead of <b>10.46 billion</b> words, T₂₁⁽³⁾ has just <b>C(23, 2) = 253 cells</b> — a <b>41-million-fold compression</b> tractable for SAT solvers and local search.
         </div>
-        <p><b>Try it right:</b> Animate the <b>Boson Collapse</b> morph from [3]³ into T₃⁽³⁾, then slide dimension <i>n</i> up to 21 to see the exponential compression ratio!</p>
+        <p><b>Try it right:</b> Animate the morph from [3]³ into T₃⁽³⁾, then slide dimension <i>n</i> up to 21 to inspect the compression ratio.</p>
       `
     },
     {
       num: '06',
-      title: 'From 1963 to the 2026 Research Frontier',
-      meta: 'Explore the Latest Breakthroughs',
-      eyebrow: 'Chapter 6 · Your Launchpad into Research',
-      heading: 'Where the Field Stands Today (November 2026)',
+      title: 'From 1963 to Current Bounds',
+      meta: 'Explicit Bounds Summary',
+      eyebrow: 'Chapter 6 · Transition to Research Studios',
+      heading: 'Where the Field Stands Today',
       prose: `
-        <p>For sixty years, explicit Hales–Jewett bounds lived in an astronomical abyss: Hales–Jewett’s original proof grew like the <b>Ackermann function (F₅)</b>, Shelah (1988) brought it down to <b>primitive recursive towers (F₄)</b>, Lavrov (2016) proved <b>HJ(4,2) ≤ 10¹¹</b>, and Conlon (2022) proved <b>HJ(3,3) ≤ 1.5 × 10¹⁷</b>.</p>
-        <p>In 2026, a wave of algebraic, spectral, and formal-verification breakthroughs by Y. Mouhib &amp; collaborators shattered these barriers on <i>both</i> sides:</p>
+        <p>For sixty years, explicit Hales–Jewett upper bounds remained huge: Hales–Jewett’s original proof grew like the <b>Ackermann function (F₅)</b>, Shelah (1988) brought it down to <b>primitive recursive towers (F₄)</b>, Lavrov (2016) proved <b>HJ(4,2) ≤ 10¹¹</b>, and Conlon (2022) proved <b>HJ(3,3) ≤ 3³⁶ + 732 ≈ 1.50 × 10¹⁷</b>.</p>
+        <p>Recent algebraic, spectral, SAT, and Lean 4 formal-verification work by Y. Mouhib &amp; collaborators tightens both sides:</p>
         <div class="thm-box violet">
-          <span class="thm-label">2026 Headline Brackets (Lean 4.35.0 &amp; SAT Verified)</span>
-          • <b>22 ≤ HJ(3, 3) ≤ 571</b> (down from 1.5 × 10¹⁷ via Frame Disjointness &amp; Sunflower Diagonal Witnesses!)<br>
-          • <b>14 ≤ HJ(4, 2) ≤ 276</b> (<b>340</b> compact JSON / <b>6,931</b> multinomial — a <b>3.62 × 10⁸×</b> collapse over Lavrov’s 10¹¹ via Simplex-Reweighted 3D Gaussian Collapse + SOS Quartics!)<br>
-          • <b>HJ(8, 6) ≥ 1,745,308,218</b> (via Decoupled Simplex Polychromatic Blow-Ups &amp; m-Fold Zippers!)
+          <span class="thm-label">Current Bounds Summary</span>
+          • <b>22 ≤ HJ(3, 3) ≤ 571</b> (down from 1.50 × 10¹⁷ via frame disjointness and sunflower diagonal witnesses)<br>
+          • <b>14 ≤ HJ(4, 2) ≤ 276</b> (also <b>≤ 340</b> JSON / <b>≤ 6,931</b> multinomial, down from Lavrov’s 10¹¹ via simplex-reweighted Gaussian arguments and SOS quartics)<br>
+          • <b>HJ(8, 6) ≥ 1,745,308,218</b> (via decoupled simplex polychromatic blow-ups and m-fold cyclic zippers)
         </div>
-        <p>You now have all the core intuition! Click any card on the right to jump straight into the live interactive studios and inspect or re-verify the 2026 proofs yourself.</p>
+        <p>You now have the core intuition; select any card on the right to jump straight into the interactive studios and re-verify the bounds directly.</p>
       `
     }
   ];
@@ -142,7 +142,7 @@ window.StudioLearn = (() => {
     ch4Anim: true,
     ch4Dir: 1,
     ch4LineIdx: 0,
-    // Ch 5: Boson collapse
+    // Ch 5: Simplex morph
     ch5Morph: 0,
     ch5Anim: true,
     ch5Dir: 1,
@@ -155,7 +155,7 @@ window.StudioLearn = (() => {
     st.ch1Edges = [];
     for (let i = 0; i < N; i++) {
       for (let j = i + 1; j < N; j++) {
-        // Default on K5: classic C5 + pentagram (0 mono triangles!)
+        // Default on K5: classic C5 + pentagram (0 mono triangles)
         const diff = Math.min(j - i, N - (j - i));
         const col = (N === 5) ? (diff === 1 ? 0 : 1) : ((i + j) % 2);
         st.ch1Edges.push({ a: i, b: j, col });
@@ -177,11 +177,11 @@ window.StudioLearn = (() => {
         <div>
           <span class="eyebrow">Interactive Initiation · Zero Prerequisites</span>
           <h1>Initiation to Hales–Jewett &amp; Ramsey Theory</h1>
-          <p>Six bite-sized, hands-on animated chapters taking you from five-vertex party puzzles all the way to the November 2026 research breakthroughs.</p>
+          <p>Six hands-on animated chapters introducing Ramsey theory from five-vertex edge colorings to current lower and upper bounds.</p>
         </div>
         <div class="btnrow">
           <button class="btn btn-primary" id="learn-goto-cube">Open 3D Cube Lab →</button>
-          <button class="btn btn-gold" id="learn-goto-proofs">Jump to 2026 Proofs →</button>
+          <button class="btn btn-gold" id="learn-goto-proofs">Open Proofs Studio →</button>
         </div>
       </div>
       <div class="learn-layout">
@@ -356,10 +356,10 @@ window.StudioLearn = (() => {
         trapEdges.add(`${trio[0]}-${trio[1]}`);
         trapEdges.add(`${trio[1]}-${trio[2]}`);
         trapEdges.add(`${trio[0]}-${trio[2]}`);
-        proofMsg = `Step 2/3: Inspect the inner triangle on {v${trio.map(x => x + 1).join(', v')}} — every edge is trapped!`;
+        proofMsg = `Step 2/3: Inspect the inner triangle on {v${trio.map(x => x + 1).join(', v')}} — every edge is constrained.`;
       }
       if (phase >= 2) {
-        proofMsg = `Step 3/3: Either an inner edge matches v₁'s color (closing a mono K₃ with v₁), OR all 3 inner edges have the other color (forming a mono K₃)!`;
+        proofMsg = `Step 3/3: Either an inner edge matches v₁'s color (closing a mono K₃ with v₁), OR all 3 inner edges have the other color (forming a mono K₃).`;
       }
     }
 
@@ -394,8 +394,8 @@ window.StudioLearn = (() => {
       info.innerHTML = proofMsg
         ? `<span class="ok"><b>Pigeonhole Proof:</b></span> ${proofMsg}`
         : (monos.length === 0
-          ? `<span class="ok"><b>✔ 0 monochromatic triangles!</b></span> K₅ escapes frustration (C₅ + pentagram witness).`
-          : `<span class="no"><b>✘ ${monos.length} monochromatic K₃ triangle${monos.length > 1 ? 's' : ''}</b></span> (e.g. {v${monos[0][0] + 1}, v${monos[0][1] + 1}, v${monos[0][2] + 1}}). Click any edge to flip!`);
+          ? `<span class="ok"><b>✔ 0 monochromatic triangles.</b></span> K₅ avoids a mono K₃ (C₅ + pentagram witness).`
+          : `<span class="no"><b>✘ ${monos.length} monochromatic K₃ triangle${monos.length > 1 ? 's' : ''}</b></span> (e.g. {v${monos[0][0] + 1}, v${monos[0][1] + 1}, v${monos[0][2] + 1}}). Click any edge to flip.`);
     }
   }
 
@@ -521,14 +521,14 @@ window.StudioLearn = (() => {
     }
   }
 
-  // ── Ch 3: Play "Beat Hales–Jewett!" ──
+  // ── Ch 3: Play Hales–Jewett Puzzle ──
   function buildCh3(box) {
     const lvl = st.ch3Level;
     const cfg = lvl === 1
       ? { t: 3, n: 2, fam: 'comb', title: 'Level 1: 2-color [3]² (avoid 7 comb lines)' }
       : lvl === 2
         ? { t: 3, n: 3, fam: 'comb', title: 'Level 2: 2-color [3]³ (avoid 37 comb lines)' }
-        : { t: 3, n: 2, fam: 'cyc', title: 'Level 3: 2-color ℤ₃² (avoid 12 cyclic lines — IMPOSSIBLE!)' };
+        : { t: 3, n: 2, fam: 'cyc', title: 'Level 3: 2-color ℤ₃² (avoid 12 cyclic lines — UNSAT)' };
 
     const col = st.ch3Cols[lvl];
     const ls = HJ.lines(cfg.t, cfg.n, cfg.fam);
@@ -569,7 +569,7 @@ window.StudioLearn = (() => {
       <div class="btnrow" style="margin-top:10px;justify-content:space-between;align-items:center">
         <div class="info-line" style="margin:0">
           ${monos.length === 0
-            ? `<span class="ok"><b>✔ VICTORY! 0 monochromatic lines!</b></span> You found a valid Ramsey ground state.`
+            ? `<span class="ok"><b>✔ SOLVED: 0 monochromatic lines.</b></span> Valid line-free coloring.`
             : `<span class="no"><b>✘ ${monos.length} monochromatic line${monos.length > 1 ? 's' : ''}</b></span> (${monos.slice(0, 3).map(l => l.label).join(', ')}${monos.length > 3 ? '…' : ''})`}
         </div>
         <div class="btnrow">
@@ -697,18 +697,18 @@ window.StudioLearn = (() => {
     const sums = hl.points.map(i => W[i][0] + W[i][1]);
     const info = root.querySelector('#ch4-info');
     if (info) {
-      info.innerHTML = `Line <b>${hl.label}</b> (active k=${hl.active.length}) projects via σ to the <b>3-AP {${sums.join(', ')}}</b> (step d=${sums[1] - sums[0]}). Since {2..6} is colored 3-AP-free, the lifted cube coloring is automatically line-free!`;
+      info.innerHTML = `Line <b>${hl.label}</b> (active k=${hl.active.length}) projects via σ to the <b>3-AP {${sums.join(', ')}}</b> (step d=${sums[1] - sums[0]}). Since {2..6} is colored 3-AP-free, the lifted cube coloring is automatically line-free.`;
     }
   }
 
-  // ── Ch 5: Boson Symmetry & Simplex Collapse ──
+  // ── Ch 5: Permutation Symmetry & Simplex Reduction ──
   function buildCh5(box) {
     box.innerHTML = `
       <div class="canvas-box">
         <canvas id="ch5-cv" height="310"></canvas>
       </div>
       <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <button class="btn btn-sm btn-primary" id="ch5-play">${st.ch5Anim ? '⏸ Pause Morph' : '▶ Animate Collapse'}</button>
+        <button class="btn btn-sm btn-primary" id="ch5-play">${st.ch5Anim ? '⏸ Pause Morph' : '▶ Animate Morph'}</button>
         <div style="flex:1;min-width:150px" class="slider-row">
           <span class="nm" style="font-size:.76rem;font-family:var(--mono)">Dim n</span>
           <input type="range" id="ch5-dim" min="3" max="21" value="${st.ch5DimN}">
@@ -733,7 +733,7 @@ window.StudioLearn = (() => {
     const ratio = Math.round(cubeSize / simpSize);
     const info = scope.querySelector('#ch5-info');
     if (info) {
-      info.innerHTML = `At <b>n = ${n}</b> on [3]ⁿ: <b>${cubeSize.toLocaleString()}</b> cube words collapse to just <b>${simpSize.toLocaleString()}</b> cells of T<sub>${n}</sub>⁽³⁾ — a <b class="ok">${ratio.toLocaleString()}× compression</b>!`;
+      info.innerHTML = `At <b>n = ${n}</b> on [3]ⁿ: <b>${cubeSize.toLocaleString()}</b> cube words reduce to <b>${simpSize.toLocaleString()}</b> cells of T<sub>${n}</sub>⁽³⁾ (<b class="ok">${ratio.toLocaleString()}× compression</b>).`;
     }
   }
 
@@ -806,10 +806,10 @@ window.StudioLearn = (() => {
   // ── Ch 6: 2026 Frontier Launchpad ──
   function buildCh6(box) {
     const cards = [
-      { badge: 'Simplex Atlas', title: 'Inspect T₂₁⁽³⁾, T₅₃⁽³⁾, T₈₅⁽³⁾ & T₁₃⁽⁴⁾ Live', desc: 'Verify up to 877,975 corner triples right in your browser and mutate cells to see forcing traps!', tab: 'simplex', col: 'badge-good' },
-      { badge: 'Animated Proofs', title: 'HJ(4,2) ≤ 276 (6,931) & 6 Other 2026 Breakthroughs', desc: 'Explore the 3.62×10⁸× collapse over Lavrov, m-Fold Zippers, Polychromatic Blow-Ups, Frame Bounds & 64-Cube SAT!', tab: 'proofs', col: 'badge-gold' },
-      { badge: 'Forcing & Graphs', title: 'Intrinsic 4-Clique-Coherence & Two Worlds Map', desc: 'See why non-pencil cliques are 2-parameter plane triangles and how Point & Edge Ramsey worlds reunite in Rado!', tab: 'graphs', col: 'badge-violet' },
-      { badge: 'Records Vault', title: 'Complete Nov 2026 Master Bounds & 13 Open Problems', desc: 'Filter all verified bounds up to HJ(8,6) ≥ 1.74×10⁹, inspect certificates, and grab Python/Lean 4 scripts.', tab: 'records', col: 'badge-accent' }
+      { badge: 'Simplex Atlas', title: 'Inspect T₂₁⁽³⁾, T₅₃⁽³⁾, T₈₅⁽³⁾ & T₁₃⁽⁴⁾ Live', desc: 'Verify up to 877,975 corner triples right in your browser and mutate cells to inspect forcing corners.', tab: 'simplex', col: 'badge-good' },
+      { badge: 'Animated Proofs', title: 'HJ(4,2) ≤ 276 (6,931) & Proof Animations', desc: 'Explore the spectral/SOS descent over Lavrov (10¹¹), m-Fold Zippers, Polychromatic Blow-Ups, Frame Bounds & C₄-flip SAT.', tab: 'proofs', col: 'badge-gold' },
+      { badge: 'Forcing & Graphs', title: 'Intrinsic 4-Clique-Coherence & Two Worlds Map', desc: 'See why non-pencil cliques are 2-parameter plane triangles and how Point & Edge Ramsey worlds reunite in Rado.', tab: 'graphs', col: 'badge-violet' },
+      { badge: 'Records Vault', title: 'Master Bounds Matrix & Open Problems', desc: 'Filter bounds up to HJ(8,6) ≥ 1,745,308,218, inspect certificates, and run Python/Lean 4 checks.', tab: 'records', col: 'badge-accent' }
     ];
     box.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:10px">

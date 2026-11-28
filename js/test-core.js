@@ -17,7 +17,7 @@ for (const t of [2, 3, 4]) for (const n of [1, 2, 3]) {
         geom = setOf(HJ.lines(t, n, 'geom')), cyc = setOf(HJ.lines(t, n, 'cyc'));
   check(`containments t=${t} n=${n}`,
     subset(comb, unit) && subset(unit, cyc) && subset(geom, cyc) && subset(comb, geom));
-  if (t === 2) check(`t=2 collapse n=${n}`,
+  if (t === 2) check(`t=2 family coincidence n=${n}`,
     unit.size === geom.size && geom.size === cyc.size && subset(unit, cyc) && subset(geom, cyc));
 }
 
@@ -30,36 +30,36 @@ check('interval: only active {0,2} is 2-fold',
 // 2. certificates
 const mono = (col, t, n, fam, K, q) => HJ.monoLines(col, HJ.lines(t, n, fam || 'comb', K, q)).length;
 const halb = HJ.sumType(3, 3, s => Math.floor((s % 4) / 2));
-check('Prop 3.14 line-free on [3]^3', mono(halb, 3, 3) === 0);
-check('Prop 3.14 symmetric', HJ.isSymmetric(halb, 3, 3));
+check('symmetric 2-coloring ⌊(σ mod 4)/2⌋ line-free on [3]^3', mono(halb, 3, 3) === 0);
+check('⌊(σ mod 4)/2⌋ witness is symmetric', HJ.isSymmetric(halb, 3, 3));
 for (const r of [2, 3, 4])
-  check(`Prop 2.2 σ mod ${r} on [2]^${r - 1}`,
+  check(`modular sum σ mod ${r} on [2]^${r - 1}`,
     mono(HJ.sumType(2, r - 1, s => s % r), 2, r - 1) === 0);
 const psi13 = HJ.periodic([1,0,0,1,0,1,0,0,1,2,2,2,2]);
-check('Thm 4.10 (0,5,7)/ψ13 line-free on [3]^3',
+check('arXiv:2606.22155 (0,5,7)/ψ13 line-free on [3]^3',
   mono(HJ.oneWeight(3, 3, [0,5,7], psi13), 3, 3) === 0);
 const chi0 = x => [4,5,7,9,11,12].includes(((x % 13) + 13) % 13) ? 1 : 0;
-check('Thm 4.11 (0,2,3,5)/χ0 line-free on [4]^3',
+check('arXiv:2606.22155 (0,2,3,5)/χ0 line-free on [4]^3',
   mono(HJ.oneWeight(4, 3, [0,2,3,5], chi0), 4, 3) === 0);
 const rec26 = HJ.periodic([1,0,1,0,0,1,1,1,1,0,0,1,0,0,0,1,0,0,1,1,1,1,0,0,1,0]);
-check('Thm 3.10 record palette line-free on [4]^3',
+check('arXiv:2606.22155 record palette (mod 26) line-free on [4]^3',
   mono(HJ.oneWeight(4, 3, [0,2,3,5], rec26), 4, 3) === 0);
-check('Prop 4.5 palette line-free on [3]^3',
+check('12-periodic sum palette line-free on [3]^3',
   mono(HJ.sumType(3, 3, HJ.periodic([2,0,1,2,1,1,0,1,2,0,0,2])), 3, 3) === 0);
 for (const t of [3, 4]) {
   const col = HJ.words(t, 2).map(w => ((w[0] % t) + (w[1] % t)) % t <= 1 ? 1 : 0);
-  check(`Prop 6.6 unit-line-free on Z_${t}^2`, mono(col, t, 2, 'unit') === 0);
+  check(`(i+j) mod ${t} ∈ {0,1} unit-line-free on Z_${t}^2`, mono(col, t, 2, 'unit') === 0);
 }
 const par43 = HJ.sumType(4, 3, s => s % 2);
-check('Prop 4.1 parity avoids L^[1] on [4]^3', mono(par43, 4, 3, 'comb', 1) === 0);
+check('parity σ mod 2 avoids L^[1] on [4]^3', mono(par43, 4, 3, 'comb', 1) === 0);
 check('… but not L^[2]', mono(par43, 4, 3, 'comb', 2) > 0);
-// Table A.1 slice
+// T21^(3) monotonicity slice
 const tail = { 18: '1001', 19: '120', 20: '20', 21: '0' };
 const d = new Map();
 for (const cell of HJ.simplex(3, 3)) d.set(HJ.cellKey(cell), +tail[18 + cell[0]][cell[1]]);
-check('Table A.1 slice line-free on [3]^3', mono(HJ.liftDescent(d, 3, 3), 3, 3) === 0);
+check('T21^(3) monotonicity slice line-free on [3]^3', mono(HJ.liftDescent(d, 3, 3), 3, 3) === 0);
 
-// 3. Lemma 3.1 equivalence on random symmetric colourings
+// 3. Simplex reduction equivalence on random symmetric colourings
 let lemmaOK = true;
 for (let trial = 0; trial < 200; trial++) {
   const t = 2 + (trial % 3), n = 1 + ((trial * 7) % 3), r = 2 + (trial % 2);
@@ -70,12 +70,12 @@ for (let trial = 0; trial < 200; trial++) {
   const s = new Set(HJ.monoCorners(desc, t, n).map(ct => ct.k + '|' + ct.v.join(',')));
   if (g.size !== s.size || ![...g].every(x => s.has(x))) { lemmaOK = false; break; }
 }
-check('Lemma 3.1: mono line invariants = mono corners (200 trials)', lemmaOK);
+check('simplex reduction: mono line invariants = mono corners (200 trials)', lemmaOK);
 for (const t of [2, 3, 4]) for (const n of [1, 2, 3])
   check(`#corner tuples = C(n+t−1, t) at t=${t}, n=${n}`,
     HJ.cornerTuples(t, n).length === HJ.binom(n + t - 1, t));
 
-// 4. census (Appendix A.4)
+// 4. census (arXiv:2606.22155)
 let r1 = HJ.countLineFree(3, 3, 2, 'comb');
 check(`census: ${r1.count} line-free 2-colourings of [3]^3 = 1644`,
   r1.exhausted && r1.count === 1644);
@@ -97,7 +97,7 @@ check('Z_3^2 has 12 cyclic lines', HJ.lines(3, 2, 'cyc').length === 12);
 let free22 = HJ.findLineFree(3, 2, 2, 'cyc');
 check('HJ_cyc(3,2)=2: no cyclic-line-free 2-colouring of Z_3^2',
   free22.colouring === null && free22.searched);
-check('min mono cyclic lines on Z_3^2 = 2 (Prop 7.9)',
+check('min mono cyclic lines on Z_3^2 = 2 (exhaustive)',
   HJ.minMonochromatic(3, 2, 2, 'cyc') === 2);
 check('Z_3^1 cyclic-line-free 2-colourable',
   HJ.findLineFree(3, 1, 2, 'cyc').colouring !== null);
@@ -113,28 +113,28 @@ check('diagonal-only finder works',
   HJ.monoLines(dOnly.colouring, HJ.lines(3, 3, 'comb'))[0].active.length === 3);
 
 // 7. levels
-check('realized levels of (0,1,29) on T_3 injective (radix, Thm 3.5)',
+check('realized levels of (0,1,29) on T_3 injective (radix)',
   HJ.realizedLevels(3, 3, [0, 1, 29]).length === HJ.simplex(3, 3).length);
 
-// 8. 2026 Breakthrough extensions
+// 8. 2026 Certificate & Bounds extensions
 const HJ_DATA = require('./data-2026.js');
 
-// 8a. Subgroup m-fold cyclic zippers (verify ALL 16 certificates!)
+// 8a. Subgroup m-fold cyclic zippers (verify all 16 certificates)
 let allZipOk = true;
 for (const z of HJ_DATA.zippers) {
   const res = HJ.verifyZipper(z.p, z.g, z.r, z.m, z.S, z.epsilon);
   if (!res.ok || res.hjBound !== z.HJ_lower_bound) { allZipOk = false; break; }
 }
-check(`2026 Breakthrough 1: all ${HJ_DATA.zippers.length} m-fold cyclic zipper certs verified`, allZipOk);
+check(`Bounds 2026: all ${HJ_DATA.zippers.length} m-fold cyclic zipper certs verified`, allZipOk);
 
-// 8b. Polychromatic blocks & Decoupled Blow-Up (verify all 4 blocks + 10 records)
+// 8b. Polychromatic blocks & Decoupled Blow-Up (verify all 4 blocks + blow-up formula)
 let allBlocksOk = true;
 for (const b of HJ_DATA.polychromatic_blocks) {
   if (!HJ.verifyPolychromaticBlock(b.q, b.g, b.h, b.S).ok) allBlocksOk = false;
 }
-check('2026 Breakthrough 2: all 4 power-residue polychromatic blocks verified', allBlocksOk);
+check('Bounds 2026: all 4 power-residue polychromatic blocks verified', allBlocksOk);
 const bu86 = HJ.decoupledBlowupBound(109, 3, 6, 16012002, 16008000);
-check('2026 Breakthrough 2: HJ(8,6) ≥ 1,745,308,218 blow-up formula',
+check('Bounds 2026: HJ(8,6) ≥ 1,745,308,218 blow-up formula',
   bu86.hjBound === 1745308218 && bu86.kappaBound === 1744872108);
 
 // 8c. Exact BigInt Frame-Disjointness upper bounds for r = 2..6
@@ -143,7 +143,7 @@ for (const fr of HJ_DATA.frames) {
   const res = HJ.frameRecursionBigInt(fr.blocks);
   if (!res.ok || res.total !== fr.upper_bound) allFramesOk = false;
 }
-check('2026 Breakthrough 4: all 5 BigInt Frame upper bounds (r=2..6, HJ(3,3)≤571..HJ(3,6)≤2.58e43) verified', allFramesOk);
+check('Bounds 2026: all 5 BigInt Frame upper bounds (r=2..6, HJ(3,3)≤571..HJ(3,6)≤2.58e43) verified', allFramesOk);
 
 // 8d. Polynomial HJ cyclic certificates
 let allPhjOk = true;
@@ -151,12 +151,12 @@ for (const c of HJ_DATA.phj.cyclic) {
   const res = HJ.verifyPHJCyclic(c.P, c.d, c.r, c.S, c.f, c.empty);
   if (!res.ok) allPhjOk = false;
 }
-check(`2026 Breakthrough 5: all ${HJ_DATA.phj.cyclic.length} cyclic PHJ certs verified`, allPhjOk);
+check(`Bounds 2026: all ${HJ_DATA.phj.cyclic.length} cyclic PHJ certs verified`, allPhjOk);
 
 // 8e. Intrinsic 4-clique-coherence: non-pencil plane triangles in G([t]^n)
 for (const [t, n] of [[2, 2], [2, 3], [3, 2], [3, 3], [4, 2]]) {
   const tris = HJ.nonPencilTriangles(t, n);
-  check(`2026 Breakthrough 6: non-pencil triangles in G([${t}]^${n}) = ${tris.length}`,
+  check(`Bounds 2026: non-pencil triangles in G([${t}]^${n}) = ${tris.length}`,
     tris.length === HJ.nonPencilTriangleFormula(t, n));
 }
 

@@ -1,5 +1,5 @@
 /* =====================================================================
-   HJApp — Main Coordinator for The Hales–Jewett Explorer v2.0
+   HJApp — Main Coordinator for The Hales–Jewett Explorer v2.1
    Handles 6-studio routing, Dual Audience Mode (Initiation / Research),
    Dark/Light Theme Toggle, URL hash deep linking, & keyboard shortcuts.
    ===================================================================== */
@@ -53,7 +53,7 @@ window.HJApp = (() => {
       const tb = document.getElementById('btn-theme');
       if (tb) {
         tb.textContent = theme === 'dark' ? '☀' : '☾';
-        tb.title = theme === 'dark' ? 'Switch to Monograph Light theme' : 'Switch to Observatory Dark theme';
+        tb.title = theme === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme';
       }
     };
     applyTheme(theme);
@@ -62,7 +62,7 @@ window.HJApp = (() => {
       themeBtn.onclick = () => applyTheme(theme === 'dark' ? 'light' : 'dark');
     }
 
-    // Hero ticker quick-jump pills
+    // Hero strip quick-jump pills
     document.querySelectorAll('[data-jump-tab]').forEach(pill => {
       pill.onclick = () => {
         const tab = pill.dataset.jumpTab;
@@ -99,7 +99,7 @@ window.HJApp = (() => {
     if (banner) {
       banner.innerHTML = mode === 'beginner'
         ? '<b>Initiation Mode:</b> Guided intuition, puzzles &amp; progressive animations enabled.'
-        : '<b>Research Mode:</b> Direct access to Nov 2026 certificates, Lean 4 audits &amp; animated proofs.';
+        : '<b>Research Mode:</b> Direct access to certificates, Lean 4 audits &amp; proof visualizations.';
     }
     if (navigate) {
       if (mode === 'beginner' && !['learn', 'cube'].includes(activeTab)) switchTab('learn');

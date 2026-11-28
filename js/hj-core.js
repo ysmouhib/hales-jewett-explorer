@@ -1,5 +1,5 @@
 /* =====================================================================
-   HJ core — the mathematics of the Hales–Jewett Explorer (v2.0 · 2026)
+   HJ core — the mathematics of the Hales–Jewett Explorer (v2.1)
    ---------------------------------------------------------------------
    Mirrors python/hj.py; implements, from exact definitions:
    • words, the type map, weight functionals & radix equivalence
@@ -646,10 +646,10 @@ const HJ = (() => {
 
   function nonPencilTriangles(t, n) {
     // Enumerate all 2-parameter roots over [t] ∪ {λ1, λ2} with both λ1, λ2 appearing
-    // and min I1 < min I2 (ordered), then for each distinct pair u < v in [t], emit the 3 lines!
+    // and min I1 < min I2 (ordered), then for each distinct pair u < v in [t], emit the 3 lines.
     // Wait: Π(*,v), Π(u,*), Π(*,*) depends on ordered (u, v) vs unordered {u,v}:
     // Notice swapping λ1 <-> λ2 swaps (u,v) <-> (v,u), so unordered {λ1,λ2} (i.e. ordered min I1 < min I2)
-    // with ordered (u, v) u != v gives 2*C(t,2) * (# ordered 2-param planes) = C(t,2)*((t+2)^n - 2(t+1)^n + t^n)!
+    // with ordered (u, v) u != v gives 2*C(t,2) * (# ordered 2-param planes) = C(t,2)*((t+2)^n - 2(t+1)^n + t^n).
     const combLs = combinatorialLines(t, n);
     const labelToIdx = new Map();
     combLs.forEach((l, i) => labelToIdx.set(l.label, i));
@@ -693,7 +693,7 @@ const HJ = (() => {
     // Wait: expanding difference (P(t)+t) - P(t) = t:
     // Let's solve the linear system in (c4, c3, c2, c1, c0) directly from tangent conditions:
     // P(v)=0, P'(v)=0, (P+t)(r)=0 => P(r)=-r, (P+t)'(r)=0 => P'(r)=-1,
-    // and P(t) = a(t-v)^2((t-w)^2 + eta) has 3 unknowns (a, eta) from P(r)=-r, P'(r)=-1!
+    // and P(t) = a(t-v)^2((t-w)^2 + eta) has 3 unknowns (a, eta) from P(r)=-r, P'(r)=-1.
     const d = r - v;
     const u = r - w;
     // P(r) = a * d^2 * (u^2 + eta) = -r
