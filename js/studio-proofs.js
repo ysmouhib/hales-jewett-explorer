@@ -63,7 +63,7 @@ window.StudioProofs = (() => {
         <div>
           <span class="eyebrow">Interactive Proof Visualizations · Bounds &amp; Certificates</span>
           <h1>Interactive Proofs &amp; Certificate Animations</h1>
-          <p>Seven interactive visualizations of Hales–Jewett upper and lower bounds, Polynomial HJ, Graham–Rothschild, spectral SDP, and SAT checks — with parameters and certificates checked in JavaScript.</p>
+          <p>Seven interactive visualizations of Hales–Jewett upper and lower bounds, Polynomial HJ, SOS/Gershgorin certificates, and SAT checks — with parameters and certificates checked in JavaScript.</p>
         </div>
       </div>
       <div class="proof-pills" id="pr-pills"></div>
@@ -107,7 +107,7 @@ window.StudioProofs = (() => {
         <div class="pane">
           <div class="pane-head">
             <span class="pane-title">HJ(4,2) ≤ 276 (Simplex) &amp; 6,931 (Multinomial) — Spectral &amp; SOS Inspector</span>
-            <div class="seg" id="b1-seg" style="width:330px">
+            <div class="seg" id="b1-seg" style="width:min(330px, 100%)">
               <button data-t="waterfall" class="${st.b1Tab === 'waterfall' ? 'on' : ''}">10¹¹ → 276</button>
               <button data-t="sos" class="${st.b1Tab === 'sos' ? 'on' : ''}">SOS Quartic Q₀</button>
               <button data-t="tuples" class="${st.b1Tab === 'tuples' ? 'on' : ''}">Active Tuples</button>
@@ -150,7 +150,8 @@ window.StudioProofs = (() => {
 
     if (st.b1Tab === 'waterfall') {
       const stages = d.audit.waterfall;
-      const padL = 188, padR = 88, padT = 32, rowH = (h - padT - 26) / stages.length;
+      const narrow = w < 540;
+      const padL = narrow ? 156 : 236, padR = narrow ? 54 : 74, padT = 32, rowH = (h - padT - 26) / stages.length;
       const maxLog = Math.log10(1e11), minLog = Math.log10(150);
       const xLog = v => padL + ((Math.log10(v) - minLog) / (maxLog - minLog)) * (w - padL - padR);
 
@@ -177,9 +178,10 @@ window.StudioProofs = (() => {
         g.globalAlpha = 1;
 
         g.fillStyle = isBest ? '#f0a52b' : '#ece8dc';
-        g.font = isBest ? '700 11px ui-monospace, monospace' : '500 11px Inter, sans-serif';
+        g.font = isBest ? `700 ${narrow ? 9.5 : 11}px ui-monospace, monospace` : `500 ${narrow ? 9.5 : 11}px Inter, sans-serif`;
         g.textAlign = 'right';
-        g.fillText(s.stage, padL - 10, y + bh * 0.65);
+        const stLbl = (narrow && s.stage.length > 22) ? s.stage.slice(0, 21) + '…' : s.stage;
+        g.fillText(stLbl, padL - 10, y + bh * 0.65);
 
         g.fillStyle = isBest ? '#f0a52b' : '#b9c3d0';
         g.font = '700 11px ui-monospace, monospace';
@@ -566,7 +568,7 @@ window.StudioProofs = (() => {
           <div class="pane-body">
             <div class="thm-box" style="margin-top:0">
               <span class="thm-label">Balanced-Pair Frame Criterion</span>
-              Two rows x₁ &lt; x₂ in Block 1 force a mono line when colliding on both color pair (c, c') and the full frame pair (π₂, π₃) ∈ F₂ × F₃ (size C(n₂+1,2)·C(n₃+1,2)). At (n₂,n₃)=(35,3), CaDiCaL finds a line-free coloring with zero valid pairs.
+              Two rows x₁ &lt; x₂ in Block 1 force a mono line when colliding on both color pair (c, c') and the full frame pair (π₂, π₃) ∈ F₂ × F₃ (size C(n₂+1,2)·C(n₃+1,2)).
             </div>
             <div id="b4-table"></div>
             <button class="btn btn-sm btn-good" id="b4-vbig" style="margin-top:10px">✓ Re-Verify All 5 Bounds via Exact BigInt</button>
@@ -580,9 +582,10 @@ window.StudioProofs = (() => {
     $('b4-opt').onclick = () => { st.frN2 = 85; st.frN3 = 40; $('b4-n2').value = 85; $('b4-vn2').textContent = 85; $('b4-n3').value = 40; $('b4-vn3').textContent = 40; updateB4Text(); };
     $('b4-table').innerHTML = `
       <table class="stats">
-        <tr><th>r</th><th>Verified Upper Bound</th><th>Previous Best</th></tr>
-        ${HJ_DATA.frames.map(f => `<tr><td>r=${f.r}</td><td><b>${f.upper_bound.length > 16 ? f.upper_bound.slice(0, 6) + '… (' + f.upper_bound.length + ' digits)' : Number(f.upper_bound).toLocaleString()}</b></td><td>${f.previous_best.length > 14 ? f.previous_best.slice(0, 5) + '…' : Number(f.previous_best).toLocaleString()}</td></tr>`).join('')}
+        <tr><th>r</th><th>Verified Upper Bound</th><th>Comparison</th></tr>
+        ${HJ_DATA.frames.map(f => `<tr><td>r=${f.r}</td><td><b>${f.upper_bound.length > 16 ? f.upper_bound.slice(0, 6) + '… (' + f.upper_bound.length + ' digits)' : Number(f.upper_bound).toLocaleString()}</b></td><td title="${String(f.note || '').replace(/"/g, '&quot;')}">${f.previous_best.length > 14 ? f.previous_best.slice(0, 5) + '…' : Number(f.previous_best).toLocaleString()}</td></tr>`).join('')}
       </table>
+      <p class="field-note" style="margin-top:8px">r = 2, 3: Conlon's scheme (66; 3³⁶+732). r = 4–6: initial frame bound before coordinate tightening (Conlon's scheme gives ≈1.1×10¹³⁰ at r = 4).</p>
     `;
     $('b4-vbig').onclick = () => {
       const checks = HJ_DATA.frames.map(f => {
@@ -653,8 +656,9 @@ window.StudioProofs = (() => {
     const ox = xOf(85), oy = yOf(40);
     g.strokeStyle = '#ffffff'; g.lineWidth = 2.2;
     g.beginPath(); g.arc(ox, oy, 8.5, 0, Math.PI * 2); g.stroke();
-    g.fillStyle = '#ffffff'; g.font = '700 10px ui-monospace, monospace';
-    g.fillText(`min 571 (${drawB4._optPairs.length} pairs, incl. (85,40))`, ox + 12, oy + 4);
+    g.fillStyle = '#ffffff'; g.font = '700 10px ui-monospace, monospace'; g.textAlign = 'center';
+    g.fillText(`min 571 (${drawB4._optPairs.length} pairs, incl. (85,40))`, ox, oy + 22);
+    g.textAlign = 'left';
 
     // Current crosshair
     const cx = xOf(st.frN2), cy = yOf(st.frN3);
@@ -816,7 +820,7 @@ window.StudioProofs = (() => {
     }
   }
 
-  // ── B7: Polynomial Hales–Jewett & Graham–Rothschild ──────────────────
+  // ── B7: Polynomial Hales–Jewett & Diagonal Shadow ───────────────────
   function buildB7(body) {
     const cert = HJ_DATA.phj.cyclic[st.phjIdx];
     const ver = HJ.verifyPHJCyclic(cert.P, cert.d, cert.r, cert.S, cert.f, cert.empty);

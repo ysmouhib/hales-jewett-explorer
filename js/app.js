@@ -32,9 +32,23 @@ window.HJApp = (() => {
       theme = qTheme;
     }
 
-    // Bind navigation tabs
-    document.querySelectorAll('.nav-tab[data-tab]').forEach(btn => {
+    // Bind navigation tabs + ARIA ArrowLeft/ArrowRight navigation
+    const tabBtns = Array.from(document.querySelectorAll('.nav-tab[data-tab]'));
+    tabBtns.forEach((btn, idx) => {
       btn.onclick = () => switchTab(btn.dataset.tab);
+      btn.addEventListener('keydown', e => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabBtns.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabBtns.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          const targetBtn = tabBtns[nextIdx];
+          switchTab(targetBtn.dataset.tab);
+          targetBtn.focus();
+        }
+      });
     });
 
     // Brand click returns to active mode's home studio
@@ -54,6 +68,7 @@ window.HJApp = (() => {
       if (tb) {
         tb.textContent = theme === 'dark' ? '☀' : '☾';
         tb.title = theme === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme';
+        tb.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
       }
     };
     applyTheme(theme);
@@ -93,8 +108,11 @@ window.HJApp = (() => {
   function setMode(mode, navigate) {
     audienceMode = mode;
     document.documentElement.setAttribute('data-mode', mode);
-    document.querySelectorAll('.mode-btn[data-mode]').forEach(b =>
-      b.classList.toggle('on', b.dataset.mode === mode));
+    document.querySelectorAll('.mode-btn[data-mode]').forEach(b => {
+      const on = b.dataset.mode === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     const banner = document.getElementById('audience-banner-txt');
     if (banner) {
       banner.innerHTML = mode === 'beginner'
@@ -126,8 +144,12 @@ window.HJApp = (() => {
     mountStudio(tab);
     document.querySelectorAll('.studio-view').forEach(s =>
       s.classList.toggle('active', s.id === 'studio-' + tab));
-    document.querySelectorAll('.nav-tab[data-tab]').forEach(b =>
-      b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.nav-tab[data-tab]').forEach(b => {
+      const isAct = b.dataset.tab === tab;
+      b.classList.toggle('active', isAct);
+      b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      b.setAttribute('tabindex', isAct ? '0' : '-1');
+    });
     try {
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, '', '#' + tab);

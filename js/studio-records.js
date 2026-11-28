@@ -50,14 +50,14 @@ window.StudioRecords = (() => {
       <div class="pane" style="margin-bottom:18px">
         <div class="pane-head">
           <span class="pane-title">Master Bounds Table — HJ(t, r) &amp; κ<sub>ow</sub>(t, r)</span>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <div class="seg" id="rv-filter" style="width:360px">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%">
+            <div class="seg" id="rv-filter" style="width:min(360px, 100%);flex-wrap:wrap">
               <button data-f="all" class="on">All (${HJ_DATA.master_hj.length})</button>
               <button data-f="breakthrough">Own results (2026)</button>
               <button data-f="exact">Exact</button>
               <button data-f="record">Records</button>
             </div>
-            <input type="search" id="rv-search" placeholder="Filter by t, r, method, zipper…" style="width:210px">
+            <input type="search" id="rv-search" placeholder="Filter by t, r, method, zipper…" style="width:min(210px, 100%)">
           </div>
         </div>
         <div class="pane-body" style="padding:0">
