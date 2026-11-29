@@ -112,7 +112,7 @@ window.StudioLearn = (() => {
       heading: 'Where the Field Stands Today',
       prose: `
         <p>For sixty years, explicit Hales–Jewett upper bounds remained huge: Hales–Jewett’s original proof grew like the <b>Ackermann function (F₅)</b>, Shelah (1988) brought it down to <b>primitive recursive towers (F₄)</b>, Lavrov (2016) proved <b>HJ(4,2) ≤ 10¹¹</b>, and Conlon (2022) proved <b>HJ(3,3) ≤ 3³⁶ + 732 ≈ 1.50 × 10¹⁷</b>.</p>
-        <p>Recent algebraic, spectral, SAT, and Lean 4 formal-verification work by Y. Mouhib &amp; collaborators tightens both sides:</p>
+        <p>Recent algebraic, spectral, SAT, and Lean 4 formal-verification work by Y. Mouhib tightens both sides (lower bounds on arXiv; new upper bounds in preparation):</p>
         <div class="thm-box violet">
           <span class="thm-label">Current Bounds Summary</span>
           • <b>22 ≤ HJ(3, 3) ≤ 571</b> (with <b>κ<sub>all</sub>(3,3) ≤ 464</b> in Lean 4 and <b>κ<sub>sym</sub>(3,3) ≤ 159</b> via T₁₁⁽³⁾ rainbow forcing)<br>
