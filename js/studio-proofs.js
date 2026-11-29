@@ -310,7 +310,7 @@ window.StudioProofs = (() => {
             <div class="thm-box ${ver.ok ? 'good' : ''}">
               <span class="thm-label">Live In-Browser Verification</span>
               Checked ALL <b>${ver.checked.toLocaleString()}</b> pairs (y, q) ∈ 𝔽<sub>${z.p}</sub> × ℤ<sub>${z.m}</sub> → <b>${ver.bad} monochromatic translates ✓</b> · Condition <b>(G) ${ver.condGOk ? '✓' : '✗'}</b><br>
-              Certifies <b>HJ(${z.t}, ${z.r}) ≥ ${ver.hjBound.toLocaleString()}</b> and <b>κ<sub>ow</sub> ≥ ${ver.kappaBound.toLocaleString()}</b> (recolouring only <code>1^{mp}</code>).
+              Certifies <b>HJ(${z.t}, ${z.r}) ≥ ${ver.hjBound.toLocaleString()}</b> and <b>κ<sub>ow</sub> ≥ ${ver.kappaBound.toLocaleString()}</b> via the p-adic palette <code>f(p^ν u) = χ(u mod p) + (r/m)(u mod m)</code> (or period-<code>mp</code> <code>Ψ</code> recolouring <code>1^{mp}</code>).
             </div>
             <div class="info-line">
               <b>Prime &amp; Root:</b> p = ${z.p}, g = ${z.g} (m = ${z.m} | r = ${z.r})<br>
@@ -765,7 +765,7 @@ window.StudioProofs = (() => {
             <div class="canvas-box"><canvas id="b6-cv" height="320"></canvas></div>
             <div class="info-line">
               <b>64-Cube RUP Proof:</b> T₁₄⁽⁴⁾ (680 cells, 172 orbits, 1,190 clauses) split into <b>2⁶ = 64 exhaustive cubes</b> on the 6 highest-degree orbits: every cube proved UNSAT unconditionally (CaDiCaL 1.9.5) and all <b>${cu.total_proof_lines.toLocaleString()} DRUP lines</b> passed independent 2WL RUP verification (<code>T14_C4flip_drup_verified.json</code>).<br>
-              <b>Solve wall-clock:</b> ${cu.wall_clock_seconds}s · <b>RUP verify CPU:</b> ${cu.total_rup_verify_cpu_seconds}s · <b>Exact threshold: HJ<sub>C₄-flip</sub>(4,2) = 14</b> (and <b>V₄-flip</b> on T₁₃⁽⁴⁾ settled <b>UNSAT</b> across 16 RUP-verified cubes, 4.75M lines).
+              <b>Solve wall-clock:</b> ${cu.wall_clock_seconds}s · <b>RUP verify CPU:</b> ${cu.total_rup_verify_cpu_seconds}s · <b>T₁₃⁽⁴⁾ SAT (Lean) &amp; T₁₄⁽⁴⁾ UNSAT (64-cube RUP)</b> (non-monotone: C₄-flip is empty when <code>4 ∣ n</code>; <b>V₄-flip</b> on T₁₃⁽⁴⁾ is UNSAT across 16 RUP-verified cubes, 4.75M lines, and empty when <code>2 ∣ n</code>).
             </div>
           </div>
         </div>
