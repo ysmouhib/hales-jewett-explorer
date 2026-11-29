@@ -45,7 +45,7 @@ window.StudioProofs = (() => {
   };
 
   const MODS = [
-    { id: 'b1', num: 'B1', label: 'HJ(4,2) ≤ 220 & HJ_sym ≤ 49' },
+    { id: 'b1', num: 'B1', label: 'HJ(4,2) ≤ 150 & HJ_sym ≤ 48' },
     { id: 'b2', num: 'B2', label: 'm-Fold Zippers' },
     { id: 'b3', num: 'B3', label: 'Decoupled Blow-Up' },
     { id: 'b4', num: 'B4', label: 'HJ(3,r) Frames ≤ 571' },
@@ -99,16 +99,16 @@ window.StudioProofs = (() => {
     else buildB7(body);
   }
 
-  // ── B1: HJ(4,2) <= 220 & HJ_sym <= 49 ────────────────────────────────
+  // ── B1: HJ(4,2) <= 150 & HJ_sym <= 48 ────────────────────────────────
   function buildB1(body) {
     const d = HJ_DATA.hj42_upper;
     body.innerHTML = `
       <div class="proof-layout">
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">HJ(4,2) ≤ 220 · HJ<sub>sym</sub>(4,2) ≤ 49 · Exact Q ≤ 10,688 — Spectral &amp; SOS Inspector</span>
+            <span class="pane-title">HJ(4,2) ≤ 150 · HJ<sub>sym</sub>(4,2) ≤ 48 · Lean ℚ ≤ 10,688 / 1,266 — Spectral &amp; SOS Inspector</span>
             <div class="seg" id="b1-seg" style="width:min(340px, 100%)">
-              <button data-t="waterfall" class="${st.b1Tab === 'waterfall' ? 'on' : ''}">10¹¹ → 220 / 49</button>
+              <button data-t="waterfall" class="${st.b1Tab === 'waterfall' ? 'on' : ''}">10¹¹ → 150 / 48</button>
               <button data-t="sos" class="${st.b1Tab === 'sos' ? 'on' : ''}">SOS Quartic Q₀</button>
               <button data-t="tuples" class="${st.b1Tab === 'tuples' ? 'on' : ''}">Active Tuples</button>
             </div>
@@ -119,17 +119,17 @@ window.StudioProofs = (() => {
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">Upper-Bound Cascade: 10¹¹ → 10,688 (Exact ℚ) → 276 → 220 (HJ<sub>sym</sub> ≤ 49)</span></div>
+          <div class="pane-head"><span class="pane-title">Upper-Bound Cascade: 10¹¹ → 10,688 / 1,266 (Lean ℚ) → 150 (HJ<sub>sym</sub> ≤ 48)</span></div>
           <div class="pane-body">
             <div class="thm-box gold" style="margin-top:0">
               <span class="thm-label">Verified Upper Bounds &amp; Bracket Ceilings (2026)</span>
-              <b>HJ(4, 2) ≤ 220</b> (Dirichlet PoolCap + Per-Slice SDP), <b>HJ<sub>sym</sub>(4, 2) ≤ 49</b> (T₂⁽⁴⁾ 5-corner parity + SDP), <b>HJ(4, 2) ≤ 10,688</b> (zero-float exact ℚ Fejér; <b>≤ 10,950</b> in Lean 4), <b>κ<sub>sym</sub>(4,2) ≤ 19</b> &amp; <b>κ<sub>all</sub>(4,2) ≤ 45</b> (Lean 4).
+              <b>HJ(4, 2) ≤ 150</b> (Dirichlet Flat-Cap + Per-Slice SDP), <b>HJ<sub>sym</sub>(4, 2) ≤ 48</b> (T₂⁽⁴⁾ 5-corner parity + SDP), pure Lean 4 zero-float <b>HJ(4, 2) ≤ 10,688</b> &amp; <b>HJ<sub>sym</sub>(4, 2) ≤ 1,266</b>, <b>κ<sub>sym</sub>(4,2) ≤ 19</b> &amp; <b>κ<sub>all</sub>(4,2) ≤ 45</b> (Lean 4).
             </div>
             <p class="field-note" style="font-size:.77rem;color:var(--ink-2)">
-              <b>Zero-Float Exact Rational &amp; Lean Tier 1:</b> Uniform simplex + exact Fejér realization gives <code>κ_all(4,2) ≤ 45</code> and <code>HJ(4,2) ≤ 10,688</code> (<code>10,950</code> in <code>ExactFejerKappaAll.lean</code>), while T₂⁽⁴⁾ mod-4 parity + finite Fejér–Riesz SOS gives <code>κ_sym(4,2) ≤ 19</code> (<code>SymmetricT2Parity.lean</code>).<br><br>
-              <b>Dirichlet Product Target + Pooling Cap + Per-Slice SDP (≤ 220):</b> Profile <code>f(u) = ((u+0.5)/(n/4))^{1.75}</code> vanishes smoothly at simplex walls with zero M-drift; capping <code>w_j ≤ 0.0025</code> across 394 active tuples + exact per-slice diagonal SDP gives:<br>
-              <code>LHS_lower = 0.490621111264</code> · <code>RHS_upper = 0.490466524953</code> · <span class="ok"><b>MARGIN = +0.000154586311</b></span> (Gershgorin <code>8.65e-17</code>).<br><br>
-              <b>Symmetric / One-Weight T₂⁽⁴⁾ Bound (HJ<sub>sym</sub>(4,2) ≤ 49):</b> 5-corner parity cap <code>7/15</code> + finite-slice eigenvector SDP + exact sparse-LP TV gives <span class="ok"><b>MARGIN = +0.000003772396</b></span> at <code>n = 49</code>.
+              <b>Zero-Float Lean 4 Tier-1 Realizations:</b> Uniform simplex + exact Fejér realization gives <code>κ_all(4,2) ≤ 45</code> (<code>128,335</code>) and <code>HJ(4,2) ≤ 10,688</code> (<code>ExactFejerKappaAll.lean</code>), while T₂⁽⁴⁾ mod-4 parity + finite Fejér–Riesz SOS gives <code>κ_sym(4,2) ≤ 19</code> (<code>16,499</code>) and <code>HJ_sym(4,2) ≤ 1,266</code> (<code>SymmetricT2Parity.lean</code>).<br><br>
+              <b>Dirichlet Product Target + Flat-Cap Bridge-Pooling + Per-Slice SDP (≤ 150):</b> Profile <code>f(u) = ((u+0.5)/(n/4))^{0.95}</code> with flat box-cap <code>w_j ≤ 0.00072</code> across 1,419 active tuples + exact per-slice diagonal SDP gives:<br>
+              <code>LHS_lower = 0.489818964323</code> · <code>RHS_upper = 0.489740866147</code> · <span class="ok"><b>MARGIN = +0.000078098176</b></span> (Gershgorin <code>8.64e-17</code>).<br><br>
+              <b>Symmetric / One-Weight T₂⁽⁴⁾ Bound (HJ<sub>sym</sub>(4,2) ≤ 48):</b> 5-corner parity cap <code>7/15</code> + finite-slice eigenvector SDP + exact sparse-LP TV gives <span class="ok"><b>MARGIN = +0.000129196068</b></span> at <code>n = 48</code>.
             </p>
           </div>
         </div>
@@ -167,26 +167,26 @@ window.StudioProofs = (() => {
         const y = padT + i * rowH + rowH * 0.18;
         const bh = rowH * 0.58;
         const barW = Math.max(8, xLog(s.n) - padL);
-        const isBest = s.n === 220 || s.n === 49 || s.n === 10688;
-        const pulse = (s.n === 220 || s.n === 49) ? (0.85 + 0.15 * Math.sin(clock * 4)) : 1;
+        const isBest = s.n === 150 || s.n === 48 || s.n === 10688 || s.n === 1266;
+        const pulse = (s.n === 150 || s.n === 48) ? (0.85 + 0.15 * Math.sin(clock * 4)) : 1;
 
-        g.fillStyle = s.n === 220 ? '#f0a52b' : s.n === 49 ? '#3dd697' : i === 0 ? '#f26d6d' : '#56b4e9';
+        g.fillStyle = s.n === 150 ? '#f0a52b' : s.n === 48 ? '#3dd697' : i === 0 ? '#f26d6d' : '#56b4e9';
         g.globalAlpha = pulse;
         g.beginPath(); g.roundRect(padL, y, barW, bh, 4); g.fill();
         g.globalAlpha = 1;
 
-        g.fillStyle = s.n === 49 ? '#3dd697' : isBest ? '#f0a52b' : '#ece8dc';
+        g.fillStyle = s.n === 48 ? '#3dd697' : isBest ? '#f0a52b' : '#ece8dc';
         g.font = isBest ? `700 ${narrow ? 9 : 10.5}px ui-monospace, monospace` : `500 ${narrow ? 9 : 10.5}px Inter, sans-serif`;
         g.textAlign = 'right';
         const stLbl = (narrow && s.stage.length > 22) ? s.stage.slice(0, 21) + '…' : s.stage;
         g.fillText(stLbl, padL - 10, y + bh * 0.68);
 
-        g.fillStyle = s.n === 49 ? '#3dd697' : isBest ? '#f0a52b' : '#b9c3d0';
+        g.fillStyle = s.n === 48 ? '#3dd697' : isBest ? '#f0a52b' : '#b9c3d0';
         g.font = '700 10.5px ui-monospace, monospace';
         g.textAlign = 'left';
         g.fillText(s.label, padL + barW + 8, y + bh * 0.68);
       });
-      if (cap) cap.innerHTML = 'Log₁₀ descent from Lavrov (2016) <b>10¹¹</b> to <b>10,688</b> (Exact ℚ), <b>220</b> (unrestricted Dirichlet SDP), and <b>49</b> (symmetric T₂⁽⁴⁾ SDP).';
+      if (cap) cap.innerHTML = 'Log₁₀ descent from Lavrov (2016) <b>10¹¹</b> to <b>10,688</b> &amp; <b>1,266</b> (Lean ℚ), <b>150</b> (unrestricted Dirichlet Flat-Cap SDP), and <b>48</b> (symmetric T₂⁽⁴⁾ SDP).';
     } else if (st.b1Tab === 'sos') {
       // Exact SOS Quartic Q0 vs Cauchy-Schwarz quadratic vs max(0, -t)
       const q0 = HJ.buildSOSQuartic(-1671 / 2500, 279 / 250, 233 / 50);
@@ -429,12 +429,12 @@ window.StudioProofs = (() => {
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">${HJ_DATA.blowups.length} Lower-Bound Factorizations &amp; 4 Polychromatic Blocks</span></div>
+          <div class="pane-head"><span class="pane-title">${HJ_DATA.blowups.length} Lower-Bound Factorizations &amp; ${HJ_DATA.polychromatic_blocks.length} Polychromatic Blocks</span></div>
           <div class="pane-body">
             <div class="thm-box gold" style="margin-top:0">
               <span class="thm-label">Decoupled Simplex Blow-Up (HJBounds.simplex_quotient_step)</span>
               <b>HJ<sub>sym</sub>(t, r) ≥ q · HJ<sub>sym</sub>(t, r − ⌈r / h⌉)</b><br>
-              Avoids arithmetic-progression restriction and division by (t − 1); improves 54 of 56 pairs for 5 ≤ t ≤ 18, 3 ≤ r ≤ 6.
+              Avoids arithmetic-progression restriction and division by (t − 1); 19 verified power-residue blocks (h = 3, 4, 5) upgrade 54 of 56 pairs across 5 ≤ t ≤ 18, 3 ≤ r ≤ 6.
             </div>
             <select id="b3-sel" style="margin-bottom:10px">
               ${HJ_DATA.blowups.map((b, i) => `<option value="${i}" ${i === st.buRecordIdx ? 'selected' : ''}>HJ(${b.t}, ${b.r}) ≥ ${b.HJ_lower_bound.toLocaleString()}  (q=${b.q}, h=${b.h} × ${b.base_HJ.toLocaleString()})</option>`).join('')}
@@ -444,7 +444,7 @@ window.StudioProofs = (() => {
               <b>Factorization:</b> Block <code>${rec.block_type}</code> (h=${rec.h}, q=${rec.q}) × base s=${rec.s_base_colours} coloring (HJ ≥ ${rec.base_HJ.toLocaleString()})
             </div>
             <div style="margin-top:12px">
-              <button class="btn btn-sm btn-good" id="b3-vblocks">✓ Verify All 4 Power-Residue Blocks Live</button>
+              <button class="btn btn-sm btn-good" id="b3-vblocks">✓ Verify All ${HJ_DATA.polychromatic_blocks.length} Power-Residue Blocks Live</button>
               <div class="info-line" id="b3-vres"></div>
             </div>
           </div>

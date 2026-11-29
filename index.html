@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Hales–Jewett Explorer v2.1 · Research &amp; Initiation Studio</title>
-  <meta name="description" content="Interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and verified bounds (HJ(4,2) ≤ 220, HJ_sym(4,2) ≤ 49, HJ(3,3) ∈ [22, 571], κ_sym(4,2) ≤ 19, κ_all(4,2) ≤ 45, m-fold cyclic zippers, decoupled simplex blow-ups, Lean 4 verified).">
+  <title>The Hales–Jewett Explorer v2.3 · Research &amp; Initiation Studio</title>
+  <meta name="description" content="Interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and verified bounds (HJ(4,2) ≤ 150, HJ_sym(4,2) ≤ 48, Lean zero-float ≤ 10,688 &amp; 1,266, HJ(3,3) ∈ [22, 571], κ_sym(3,3) ≤ 159, κ_all(4,2) ≤ 45, 19 polychromatic blocks, m-fold cyclic zippers, Lean 4 verified).">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="The Hales–Jewett Explorer v2.2">
-  <meta property="og:description" content="Explore 3D hypercubes, inspect bounds (HJ(4,2) ≤ 220, HJ_sym(4,2) ≤ 49, HJ(3,3) ≤ 571, HJ(8,6) ≥ 1,745,308,218), verify record simplices up to 877,975 corners, or learn Ramsey theory from scratch.">
+  <meta property="og:title" content="The Hales–Jewett Explorer v2.3">
+  <meta property="og:description" content="Explore 3D hypercubes, inspect bounds (HJ(4,2) ≤ 150, HJ_sym(4,2) ≤ 48, HJ(3,3) ≤ 571, κ_sym(3,3) ≤ 159, HJ(10,6) ≥ 279,995,150,474), verify record simplices up to 877,975 corners, or learn Ramsey theory from scratch.">
   <meta property="og:url" content="https://ysmouhib.github.io/hales-jewett-explorer/">
   <meta property="og:image" content="https://ysmouhib.github.io/hales-jewett-explorer/hj-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
         <div class="brand-mark">HJ</div>
         <div class="brand-text">
           <span class="brand-title">The Hales–Jewett Explorer</span>
-          <span class="brand-sub">v2.1 · Research &amp; Initiation</span>
+          <span class="brand-sub">v2.3 · Research &amp; Initiation</span>
         </div>
       </div>
 
@@ -70,16 +70,16 @@
     <div class="hero-strip-inner">
       <div class="hero-metrics" role="region" aria-label="Current bounds">
         <span class="eyebrow" style="margin:0 4px 0 0;white-space:nowrap">Current bounds</span>
-        <button class="metric-pill gold" data-jump-tab="proofs" data-jump-sub="b1" title="Inspect HJ(4,2) ≤ 220 (Dirichlet SDP), HJ_sym(4,2) ≤ 49 (T₂⁽⁴⁾ SDP), and 10,688 (Exact ℚ)">
-          <span class="dot-live"></span> 14 ≤ HJ(4,2) ≤ <b>220</b> (HJ<sub>sym</sub> ≤ <b>49</b>)
+        <button class="metric-pill gold" data-jump-tab="proofs" data-jump-sub="b1" title="Inspect HJ(4,2) ≤ 150 (Dirichlet Flat-Cap SDP), HJ_sym(4,2) ≤ 48 (T₂⁽⁴⁾ SDP), and Lean ℚ ≤ 10,688 / 1,266">
+          <span class="dot-live"></span> 14 ≤ HJ(4,2) ≤ <b>150</b> (HJ<sub>sym</sub> ≤ <b>48</b>)
         </button>
-        <button class="metric-pill" data-jump-tab="simplex" data-jump-sub="T21_33" title="Inspect T₂₁⁽³⁾, HJ(3,3) ≤ 571, κ_all ≤ 464, κ_sym ≤ 190">
-          <span class="dot-live"></span> 22 ≤ HJ(3,3) ≤ <b>571</b> (κ<sub>sym</sub> ≤ 190)
+        <button class="metric-pill" data-jump-tab="simplex" data-jump-sub="T21_33" title="Inspect T₂₁⁽³⁾, HJ(3,3) ≤ 571, κ_all ≤ 464, κ_sym ≤ 159">
+          <span class="dot-live"></span> 22 ≤ HJ(3,3) ≤ <b>571</b> (κ<sub>sym</sub> ≤ 159)
         </button>
-        <button class="metric-pill violet" data-jump-tab="proofs" data-jump-sub="b3" title="Inspect decoupled simplex blow-up">
-          <span class="dot-live"></span> HJ(8,6) ≥ <b>1,745,308,218</b>
+        <button class="metric-pill violet" data-jump-tab="proofs" data-jump-sub="b3" title="Inspect decoupled simplex blow-up (19 polychromatic blocks)">
+          <span class="dot-live"></span> HJ(10,6) ≥ <b>279,995,150,474</b>
         </button>
-        <button class="metric-pill" data-jump-tab="proofs" data-jump-sub="b6" title="Inspect S₄×ℤ₂ equivariant SAT atlas">
+        <button class="metric-pill" data-jump-tab="proofs" data-jump-sub="b6" title="Inspect S₄×ℤ₂ equivariant SAT atlas &amp; D≤12 one-weight scan">
           <span class="dot-live"></span> HJ<sub>C₄-flip</sub>(4,2): <b>≥14 (Lean), ≤14 (SAT, no proof trace)</b>
         </button>
       </div>
@@ -100,7 +100,7 @@
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div>
-        <b>The Hales–Jewett Explorer v2.1</b> · Y. Mouhib (ETH Zürich)
+        <b>The Hales–Jewett Explorer v2.3</b> · Y. Mouhib (ETH Zürich)
         (<a href="https://arxiv.org/abs/2606.22155" target="_blank" rel="noopener">arXiv:2606.22155</a>,
          <a href="https://arxiv.org/abs/2607.02226" target="_blank" rel="noopener">arXiv:2607.02226</a>,
          <a href="https://arxiv.org/abs/2611.22205" target="_blank" rel="noopener">arXiv:2611.22205</a>,
