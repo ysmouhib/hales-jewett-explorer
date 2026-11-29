@@ -127,9 +127,9 @@ window.StudioProofs = (() => {
             </div>
             <p class="field-note" style="font-size:.77rem;color:var(--ink-2)">
               <b>Zero-Float Lean 4 Tier-1 Realizations:</b> Uniform simplex + exact Fejér realization gives <code>κ_all(4,2) ≤ 45</code> (<code>128,335</code>) and <code>HJ(4,2) ≤ 10,688</code> (<code>ExactFejerKappaAll.lean</code>), while T₂⁽⁴⁾ mod-4 parity + finite Fejér–Riesz SOS gives <code>κ_sym(4,2) ≤ 19</code> (<code>16,499</code>) and <code>HJ_sym(4,2) ≤ 1,266</code> (<code>SymmetricT2Parity.lean</code>).<br><br>
-              <b>Dirichlet Product Target + Flat-Cap Bridge-Pooling + Per-Slice SDP (≤ 150):</b> Profile <code>f(u) = ((u+0.5)/(n/4))^{0.95}</code> with flat box-cap <code>w_j ≤ 0.00072</code> across 1,419 active tuples + exact per-slice diagonal SDP gives:<br>
-              <code>LHS_lower = 0.489818964323</code> · <code>RHS_upper = 0.489740866147</code> · <span class="ok"><b>MARGIN = +0.000078098176</b></span> (Gershgorin <code>8.64e-17</code>).<br><br>
-              <b>Symmetric / One-Weight T₂⁽⁴⁾ Bound (HJ<sub>sym</sub>(4,2) ≤ 48):</b> 5-corner parity cap <code>7/15</code> + finite-slice eigenvector SDP + exact sparse-LP TV gives <span class="ok"><b>MARGIN = +0.000129196068</b></span> at <code>n = 48</code>.
+              <b>Dirichlet Product Target + Flat-Cap Bridge-Pooling + Per-Slice SDP (≤ 150, Zero-Float ℚ Audited):</b> Profile <code>f(u) = ((u+0.5)/(n/4))^{0.90}</code> with flat box-cap <code>w_j ≤ 0.00072</code> across 1,423 active tuples + exact per-slice diagonal SDP gives:<br>
+              <code>LHS_lower = ${d.audit.n150.lhs_lower.toFixed(12)}</code> · <code>RHS_upper = ${d.audit.n150.rhs_upper.toFixed(12)}</code> · <span class="ok"><b>MARGIN = +0.000089234890</b></span> (exact ℚ margin <code>+8.5597e-5</code>, Gershgorin <code>8.43e-17</code>).<br><br>
+              <b>Symmetric / One-Weight T₂⁽⁴⁾ Bound (HJ<sub>sym</sub>(4,2) ≤ 48 &amp; Bracket Curve):</b> 5-corner parity cap <code>7/15</code> + finite-slice eigenvector SDP + exact sparse-LP TV gives exact ℚ margin <span class="ok"><b>+0.0001284872</b></span> at <code>n = 48</code>, plus zero-float-audited bracket bounds <code>HJ_sym^[40] ≤ 51</code>, <code>HJ_sym^[35] ≤ 52</code>, and <code>HJ_sym^[30] ≤ 62</code>.
             </p>
           </div>
         </div>
@@ -758,14 +758,14 @@ window.StudioProofs = (() => {
       <div class="proof-layout">
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">T₁₄⁽⁴⁾ Pure C₄-Flip: 64/64 Cubes UNSAT (CaDiCaL 1.9.5, no DRUP trace)</span>
-            <span class="badge badge-bad">64 / 64 CUBES UNSAT (NO TRACE)</span>
+            <span class="pane-title">T₁₄⁽⁴⁾ Pure C₄-Flip: 64/64 Cubes UNSAT (25,011,349 DRUP Lines 2WL RUP-Verified)</span>
+            <span class="badge badge-good">64 / 64 CUBES RUP-VERIFIED</span>
           </div>
           <div class="pane-body">
             <div class="canvas-box"><canvas id="b6-cv" height="320"></canvas></div>
             <div class="info-line">
-              <b>64-Cube Run:</b> T₁₄⁽⁴⁾ (680 cells, 172 orbits, 1,190 clauses) split into <b>2⁶ = 64 cubes</b> on the 6 highest-degree orbits across <b>16 parallel CaDiCaL 1.9.5 threads</b> (no archived DRUP/LRAT proof trace).<br>
-              <b>Wall-clock:</b> ${cu.wall_clock_seconds}s · <b>CPU:</b> ${cu.total_cpu_seconds}s · <b>Cube range:</b> ${cu.min_cube_seconds}s – ${cu.max_cube_seconds}s · <b>Reach: HJ<sub>C₄-flip</sub>(4,2) ≥ 14 (Lean), ≤ 14 (SAT, no trace).</b>
+              <b>64-Cube RUP Proof:</b> T₁₄⁽⁴⁾ (680 cells, 172 orbits, 1,190 clauses) split into <b>2⁶ = 64 exhaustive cubes</b> on the 6 highest-degree orbits: every cube proved UNSAT unconditionally (CaDiCaL 1.9.5) and all <b>${cu.total_proof_lines.toLocaleString()} DRUP lines</b> passed independent 2WL RUP verification (<code>T14_C4flip_drup_verified.json</code>).<br>
+              <b>Solve wall-clock:</b> ${cu.wall_clock_seconds}s · <b>RUP verify CPU:</b> ${cu.total_rup_verify_cpu_seconds}s · <b>Exact threshold: HJ<sub>C₄-flip</sub>(4,2) = 14</b> (and <b>V₄-flip</b> on T₁₃⁽⁴⁾ settled <b>UNSAT</b> across 16 RUP-verified cubes, 4.75M lines).
             </div>
           </div>
         </div>
