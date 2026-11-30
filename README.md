@@ -1,6 +1,6 @@
-# The Hales–Jewett Explorer v2.5
+# The Hales–Jewett Explorer v2.6
 
-**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)) and [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), together with ongoing Lean 4.35.0 formalizations and companion manuscripts ([`HJBounds` v2.4.0](https://github.com/ysmouhib/hj-vdw-reproducibility)).
+**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)) and [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), together with ongoing Lean 4.35.0 formalizations and companion manuscripts ([`HJBounds` v2.6.0](https://github.com/ysmouhib/hj-vdw-reproducibility)).
 
 Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io/hales-jewett-explorer/)
 
@@ -10,7 +10,7 @@ Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io
 
 <p align="center">
   <a href="https://ysmouhib.github.io/hales-jewett-explorer/">
-    <img src="hj-preview.png" width="960" alt="The Hales–Jewett Explorer v2.5 — 3D Cube Lab, High-Dimensional Simplex Atlas, and Proof Visualizations">
+    <img src="hj-preview.png" width="960" alt="The Hales–Jewett Explorer v2.6 — 3D Cube Lab, High-Dimensional Simplex Atlas, and Proof Visualizations">
   </a>
 </p>
 
@@ -44,9 +44,9 @@ Switch cleanly between **Initiation Mode** (intuition-first guidance, playable p
    - Animate $120^\circ$ rotational equivariance, sweep corner scales $k$, or **click any cell to mutate it** and highlight monochromatic corner triangles.
 
 4. **Animated Proofs (`#proofs`)** — Seven interactive proof visualizations:
-   - **B1: $\mathrm{HJ}(4,2) \le 150$ & $\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 48$** — Full 16-stage descent from Lavrov ($10^{11}$) through pure Lean 4 zero-float Fejér/SOS ($\mathrm{HJ}(4,2) \le 10{,}688$ and $\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 1{,}266$), Multinomial SOS $Q_0/Q_1$ ($6{,}931$), Simplex-Reweighted ($276$), down to zero-float-audited Dirichlet Flat-Cap Bridge-Pooling + Per-Slice SDP ($\le 150$) and $T_2^{(4)}$ 5-corner parity SDP ($\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 48$, symmetric brackets $K=40\to 51, 35\to 52, 30\to 62$, $\kappa_{\mathrm{sym}}(4,2) \le 19$, $\kappa_{\mathrm{all}}(4,2) \le 45$).
+   - **B1: $\mathrm{HJ}(4,2) \le 134$ & $\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 48$** — Full 18-stage descent from Lavrov ($10^{11}$) through pure Lean 4 zero-float Fejér/SOS ($\mathrm{HJ}(4,2) \le 10{,}688$ and $\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 1{,}266$), Multinomial SOS $Q_0/Q_1$ ($6{,}931$), Simplex-Reweighted ($276$), Dirichlet Flat-Cap ($150$, archived), and Shifted-Dirichlet ($136$, archived) down to zero-float-audited Wall-Law Shifted-Dirichlet + Per-Slice SDP ($\mathrm{HJ}(4,2) \le \mathrm{HJ}^{[118]}(4,2) \le 134$) and $T_2^{(4)}$ 5-corner parity SDP ($\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 48$, symmetric brackets $K=40\to 51, 35\to 52, 30\to 62$, $\kappa_{\mathrm{sym}}(4,2) \le 19$, $\kappa_{\mathrm{all}}(4,2) \le 45$).
    - **B2: Subgroup $m$-Fold Cyclic Zippers ($p$-adic palette $f$ & Condition G)** — Live $\mathbb{F}_p \times \mathbb{Z}_m$ wheel animator + Central-Symmetry Mirror Folding across all 16 verified certificates ($\mathrm{HJ}(4,5) \ge 1{,}556$, $\mathrm{HJ}(4,6) \ge 3{,}838$; $\mathrm{HJ}_{\mathrm{ow}}(5,6) \ge 39{,}015$, superseded by $107{,}236$).
-   - **B3: Decoupled Simplex Polychromatic Blow-Up** — Visual proof of $\pi_q : T_n^{(t)} \to T_{\lfloor n/q\rfloor}^{(t)}$ + verified blow-up lower bounds ($\mathrm{HJ}(3,6) \ge 162$, $\mathrm{HJ}(6,6) \ge 4{,}030{,}036$, $\mathrm{HJ}(8,6) \ge 1{,}745{,}308{,}218$, $\mathrm{HJ}(10,6) \ge 445{,}221{,}756{,}032$, up to $\mathrm{HJ}(18,6) \ge 9.95 \times 10^{18}$, incorporating 10 Rabung records contributed by A. LaVerdi) + live verifier for all **19** power-residue polychromatic blocks ($h = 3, 4, 5$).
+   - **B3: Decoupled Simplex Polychromatic Blow-Up** — Visual proof of $\pi_q : T_n^{(t)} \to T_{\lfloor n/q\rfloor}^{(t)}$ + verified blow-up lower bounds ($\mathrm{HJ}(3,6) \ge 162$, $\mathrm{HJ}(6,6) \ge 4{,}030{,}036$, $\mathrm{HJ}(8,6) \ge 1{,}745{,}308{,}218$, $\mathrm{HJ}(10,6) \ge 445{,}221{,}756{,}032$, $\mathrm{HJ}(18,6) \ge 4.46 \times 10^{19}$, up to septimic $\mathrm{HJ}(18,7), \mathrm{HJ}(18,8) \ge 1.9187 \times 10^{21}$, incorporating 10 Rabung records contributed by A. LaVerdi) + live verifier for all **40** power-residue polychromatic blocks ($h = 3\dots 7$).
    - **B4: Frame-Disjointness & Harmonic-Gap Upper Bounds for $\mathrm{HJ}(3,r)$** — Interactive $(n_2, n_3)$ heatmap showing all 46 minimizers attaining $\mathrm{HJ}(3,3) \le 571$ (including $(446,85,40)$) + sharp asymptotic $\mathrm{HJ}(3,r) \le (1+r^{-2})\Pi_r < r^{2^r}$ + exact `BigInt` verifier for $r=2\dots 6$ up to $2.58 \times 10^{43}$.
    - **B5: Weil Greedy & Sharp Fourier-$L^1$ Optimality** — Sharpened binomial Weil primes ($t=8\dots 20$ from `verify_all.py`), sharp $\operatorname{SNR}(P) \le ((M-2)2^{M-1}+1)^{-1}$ ceiling, and Green's corner-free lower bound $\log_2 \mathrm{HJ}(3,r) \ge (0.3011 - o(1))(\log_2 r)^2$ alongside quasipolynomial symmetric upper bounds (JLLOS 2025).
    - **B6: $S_4 \times \mathbb{Z}_2$ Equivariant SAT Atlas & 64-Cube RUP Run** — Repository-backed $S_4 \times \mathbb{Z}_2$ subgroup table on $T_{13,14,15}^{(4)}$ + animated 64-cube sweep ($C_4$-flip: $T_{13}^{(4)}$ SAT in Lean Tier 1, $T_{14}^{(4)}$ UNSAT via 64-cube `25.01M`-line 2WL RUP proof, non-monotone and empty when $4 \mid n$; $V_4$-flip: $T_{13}^{(4)}$ UNSAT via 16-cube `4.75M`-line 2WL RUP proof, empty when $2 \mid n$).
@@ -57,7 +57,7 @@ Switch cleanly between **Initiation Mode** (intuition-first guidance, playable p
    - Corner hypergraph $\mathcal{C}_n^{(t)}$ with clean cell-rainbow $K_{t+1}$ toggle and live LLL bound.
    - Interactive **Two Worlds (Point vs. Edge Shadows) & Rado–Deuber Join** architectural map + live Paley $P(17)$ verifier proving $R(4,4)=18$.
 
-6. **Records & Vault (`#records`)** — Filterable Master Bounds Table (including $\kappa_{\mathrm{sym}}(4,2) \le 19$, $\kappa_{\mathrm{all}}(4,2) \le 45$, $\kappa_{\mathrm{sym}}(3,3) \le 159$, $\kappa_{\mathrm{all}}(3,3) \le 464$, $\kappa_{\mathrm{all}}(3,4) \le 21{,}669{,}473$, $\kappa_{\mathrm{all}}(3,5) \le 3{,}240{,}088{,}745{,}232{,}689{,}175$), Related Ramsey tables, Open Problems & Structural Conjectures, BibTeX export, Python/Lean 4 (14 Tier-1 modules) reproducibility commands, and GitHub Issues link.
+6. **Records & Vault (`#records`)** — Filterable Master Bounds Table (including off-diagonal $\mathrm{HJ}(10,2)\ge 8 > 7=G(10,2)$, $\kappa_{\mathrm{sym}}(4,2) \le 19$, $\kappa_{\mathrm{all}}(4,2) \le 45$, $\kappa_{\mathrm{sym}}(3,3) \le 159$ with zero-boundary $\mathrm{HJ}_{\mathrm{sym}}^{[160]}(3,3)\le 70{,}996$, $\kappa_{\mathrm{all}}(3,3) \le 464$, $\kappa_{\mathrm{all}}(3,4) \le 21{,}669{,}473$, $\kappa_{\mathrm{all}}(3,5) \le 3{,}240{,}088{,}745{,}232{,}689{,}175$), Related Ramsey tables, Open Problems & Structural Conjectures, BibTeX export, Python/Lean 4 (15 Tier-1 modules) reproducibility commands, and GitHub Issues link.
 
 ---
 

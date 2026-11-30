@@ -127,7 +127,7 @@ for (const z of HJ_DATA.zippers) {
 }
 check(`Bounds 2026: all ${HJ_DATA.zippers.length} m-fold cyclic zipper certs verified`, allZipOk);
 
-// 8b. Polychromatic blocks & Decoupled Blow-Up (verify all 19 blocks + blow-up formula)
+// 8b. Polychromatic blocks & Decoupled Blow-Up (verify all 40 blocks + blow-up formula)
 let allBlocksOk = true;
 for (const b of HJ_DATA.polychromatic_blocks) {
   if (!HJ.verifyPolychromaticBlock(b.q, b.g, b.h, b.S).ok) allBlocksOk = false;

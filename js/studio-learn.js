@@ -116,8 +116,8 @@ window.StudioLearn = (() => {
         <div class="thm-box violet">
           <span class="thm-label">Current Bounds Summary</span>
           • <b>22 ≤ HJ(3, 3) ≤ 571</b> (with <b>κ<sub>all</sub>(3,3) ≤ 464</b> in Lean 4 and <b>κ<sub>sym</sub>(3,3) ≤ 159</b> via T₁₁⁽³⁾ rainbow forcing)<br>
-          • <b>14 ≤ HJ(4, 2) ≤ 150</b> and <b>HJ<sub>sym</sub>(4, 2) ≤ 48</b> (plus pure Lean 4 zero-float <b>≤ 10,688</b> &amp; <b>HJ<sub>sym</sub> ≤ 1,266</b>, down from Lavrov’s 10¹¹)<br>
-          • <b>HJ(8, 6) ≥ 1,745,308,218</b> &amp; <b>HJ(10, 6) ≥ 279,995,150,474</b> (via 19 power-residue blocks, decoupled blow-ups, and m-fold cyclic zippers)
+          • <b>14 ≤ HJ(4, 2) ≤ 134</b> and <b>HJ<sub>sym</sub>(4, 2) ≤ 48</b> (plus pure Lean 4 zero-float <b>≤ 10,688</b> &amp; <b>HJ<sub>sym</sub> ≤ 1,266</b>, down from Lavrov’s 10¹¹)<br>
+          • <b>HJ(8, 6) ≥ 1,745,308,218</b>, <b>HJ(10, 6) ≥ 445,221,756,032</b> &amp; septimic <b>HJ(18, 7), HJ(18, 8) ≥ 1.9187 × 10²¹</b> (via 40 power-residue blocks, decoupled blow-ups, and m-fold cyclic zippers)
         </div>
         <p>You now have the core intuition; select any card on the right to jump straight into the interactive studios and re-verify the bounds directly.</p>
       `
@@ -807,7 +807,7 @@ window.StudioLearn = (() => {
   function buildCh6(box) {
     const cards = [
       { badge: 'Simplex Atlas', title: 'Inspect T₂₁⁽³⁾, T₅₃⁽³⁾, T₈₅⁽³⁾ & T₁₃⁽⁴⁾ Live', desc: 'Verify up to 877,975 corner triples right in your browser and mutate cells to inspect forcing corners.', tab: 'simplex', col: 'badge-good' },
-      { badge: 'Animated Proofs', title: 'HJ(4,2) ≤ 150 · HJ_sym ≤ 48 & Proof Animations', desc: 'Explore the spectral/SOS descent over Lavrov (10¹¹), m-Fold Zippers, 19 Polychromatic Blocks, Frame Bounds & C₄-flip SAT.', tab: 'proofs', col: 'badge-gold' },
+      { badge: 'Animated Proofs', title: 'HJ(4,2) ≤ 134 · HJ_sym ≤ 48 & Proof Animations', desc: 'Explore the spectral/SOS descent over Lavrov (10¹¹), m-Fold Zippers, 40 Polychromatic Blocks, Frame Bounds & C₄-flip SAT.', tab: 'proofs', col: 'badge-gold' },
       { badge: 'Forcing & Graphs', title: 'Intrinsic 4-Clique-Coherence & Two Worlds Map', desc: 'See why non-pencil cliques are 2-parameter plane triangles and how Point & Edge Ramsey worlds reunite in Rado.', tab: 'graphs', col: 'badge-violet' },
       { badge: 'Records Vault', title: 'Master Bounds Matrix & Open Problems', desc: 'Filter bounds up to HJ(8,6) ≥ 1,745,308,218, inspect certificates, and run Python/Lean 4 checks.', tab: 'records', col: 'badge-accent' }
     ];
