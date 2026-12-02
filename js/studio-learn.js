@@ -115,9 +115,9 @@ window.StudioLearn = (() => {
         <p>Recent algebraic, spectral, SAT, and Lean 4 formal-verification work by Y. Mouhib tightens both sides (lower bounds on arXiv; new upper bounds in preparation):</p>
         <div class="thm-box violet">
           <span class="thm-label">Current Bounds Summary</span>
-          • <b>22 ≤ HJ(3, 3) ≤ 571</b> (with <b>κ<sub>all</sub>(3,3) ≤ 464</b> in Lean 4 and <b>κ<sub>sym</sub>(3,3) ≤ 159</b> via T₁₁⁽³⁾ rainbow forcing)<br>
-          • <b>14 ≤ HJ(4, 2) ≤ 134</b> and <b>HJ<sub>sym</sub>(4, 2) ≤ 48</b> (plus pure Lean 4 zero-float <b>≤ 10,688</b> &amp; <b>HJ<sub>sym</sub> ≤ 1,266</b>, down from Lavrov’s 10¹¹)<br>
-          • <b>HJ(8, 6) ≥ 1,745,308,218</b>, <b>HJ(10, 6) ≥ 445,221,756,032</b> &amp; septimic <b>HJ(18, 7), HJ(18, 8) ≥ 1.9187 × 10²¹</b> (via 40 power-residue blocks, decoupled blow-ups, and m-fold cyclic zippers)
+          • <b>22 ≤ HJ(3, 3) ≤ 571</b> (with <b>κ<sub>all</sub>(3,3) = κ<sub>sym</sub>(3,3) ≤ 137</b> &amp; zero-boundary <b>HJ<sub>sym</sub><sup>[138]</sup> ≤ 51,626</b>, <b>[142] ≤ 7,578</b>, <b>[160] ≤ 1,839</b> via pruned Potts + T₈/T₁₁ 2WL RUP)<br>
+          • <b>14 ≤ HJ(4, 2) ≤ 94</b> and <b>HJ<sub>sym</sub>(4, 2) ≤ 37</b> (plus <b>HJ<sub>sym</sub><sup>[20]</sup> ≤ 280 / 448 / 483</b>, brackets <b>K=35→39, 30→40, 25→50, 22→66</b>, and pure Lean 4 zero-float <b>≤ 10,688</b> &amp; <b>HJ<sub>sym</sub> ≤ 1,266</b>, down from Lavrov’s 10¹¹)<br>
+          • <b>HJ(10, 6) ≥ 445,221,756,032</b>, <b>HJ(18, 8) ≥ 5.894 × 10²²</b> &amp; nonic <b>HJ(18, 9) ≥ 1.1199 × 10²⁴</b> (via 44 power-residue blocks h=3..9, decoupled blow-ups, and m-fold cyclic zippers)
         </div>
         <p>You now have the core intuition; select any card on the right to jump straight into the interactive studios and re-verify the bounds directly.</p>
       `
@@ -807,9 +807,9 @@ window.StudioLearn = (() => {
   function buildCh6(box) {
     const cards = [
       { badge: 'Simplex Atlas', title: 'Inspect T₂₁⁽³⁾, T₅₃⁽³⁾, T₈₅⁽³⁾ & T₁₃⁽⁴⁾ Live', desc: 'Verify up to 877,975 corner triples right in your browser and mutate cells to inspect forcing corners.', tab: 'simplex', col: 'badge-good' },
-      { badge: 'Animated Proofs', title: 'HJ(4,2) ≤ 134 · HJ_sym ≤ 48 & Proof Animations', desc: 'Explore the spectral/SOS descent over Lavrov (10¹¹), m-Fold Zippers, 40 Polychromatic Blocks, Frame Bounds & C₄-flip SAT.', tab: 'proofs', col: 'badge-gold' },
+      { badge: 'Animated Proofs', title: 'HJ(4,2) ≤ 94 · HJ_sym ≤ 37 & Proof Animations', desc: 'Explore the spectral/SOS descent over Lavrov (10¹¹), m-Fold Zippers, 44 Polychromatic Blocks, Frame Bounds & C₄-flip SAT.', tab: 'proofs', col: 'badge-gold' },
       { badge: 'Forcing & Graphs', title: 'Intrinsic 4-Clique-Coherence & Two Worlds Map', desc: 'See why non-pencil cliques are 2-parameter plane triangles and how Point & Edge Ramsey worlds reunite in Rado.', tab: 'graphs', col: 'badge-violet' },
-      { badge: 'Records Vault', title: 'Master Bounds Matrix & Open Problems', desc: 'Filter bounds up to HJ(8,6) ≥ 1,745,308,218, inspect certificates, and run Python/Lean 4 checks.', tab: 'records', col: 'badge-accent' }
+      { badge: 'Records Vault', title: 'Master Bounds Matrix & Open Problems', desc: 'Filter bounds up to HJ(18,9) ≥ 1.12 × 10²⁴, inspect certificates, and run Python/Lean 4 checks.', tab: 'records', col: 'badge-accent' }
     ];
     box.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:10px">

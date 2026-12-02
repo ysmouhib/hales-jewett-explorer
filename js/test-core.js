@@ -127,15 +127,35 @@ for (const z of HJ_DATA.zippers) {
 }
 check(`Bounds 2026: all ${HJ_DATA.zippers.length} m-fold cyclic zipper certs verified`, allZipOk);
 
-// 8b. Polychromatic blocks & Decoupled Blow-Up (verify all 40 blocks + blow-up formula)
+// 8b. Polychromatic blocks & Decoupled Blow-Up (verify all 44 blocks + blow-up formula)
 let allBlocksOk = true;
 for (const b of HJ_DATA.polychromatic_blocks) {
   if (!HJ.verifyPolychromaticBlock(b.q, b.g, b.h, b.S).ok) allBlocksOk = false;
 }
-check(`Bounds 2026: all ${HJ_DATA.polychromatic_blocks.length} power-residue polychromatic blocks verified`, allBlocksOk);
+check(`Bounds 2026: all ${HJ_DATA.polychromatic_blocks.length} power-residue polychromatic blocks verified`, allBlocksOk && HJ_DATA.polychromatic_blocks.length === 44);
 const bu86 = HJ.decoupledBlowupBound(109, 3, 6, 16012002, 16008000);
 check('Bounds 2026: HJ(8,6) ≥ 1,745,308,218 blow-up formula',
   bu86.hjBound === 1745308218 && bu86.kappaBound === 1744872108);
+const bu125 = HJ.decoupledBlowupBound(31, 5, 5, 13705803448, 13705666378);
+check('Bounds 2026: HJ(12,5) ≥ 424,879,906,888 blow-up formula',
+  bu125.hjBound === 424879906888 && bu125.kappaBound === 424875657748);
+const bu189 = 19n * 58944104819146357101358n;
+check('Bounds 2026: BigInt N18_h9_19 gives HJ(18,9) ≥ 1,119,937,991,563,780,784,925,802',
+  bu189 === 1119937991563780784925802n);
+let allBlowupsExact = true;
+for (const bu of HJ_DATA.blowups) {
+  const sReq = bu.r - Math.ceil(bu.r / bu.h);
+  const hjBig = BigInt(bu.HJ_str.replace(/,/g, ''));
+  const baseBig = BigInt(bu.base_HJ_str.replace(/,/g, ''));
+  if (sReq < bu.s_base_colours || BigInt(bu.q) * baseBig !== hjBig) { allBlowupsExact = false; break; }
+  if (bu.kappa_ow_str != null && bu.base_kappa_ow_str != null) {
+    const kapBig = BigInt(bu.kappa_ow_str.replace(/,/g, ''));
+    const baseKapBig = BigInt(bu.base_kappa_ow_str.replace(/,/g, ''));
+    const wantKap = BigInt(bu.q) * (baseKapBig + 1n) - 1n;
+    if (kapBig !== wantKap) { allBlowupsExact = false; break; }
+  }
+}
+check(`Bounds 2026: all ${HJ_DATA.blowups.length} decoupled blow-up factorizations exact in BigInt`, allBlowupsExact);
 
 // 8c. Exact BigInt Frame-Disjointness upper bounds for r = 2..6
 let allFramesOk = true;
