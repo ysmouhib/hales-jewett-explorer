@@ -1,6 +1,6 @@
-# The Hales–Jewett Explorer v2.9
+# The Hales–Jewett Explorer v2.10
 
-**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)) and [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), together with ongoing Lean 4.35.0 formalizations and companion manuscripts ([`HJBounds` v2.9.0](https://github.com/ysmouhib/hj-vdw-reproducibility)).
+**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)) and [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), together with ongoing Lean 4.35.0 formalizations and companion manuscripts ([`HJBounds` v2.10.0](https://github.com/ysmouhib/hj-vdw-reproducibility)).
 
 Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io/hales-jewett-explorer/)
 
@@ -10,7 +10,7 @@ Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io
 
 <p align="center">
   <a href="https://ysmouhib.github.io/hales-jewett-explorer/">
-    <img src="hj-preview.png" width="960" alt="The Hales–Jewett Explorer v2.9 — 3D Cube Lab, High-Dimensional Simplex Atlas, and Proof Visualizations">
+    <img src="hj-preview.png" width="960" alt="The Hales–Jewett Explorer v2.10 — 3D Cube Lab, High-Dimensional Simplex Atlas, and Proof Visualizations">
   </a>
 </p>
 
@@ -44,7 +44,7 @@ Switch cleanly between **Initiation Mode** (intuition-first guidance, playable p
    - Animate $120^\circ$ rotational equivariance, sweep corner scales $k$, or **click any cell to mutate it** and highlight monochromatic corner triangles.
 
 4. **Animated Proofs (`#proofs`)** — Seven interactive proof visualizations:
-   - **B1: $\mathrm{HJ}(4,2) \le 94$ & $\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 37$** — Full descent from Lavrov ($10^{11}$) through pure Lean 4 zero-float Fejér/SOS ($\mathrm{HJ}(4,2) \le 10{,}688$ and $\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 1{,}266$), Multinomial SOS $Q_0/Q_1$ ($6{,}931$), $\mathrm{HJ}_{\mathrm{sym}}^{[20]}(4,2) \le 483$ (Thm IV Szegő) / $448$ (Thm IVb Toeplitz) / $280$ (Thm V 1D-slice), archived ($150, 136, 134, 48$) down to Theorem III Profile-Free Zero-TV ($\mathrm{HJ}(4,2) \le \mathrm{HJ}^{[91]}(4,2) \le 94$) and Theorem III-3D $S_4$-Block Cholesky ($\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 37$, brackets $K=35\to 39, 30\to 40, 25\to 50, 22\to 66$, $\kappa_{\mathrm{sym}}(4,2) \le 19$, $\kappa_{\mathrm{all}}(4,2) \le 45$).
+   - **B1: $\mathrm{HJ}(4,2) \le 92$ & $\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 37$** — Full descent from Lavrov ($10^{11}$) through pure Lean 4 zero-float Fejér/SOS ($\mathrm{HJ}(4,2) \le 10{,}688$ and $\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 1{,}266$), Multinomial SOS $Q_0/Q_1$ ($6{,}931$), $\mathrm{HJ}_{\mathrm{sym}}^{[20]}(4,2) \le 483$ (Thm IV Szegő) / $448$ (Thm IVb Toeplitz) / $215$ (Thm V 1D-slice), archived ($150, 136, 134, 48$) down to Theorem III Profile-Free Zero-TV ($\mathrm{HJ}(4,2) \le \mathrm{HJ}^{[89]}(4,2) \le 92$, with exact $[4]^4$ minimax sharpness $\Phi^*([4]^4) = 1/15$) and Theorem III-3D $S_4$-Block Cholesky ($\mathrm{HJ}_{\mathrm{sym}}(4,2) \le 37$, brackets $K=35\to 37, 30\to 40, 25\to 50, 22\to 66$, $\kappa_{\mathrm{sym}}(4,2) \le 19$, $\kappa_{\mathrm{all}}(4,2) \le 45$).
    - **B2: Subgroup $m$-Fold Cyclic Zippers ($p$-adic palette $f$ & Condition G)** — Live $\mathbb{F}_p \times \mathbb{Z}_m$ wheel animator + Central-Symmetry Mirror Folding across all 16 verified certificates ($\mathrm{HJ}(4,5) \ge 1{,}556$, $\mathrm{HJ}(4,6) \ge 3{,}838$; $\mathrm{HJ}_{\mathrm{ow}}(5,6) \ge 39{,}015$, superseded by $107{,}236$).
    - **B3: Decoupled Simplex Polychromatic Blow-Up** — Visual proof of $\pi_q : T_n^{(t)} \to T_{\lfloor n/q\rfloor}^{(t)}$ + verified blow-up lower bounds ($\mathrm{HJ}(3,6) \ge 162$, $\mathrm{HJ}(6,6) \ge 4{,}030{,}036$, $\mathrm{HJ}(8,6) \ge 1{,}745{,}308{,}218$, $\mathrm{HJ}(10,6) \ge 445{,}221{,}756{,}032$, $\mathrm{HJ}(18,8) \ge 5.894 \times 10^{22}$, and nonic $\mathrm{HJ}(18,9) \ge 1.1199 \times 10^{24}$ via `N18_h9_19`, incorporating 10 Rabung records contributed by A. LaVerdi) + live verifier for all **44** power-residue polychromatic blocks ($h = 3\dots 9$).
    - **B4: Frame-Disjointness & Harmonic-Gap Upper Bounds for $\mathrm{HJ}(3,r)$** — Interactive $(n_2, n_3)$ heatmap showing all 46 minimizers attaining $\mathrm{HJ}(3,3) \le 571$ (including $(446,85,40)$) + sharp asymptotic $\mathrm{HJ}(3,r) \le (1+r^{-2})\Pi_r < r^{2^r}$ + exact `BigInt` verifier for $r=2\dots 6$ up to $2.58 \times 10^{43}$.
