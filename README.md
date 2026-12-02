@@ -1,6 +1,6 @@
 # The Hales–Jewett Explorer v2.10
 
-**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)) and [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), together with ongoing Lean 4.35.0 formalizations and companion manuscripts ([`HJBounds` v2.10.0](https://github.com/ysmouhib/hj-vdw-reproducibility)).
+**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)), [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), and [arXiv:2612.00469](https://arxiv.org/abs/2612.00469) (*Upper bounds and bracket ceilings for Hales–Jewett numbers*), together with ongoing Lean 4.35.0 formalizations and post-v1 `v2.7–v2.10` tightenings ([`HJBounds` v2.10.1](https://github.com/ysmouhib/hj-vdw-reproducibility)).
 
 Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io/hales-jewett-explorer/)
 
