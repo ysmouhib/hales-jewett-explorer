@@ -1,5 +1,5 @@
 /* =====================================================================
-   HJApp — Main Coordinator for The Hales–Jewett Explorer v2.10
+   HJApp — Main Coordinator for The Hales–Jewett Explorer v2.11
    Handles 6-studio routing, Dual Audience Mode (Initiation / Research),
    Dark/Light Theme Toggle, URL hash deep linking, & keyboard shortcuts.
    ===================================================================== */

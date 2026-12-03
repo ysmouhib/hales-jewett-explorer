@@ -45,7 +45,7 @@ window.StudioProofs = (() => {
   };
 
   const MODS = [
-    { id: 'b1', num: 'B1', label: 'HJ(4,2) ≤ 92 & HJ_sym ≤ 37' },
+    { id: 'b1', num: 'B1', label: 'HJ(4,2) ≤ 91 & HJ_sym ≤ 37' },
     { id: 'b2', num: 'B2', label: 'm-Fold Zippers' },
     { id: 'b3', num: 'B3', label: 'Decoupled Blow-Up' },
     { id: 'b4', num: 'B4', label: 'HJ(3,r) Frames ≤ 571' },
@@ -99,16 +99,16 @@ window.StudioProofs = (() => {
     else buildB7(body);
   }
 
-  // ── B1: HJ(4,2) <= 92 & HJ_sym <= 37 ───────────────────────────────────
+  // ── B1: HJ(4,2) <= 91 & HJ_sym <= 37 ───────────────────────────────────
   function buildB1(body) {
     const d = HJ_DATA.hj42_upper;
     body.innerHTML = `
       <div class="proof-layout">
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">HJ(4,2) ≤ 92 · HJ<sub>sym</sub>(4,2) ≤ 37 · HJ<sub>sym</sub><sup>[20]</sup> ≤ 215 · Lean ℚ ≤ 10,688 / 1,266</span>
+            <span class="pane-title">HJ(4,2) ≤ 91 · HJ<sub>sym</sub>(4,2) ≤ 37 · HJ<sub>sym</sub><sup>[20]</sup> ≤ 196 · Lean ℚ ≤ 10,688 / 1,266</span>
             <div class="seg" id="b1-seg" style="width:min(340px, 100%)">
-              <button data-t="waterfall" class="${st.b1Tab === 'waterfall' ? 'on' : ''}">10¹¹ → 92 / 37</button>
+              <button data-t="waterfall" class="${st.b1Tab === 'waterfall' ? 'on' : ''}">10¹¹ → 91 / 37</button>
               <button data-t="sos" class="${st.b1Tab === 'sos' ? 'on' : ''}">SOS Quartic Q₀</button>
               <button data-t="tuples" class="${st.b1Tab === 'tuples' ? 'on' : ''}">Active Tuples</button>
             </div>
@@ -119,17 +119,17 @@ window.StudioProofs = (() => {
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">Upper-Bound Cascade: 10¹¹ → 10,688 / 1,266 (Lean ℚ) → 92 (HJ<sub>sym</sub> ≤ 37)</span></div>
+          <div class="pane-head"><span class="pane-title">Upper-Bound Cascade: 10¹¹ → 10,688 / 1,266 (Lean ℚ) → 91 (HJ<sub>sym</sub> ≤ 37)</span></div>
           <div class="pane-body">
             <div class="thm-box gold" style="margin-top:0">
               <span class="thm-label">Verified Upper Bounds &amp; Bracket Ceilings (2026)</span>
-              <b>HJ(4, 2) ≤ 92</b> (Theorem III Profile-Free Zero-TV SDP; 134, 136, 150 archived; exact <code>Φ*([4]⁴) = 1/15</code>), <b>HJ<sub>sym</sub>(4, 2) ≤ 37</b> (3D S₄-Block Cholesky), <b>HJ<sub>sym</sub><sup>[20]</sup> ≤ 215 / 448 / 483</b> (Thms V / IVb / IV), pure Lean 4 zero-float <b>HJ(4, 2) ≤ 10,688</b> &amp; <b>HJ<sub>sym</sub> ≤ 1,266</b>, <b>κ<sub>sym</sub>(4,2) ≤ 19</b> &amp; <b>κ<sub>all</sub>(4,2) ≤ 45</b> (Lean 4).
+              <b>HJ(4, 2) ≤ 91</b> (Theorem III Profile-Free Zero-TV SDP; 134, 136, 150 archived; exact <code>Φ*([4]⁴) = 1/15</code>), <b>HJ<sub>sym</sub>(4, 2) ≤ 37</b> (3D S₄-Block Cholesky), <b>HJ<sub>sym</sub><sup>[20]</sup> ≤ 196 / 448 / 483</b> (Thms V / IVb / IV), pure Lean 4 zero-float <b>HJ(4, 2) ≤ 10,688</b> &amp; <b>HJ<sub>sym</sub> ≤ 1,266</b>, <b>κ<sub>sym</sub>(4,2) ≤ 19</b> &amp; <b>κ<sub>all</sub>(4,2) ≤ 45</b> (Lean 4).
             </div>
             <p class="field-note" style="font-size:.77rem;color:var(--ink-2)">
               <b>Zero-Float Lean 4 Tier-1 Realizations:</b> Uniform simplex + exact Fejér realization gives <code>κ_all(4,2) ≤ 45</code> (<code>128,335</code>) and <code>HJ(4,2) ≤ 10,688</code> (<code>ExactFejerKappaAll.lean</code>), while T₂⁽⁴⁾ mod-4 parity + finite Fejér–Riesz SOS gives <code>κ_sym(4,2) ≤ 19</code> (<code>16,499</code> at <code>K=20</code>) and <code>HJ_sym(4,2) ≤ 1,266</code> (<code>SymmetricT2Parity.lean</code>).<br><br>
-              <b>Theorem III Profile-Free Zero-TV (u₂, u₃)-Slice SDP (HJ(4,2) ≤ HJ<sup>[89]</sup>(4,2) ≤ 92, 90-Bit Zero-Float Audited):</b> Zero-TV elimination across <code>2,162</code> unique <code>(u₂≤u₃)</code> slices and <code>4,014</code> active tuples (<code>K_R = 89</code>, exact trace <code>0.044437709106 &lt; 2/45</code>) gives:<br>
-              <code>LHS_lower = ${d.audit.n92.lhs_lower.toFixed(10)}</code> · <code>RHS = 44/90 (0.4888888889)</code> · <span class="ok"><b>EXACT Q MARGIN = +1.683835×10⁻⁶</b></span> (float64 <code>+1.6858e-6</code>; exact <code>Φ*([4]⁴) = 1/15</code> via 24 parity stars + 4 XOR witnesses; prior Wall-Law <code>n=134</code> margin <code>+8.8075e-5</code> archived).<br><br>
-              <b>Symmetric Bounds (HJ<sub>sym</sub>(4,2) ≤ 37 &amp; K=20 Theorems IV / IVb / V):</b> 3D <code>S₄</code>-block Cholesky (100-bit / 84-bit audited) gives <code>HJ_sym(4,2) ≤ 37</code> (<span class="ok"><b>+1.004572×10⁻⁵</b></span> at <code>V = 9,880</code>), plus brackets <code>K=35→37</code> (<span class="ok"><b>+3.244563×10⁻⁵</b></span>), <code>30→40</code>, <code>25→50</code>, <code>22→66</code>; at fixed <code>K=20</code>, zero-excess Szegő (<b>Thm IV: ≤ 483</b>), finite-m Toeplitz (<b>Thm IVb: ≤ 448</b>), and 1D-slice zero-TV (<b>Thm V: ≤ 215</b>, <code>11,664</code> slices, 88-bit <span class="ok"><b>+1.515303×10⁻⁵</b></span>) tighten <code>16,499 → 215</code>.
+              <b>Theorem III Profile-Free Zero-TV (u₂, u₃)-Slice SDP (HJ(4,2) ≤ HJ<sup>[88]</sup>(4,2) ≤ 91, 90-Bit Zero-Float Audited):</b> Zero-TV elimination across <code>2,116</code> unique <code>(u₂≤u₃)</code> slices and <code>4,362</code> active tuples (<code>K_R = 88</code>, exact trace <code>0.044411647138 &lt; 2/45</code>) gives:<br>
+              <code>LHS_lower = ${d.audit.n91.lhs_lower.toFixed(10)}</code> · <code>RHS = 44/90 (0.4888888889)</code> · <span class="ok"><b>EXACT Q MARGIN = +8.199327×10⁻⁶</b></span> (90-bit integer Gershgorin; exact <code>Φ*([4]⁴) = 1/15</code> via 24 parity stars + 4 XOR witnesses; prior Wall-Law <code>n=134</code> margin <code>+8.8075e-5</code> archived).<br><br>
+              <b>Symmetric Bounds (HJ<sub>sym</sub>(4,2) ≤ 37 &amp; K=20 Theorems IV / IVb / V):</b> 3D <code>S₄</code>-block Cholesky (100-bit / 84-bit audited) gives <code>HJ_sym(4,2) ≤ 37</code> (<span class="ok"><b>+1.004572×10⁻⁵</b></span> at <code>V = 9,880</code>), plus brackets <code>K=35→37</code> (<span class="ok"><b>+3.244563×10⁻⁵</b></span>), <code>30→38</code> (<span class="ok"><b>+5.560292×10⁻⁵</b></span>), <code>25→45</code> (<span class="ok"><b>+1.559332×10⁻⁵</b></span>), <code>22→59</code> (<span class="ok"><b>+1.891609×10⁻⁵</b></span>); at fixed <code>K=20</code>, zero-excess Szegő (<b>Thm IV: ≤ 483</b>), finite-m Toeplitz (<b>Thm IVb: ≤ 448</b>), and 1D-slice zero-TV (<b>Thm V: ≤ 196</b>, <code>9,702</code> slices, 88-bit <span class="ok"><b>+2.972505×10⁻⁶</b></span>) tighten <code>16,499 → 196</code>.
             </p>
           </div>
         </div>
@@ -167,26 +167,26 @@ window.StudioProofs = (() => {
         const y = padT + i * rowH + rowH * 0.18;
         const bh = rowH * 0.58;
         const barW = Math.max(8, xLog(s.n) - padL);
-        const isBest = s.n === 92 || s.n === 37 || s.n === 215 || s.n === 10688 || s.n === 1266;
-        const pulse = (s.n === 92 || s.n === 37) ? (0.85 + 0.15 * Math.sin(clock * 4)) : 1;
+        const isBest = s.n === 91 || s.n === 37 || s.n === 196 || s.n === 10688 || s.n === 1266;
+        const pulse = (s.n === 91 || s.n === 37) ? (0.85 + 0.15 * Math.sin(clock * 4)) : 1;
 
-        g.fillStyle = s.n === 92 ? '#f0a52b' : (s.n === 37 || s.n === 215) ? '#3dd697' : i === 0 ? '#f26d6d' : '#56b4e9';
+        g.fillStyle = s.n === 91 ? '#f0a52b' : (s.n === 37 || s.n === 196) ? '#3dd697' : i === 0 ? '#f26d6d' : '#56b4e9';
         g.globalAlpha = pulse;
         g.beginPath(); g.roundRect(padL, y, barW, bh, 4); g.fill();
         g.globalAlpha = 1;
 
-        g.fillStyle = (s.n === 37 || s.n === 215) ? '#3dd697' : isBest ? '#f0a52b' : '#ece8dc';
+        g.fillStyle = (s.n === 37 || s.n === 196) ? '#3dd697' : isBest ? '#f0a52b' : '#ece8dc';
         g.font = isBest ? `700 ${narrow ? 9 : 10.5}px ui-monospace, monospace` : `500 ${narrow ? 9 : 10.5}px Inter, sans-serif`;
         g.textAlign = 'right';
         const stLbl = (narrow && s.stage.length > 22) ? s.stage.slice(0, 21) + '…' : s.stage;
         g.fillText(stLbl, padL - 10, y + bh * 0.68);
 
-        g.fillStyle = (s.n === 37 || s.n === 215) ? '#3dd697' : isBest ? '#f0a52b' : '#b9c3d0';
+        g.fillStyle = (s.n === 37 || s.n === 196) ? '#3dd697' : isBest ? '#f0a52b' : '#b9c3d0';
         g.font = '700 10.5px ui-monospace, monospace';
         g.textAlign = 'left';
         g.fillText(s.label, padL + barW + 8, y + bh * 0.68);
       });
-      if (cap) cap.innerHTML = 'Log₁₀ descent from Lavrov (2016) <b>10¹¹</b> through <b>10,688 / 1,266</b> (Lean ℚ), <b>483 / 448 / 215</b> (Thms IV/IVb/V at <code>K=20</code>), and <b>134 / 48</b> (archived) down to <b>92</b> (Theorem III Zero-TV) and <b>37</b> (3D S₄-Block Cholesky).';
+      if (cap) cap.innerHTML = 'Log₁₀ descent from Lavrov (2016) <b>10¹¹</b> through <b>10,688 / 1,266</b> (Lean ℚ), <b>483 / 448 / 196</b> (Thms IV/IVb/V at <code>K=20</code>), and <b>134 / 48</b> (archived) down to <b>91</b> (Theorem III Zero-TV) and <b>37</b> (3D S₄-Block Cholesky).';
     } else if (st.b1Tab === 'sos') {
       // Exact SOS Quartic Q0 vs Cauchy-Schwarz quadratic vs max(0, -t)
       const q0 = HJ.buildSOSQuartic(-1671 / 2500, 279 / 250, 233 / 50);

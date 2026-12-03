@@ -9,8 +9,8 @@ authors:
     email: "ysmouhib@gmail.com"
 repository-code: "https://github.com/ysmouhib/hales-jewett-explorer"
 url: "https://ysmouhib.github.io/hales-jewett-explorer/"
-version: "2.10.1"
-date-released: "2026-12-02"
+version: "2.11.0"
+date-released: "2026-12-03"
 license: MIT
 abstract: >-
   Interactive browser research companion and initiation studio for the Hales-Jewett theorem,
