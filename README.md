@@ -1,6 +1,6 @@
-# The Hales–Jewett Explorer v2.11
+# The Hales–Jewett Explorer v2.12
 
-**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)), [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), and [arXiv:2612.00469](https://arxiv.org/abs/2612.00469) (*Upper bounds and bracket ceilings for Hales–Jewett numbers*), together with ongoing Lean 4.35.0 formalizations and post-v1 `v2.7–v2.11` tightenings ([`HJBounds` v2.11.0](https://github.com/ysmouhib/hj-vdw-reproducibility)).
+**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)), [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), and [arXiv:2612.00469](https://arxiv.org/abs/2612.00469) (*Upper bounds and bracket ceilings for Hales–Jewett numbers*), together with ongoing Lean 4.35.0 formalizations and post-v1 `v2.7–v2.12` tightenings ([`HJBounds` v2.12.0](https://github.com/ysmouhib/hj-vdw-reproducibility)).
 
 Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io/hales-jewett-explorer/)
 
@@ -10,7 +10,7 @@ Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io
 
 <p align="center">
   <a href="https://ysmouhib.github.io/hales-jewett-explorer/">
-    <img src="hj-preview.png" width="960" alt="The Hales–Jewett Explorer v2.11 — 3D Cube Lab, High-Dimensional Simplex Atlas, and Proof Visualizations">
+    <img src="hj-preview.png" width="960" alt="The Hales–Jewett Explorer v2.12 — 3D Cube Lab, High-Dimensional Simplex Atlas, and Proof Visualizations">
   </a>
 </p>
 
@@ -57,7 +57,7 @@ Switch cleanly between **Initiation Mode** (intuition-first guidance, playable p
    - Corner hypergraph $\mathcal{C}_n^{(t)}$ with clean cell-rainbow $K_{t+1}$ toggle and live LLL bound.
    - Interactive **Two Worlds (Point vs. Edge Shadows) & Rado–Deuber Join** architectural map + live Paley $P(17)$ verifier proving $R(4,4)=18$.
 
-6. **Records & Vault (`#records`)** — Filterable Master Bounds Table (including off-diagonal $\mathrm{HJ}(10,2)\ge 8 > 7=G(10,2)$, $\mathrm{HJ}(7,3) \ge 15$, $\kappa_{\mathrm{all,off}}(3,2^s) = 2\dots 9$ & König refutation $\mathrm{HJ}_{\mathrm{sym,off}}(3,2^6) = 12 < 13$, $\tau_{\max}(4,2) \in [13,16]$, $\tau_{\max}(3,3) \ge 13$, $\mathrm{HJ}_{\mathrm{sym}}^{[17]}(3,3) \ge 23$, $\kappa_{\mathrm{sym}}(4,2) \le 19$, $\kappa_{\mathrm{all}}(4,2) \le 45$, $\kappa_{\mathrm{all}}(3,3) = \kappa_{\mathrm{sym}}(3,3) \le 137$ with zero-boundary $\mathrm{HJ}_{\mathrm{sym}}^{[138]}\le 51{,}626$, $\mathrm{HJ}_{\mathrm{sym}}^{[142]}\le 7{,}578$, $\mathrm{HJ}_{\mathrm{sym}}^{[160]}\le 1{,}839$, $\kappa_{\mathrm{all}}(3,4) \le 21{,}669{,}473$, $\kappa_{\mathrm{all}}(3,5) \le 3{,}240{,}088{,}745{,}232{,}689{,}175$), Related Ramsey tables, Open Problems & Structural Conjectures, BibTeX export, Python/Lean 4 (17 Tier-1 modules, 312 theorems) reproducibility commands, and GitHub Issues link.
+6. **Records & Vault (`#records`)** — Filterable Master Bounds Table (including off-diagonal $\mathrm{HJ}(4,2;4)_{\mathrm{off}}=4$, $\mathrm{HJ}(5,2;5)_{\mathrm{off}}\le 5$, $\mathrm{HJ}(6,2;6)_{\mathrm{off}}=6$, $\mathrm{HJ}(4,2,2;4)\le 7$, $\mathrm{HJ}(10,2)\ge 8 > 7=G(10,2)$, $\mathrm{HJ}(7,3) \ge 15$, $\kappa_{\mathrm{all,off}}(3,2^s) = 2\dots 9$, $\mathrm{HJ}_{1\text{-comp,off}}(3,3,2)=9$ [$B_8$+$B_9$], & König refutation $\mathrm{HJ}_{\mathrm{sym,off}}(3,2^6) = 12 < 13$, $\tau_{\max}(4,2) \in [13,16]$, $\tau_{\max}(3,3) \in [13,40]$, $\kappa_{\mathrm{sym}}^\pm(3,3) \le 58$ [$K=58$ 2D dual barrier], $\mathrm{HJ}_{\mathrm{sym}}^\pm(3,3) \in [18,460]$, $\mathrm{HJ}_{\mathrm{sym}}^{[17]}(3,3) \ge 23$, $\kappa_{\mathrm{sym}}(4,2) \le 19$, $\kappa_{\mathrm{all}}(4,2) \le 45$, $\kappa_{\mathrm{all}}(3,3) = \kappa_{\mathrm{sym}}(3,3) \le 137$ [$K=137$ 2D dual barrier] with sharp curve $\mathrm{HJ}_{\mathrm{sym}}^{[138..300]}(3,3) \le 48{,}978\dots 652$ alongside Lean $51{,}626 / 7{,}578 / 1{,}839$, $\kappa_{\mathrm{all}}(3,4) \le 21{,}669{,}473$, $\kappa_{\mathrm{all}}(3,5) \le 3{,}240{,}088{,}745{,}232{,}689{,}175$), Related Ramsey tables, Open Problems & Structural Conjectures, BibTeX export, Python/Lean 4 (18 Tier-1 modules, 332 theorems) reproducibility commands, and GitHub Issues link.
 
 ---
 
