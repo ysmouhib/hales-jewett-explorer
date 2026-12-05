@@ -1,0 +1,43 @@
+{
+  "title": "The Hales-Jewett Explorer: Interactive Polymath-Style Studio & Certification Platform (v2.14.0)",
+  "upload_type": "software",
+  "description": "<p>Zero-dependency interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and explicit bounds, synced with <strong>hj-vdw-reproducibility (v2.14.0)</strong> (19-module pure-kernel Lean 4.35.0 core, 343 theorems / 793 kernel declarations, 188 indexed certificates): <code>HJ(4,2) &le; 90</code>, <code>HJ_sym(4,2) &le; 36</code>, <code>HJ_sym^&plusmn;(3,3) &le; HJ_sym(3,3) &le; 376</code>, <code>&kappa;_all(3,3) = &kappa;_sym(3,3) &le; 137</code>, <code>&kappa;_sym^&plusmn;(3,3) &le; 58</code>, <code>&tau;_max(3,3) &isin; [13,40]</code>, <code>&tau;_max(3,5) &ge; 41</code>, Farkas <code>HJ_off(8,2) &le; 8</code>, Prime-Staircase <code>&kappa;_{sum,off}(k,2) = p(k)-1</code> (<code>k &le; 1,360</code>), 44 polychromatic blocks up to <code>HJ(18,9) &ge; 1.12 &times; 10<sup>24</sup></code>, and standalone Python &amp; JavaScript verification suites.</p>",
+  "creators": [
+    {
+      "name": "Mouhib, Younes",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "Hales-Jewett theorem",
+    "Ramsey theory",
+    "van der Waerden numbers",
+    "interactive mathematics",
+    "Lean 4",
+    "combinatorial lines"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.48550/arXiv.2612.00469",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.48550/arXiv.2611.22205",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.5281/zenodo.24297573",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ],
+  "version": "2.14.0",
+  "publication_date": "2026-12-05"
+}

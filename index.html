@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Hales–Jewett Explorer v2.13 · Research &amp; Initiation Studio</title>
-  <meta name="description" content="Interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and verified bounds (HJ(4,2) ≤ 91, Φ*([4]⁴)=1/15, Φ*_S5([4]⁵)=1/5, HJ_sym(4,2) ≤ 37, brackets K=35→37/30→38/25→45/22→59/20→196, Lean zero-float ≤ 10,688 &amp; 1,266, HJ(3,3) ∈ [22, 571] with HJ^[554] ≤ 571, κ_all(3,3) = κ_sym(3,3) ≤ 137 &amp; HJ_sym^[138..300](3,3) ≤ 48,978..652, κ_sym^±(3,3) ≤ 58, HJ_sym^±(3,3) ≤ 460, τ_max(4,2) ∈ [13,16], τ_max(3,3) ∈ [13,40], König refutation, 44 polychromatic blocks (h=3..9) up to HJ(18,9) ≥ 1.12×10²⁴, 18-module Lean 4 verified).">
+  <title>The Hales–Jewett Explorer v2.14 · Research &amp; Initiation Studio</title>
+  <meta name="description" content="Interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and verified bounds (HJ(4,2) ≤ 90, Φ*([4]⁴)=1/15, Φ*_S5([4]⁵)=1/5, HJ_sym(4,2) ≤ 36, brackets K=35→37/30→38/25→45/22→59/20→196, Lean zero-float ≤ 10,688 &amp; 1,266, HJ_sym^±(3,3) ≤ HJ_sym(3,3) ≤ 376, HJ(3,3) ∈ [22, 571] with HJ^[554] ≤ 571, κ_all(3,3) = κ_sym(3,3) ≤ 137 &amp; HJ_sym^[138..300](3,3) ≤ 48,978..652, κ_sym^±(3,3) ≤ 58, τ_max(4,2) ∈ [13,16], τ_max(3,3) ∈ [13,40], τ_max(3,5) ≥ 41, Farkas HJ_off(8,2)≤8, Prime-Staircase ≤ 1,360, König refutation, 44 polychromatic blocks (h=3..9) up to HJ(18,9) ≥ 1.12×10²⁴, 19-module Lean 4 verified).">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="The Hales–Jewett Explorer v2.13">
-  <meta property="og:description" content="Explore 3D hypercubes, inspect bounds (HJ(4,2) ≤ 91, HJ_sym(4,2) ≤ 37, Φ*([4]⁴)=1/15, HJ(3,3) ≤ HJ^[554] ≤ 571, κ(3,3) ≤ 137, HJ(18,9) ≥ 1.12×10²⁴), verify record simplices up to 877,975 corners, or learn Ramsey theory from scratch.">
+  <meta property="og:title" content="The Hales–Jewett Explorer v2.14">
+  <meta property="og:description" content="Explore 3D hypercubes, inspect bounds (HJ(4,2) ≤ 90, HJ_sym(4,2) ≤ 36, Φ*([4]⁴)=1/15, HJ_sym^± ≤ HJ_sym(3,3) ≤ 376, κ(3,3) ≤ 137, HJ(18,9) ≥ 1.12×10²⁴), verify record simplices up to 877,975 corners, or learn Ramsey theory from scratch.">
   <meta property="og:url" content="https://ysmouhib.github.io/hales-jewett-explorer/">
   <meta property="og:image" content="https://ysmouhib.github.io/hales-jewett-explorer/social-card.png">
   <meta property="og:image:width" content="1280">
@@ -27,7 +27,7 @@
         <div class="brand-mark">HJ</div>
         <div class="brand-text">
           <span class="brand-title">The Hales–Jewett Explorer</span>
-          <span class="brand-sub">v2.13 · Research &amp; Initiation</span>
+          <span class="brand-sub">v2.14 · Research &amp; Initiation</span>
         </div>
       </div>
 
@@ -73,11 +73,11 @@
     <div class="hero-strip-inner">
       <div class="hero-metrics" role="region" aria-label="Current bounds">
         <span class="eyebrow" style="margin:0 4px 0 0;white-space:nowrap">Current bounds</span>
-        <button class="metric-pill gold" data-jump-tab="proofs" data-jump-sub="b1" title="Inspect HJ(4,2) ≤ 91 (Theorem III Profile-Free Zero-TV SDP), Φ*([4]⁴)=1/15, HJ_sym(4,2) ≤ 37 (3D S₄-Block Cholesky), HJ_sym^[20] ≤ 196, and Lean ℚ ≤ 10,688 / 1,266">
-          <span class="dot-live"></span> 14 ≤ HJ(4,2) ≤ <b>91</b> (HJ<sub>sym</sub> ≤ <b>37</b>)
+        <button class="metric-pill gold" data-jump-tab="proofs" data-jump-sub="b1" title="Inspect HJ(4,2) ≤ 90 (Odd-Parity Zero-TV SDP), Φ*([4]⁴)=1/15, HJ_sym(4,2) ≤ 36 (3D S₄-Block Odd-Parity Cholesky), HJ_sym^[20] ≤ 196, and Lean ℚ ≤ 10,688 / 1,266">
+          <span class="dot-live"></span> 14 ≤ HJ(4,2) ≤ <b>90</b> (HJ<sub>sym</sub> ≤ <b>36</b>)
         </button>
-        <button class="metric-pill" data-jump-tab="simplex" data-jump-sub="T21_33" title="Inspect T₂₁⁽³⁾, HJ(3,3) ≤ HJ^[554](3,3) ≤ 571, κ_all(3,3) = κ_sym(3,3) ≤ 137 (HJ_sym^[138..300] ≤ 48,978..652), κ_sym^±(3,3) ≤ 58, HJ_sym^± ≤ 460, τ_max(3,3) ≤ 40">
-          <span class="dot-live"></span> 22 ≤ HJ(3,3) ≤ <b>571</b> (κ ≤ <b>137</b> · κ<sup>±</sup> ≤ <b>58</b>)
+        <button class="metric-pill" data-jump-tab="simplex" data-jump-sub="T21_33" title="Inspect T₂₁⁽³⁾, HJ_sym^±(3,3) ≤ HJ_sym(3,3) ≤ 376 (T₁₀ s₇≥4), HJ(3,3) ≤ HJ^[554](3,3) ≤ 571, κ_all(3,3) = κ_sym(3,3) ≤ 137, κ_sym^±(3,3) ≤ 58, τ_max(3,3) ≤ 40">
+          <span class="dot-live"></span> 22 ≤ HJ(3,3) ≤ <b>571</b> (HJ<sub>sym</sub> ≤ <b>376</b> · κ ≤ <b>137</b>)
         </button>
         <button class="metric-pill violet" data-jump-tab="proofs" data-jump-sub="b3" title="Inspect decoupled simplex blow-up (44 polychromatic blocks, h=3..9 up to N18_h9_19)">
           <span class="dot-live"></span> HJ(18,9) ≥ <b>1.12 × 10²⁴</b>
@@ -103,7 +103,7 @@
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div>
-        <b>The Hales–Jewett Explorer v2.13</b> · Y. Mouhib (Independent Researcher · <code>ysmouhib@gmail.com</code>)
+        <b>The Hales–Jewett Explorer v2.14</b> · Y. Mouhib (Independent Researcher · <code>ysmouhib@gmail.com</code>)
         (<a href="https://arxiv.org/abs/2606.22155" target="_blank" rel="noopener">arXiv:2606.22155</a>,
          <a href="https://arxiv.org/abs/2607.02226" target="_blank" rel="noopener">arXiv:2607.02226</a>,
          <a href="https://arxiv.org/abs/2611.22205" target="_blank" rel="noopener">arXiv:2611.22205</a>,
