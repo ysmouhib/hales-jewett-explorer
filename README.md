@@ -6,6 +6,7 @@ Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io
 
 [![CI](https://github.com/ysmouhib/hales-jewett-explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/ysmouhib/hales-jewett-explorer/actions/workflows/ci.yml)
 [![Live demo](https://img.shields.io/badge/live%20demo-ysmouhib.github.io-1f6feb)](https://ysmouhib.github.io/hales-jewett-explorer/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24861932.svg)](https://doi.org/10.5281/zenodo.24861932)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 <p align="center">

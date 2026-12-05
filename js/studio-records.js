@@ -37,6 +37,13 @@ window.StudioRecords = (() => {
   eprint       = {2606.22155},
   archivePrefix= {arXiv},
   primaryClass = {math.CO}
+}
+@software{Mouhib2026HJExplorer,
+  author       = {Younes Mouhib},
+  title        = {The Hales-Jewett Explorer: Interactive Polymath-Style Studio \& Certification Platform},
+  year         = {2026},
+  doi          = {10.5281/zenodo.24861932},
+  url          = {https://doi.org/10.5281/zenodo.24861932}
 }`;
 
   function render(root) {
