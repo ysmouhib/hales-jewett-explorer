@@ -112,7 +112,7 @@ window.StudioLearn = (() => {
       heading: 'Where the Field Stands Today',
       prose: `
         <p>For sixty years, explicit Hales–Jewett upper bounds remained huge: Hales–Jewett’s original proof grew like the <b>Ackermann function (F₅)</b>, Shelah (1988) brought it down to <b>primitive recursive towers (F₄)</b>, Lavrov (2016) proved <b>HJ(4,2) ≤ 10¹¹</b>, and Conlon (2022) proved <b>HJ(3,3) ≤ 3³⁶ + 732 ≈ 1.50 × 10¹⁷</b>.</p>
-        <p>Recent algebraic, spectral, SAT, and Lean 4 formal-verification work by Y. Mouhib (published in <code>arXiv:2606.22155</code>, <code>2607.02226</code>, <code>2611.22205</code>, and <code>2612.00469</code>, with ongoing v2.7–v2.12 tightenings) strengthens both sides:</p>
+        <p>Recent algebraic, spectral, SAT, and Lean 4 formal-verification work by Y. Mouhib (published in <code>arXiv:2606.22155</code>, <code>2607.02226</code>, <code>2611.22205</code>, and <code>2612.00469</code>, with ongoing v2.7–v2.13 tightenings) strengthens both sides:</p>
         <div class="thm-box violet">
           <span class="thm-label">Current Bounds Summary</span>
           • <b>22 ≤ HJ(3, 3) ≤ HJ<sup>[554]</sup>(3, 3) ≤ 571</b> (with <b>κ<sub>all</sub>(3,3) = κ<sub>sym</sub>(3,3) ≤ 137</b> [K=137 2D dual barrier], zero-boundary curve <b>HJ<sub>sym</sub><sup>[138..300]</sup> ≤ 48,978..652</b>, two-sided <b>κ<sub>sym</sub><sup>±</sup>(3,3) ≤ 58</b>, <b>HJ<sub>sym</sub><sup>±</sup>(3,3) ∈ [18, 460]</b>, <b>τ<sub>max</sub>(3,3) ∈ [13, 40]</b>, and <b>HJ<sub>sym</sub><sup>[17]</sup>(3,3) ≥ 23</b>)<br>

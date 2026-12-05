@@ -1,6 +1,6 @@
-# The Hales–Jewett Explorer v2.12
+# The Hales–Jewett Explorer v2.13
 
-**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)), [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), and [arXiv:2612.00469](https://arxiv.org/abs/2612.00469) (*Upper bounds and bracket ceilings for Hales–Jewett numbers*), together with ongoing Lean 4.35.0 formalizations and post-v1 `v2.7–v2.12` tightenings ([`HJBounds` v2.12.0](https://github.com/ysmouhib/hj-vdw-reproducibility)).
+**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)), [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), and [arXiv:2612.00469](https://arxiv.org/abs/2612.00469) (*Upper bounds and bracket ceilings for Hales–Jewett numbers*), together with ongoing Lean 4.35.0 formalizations and post-v1 `v2.7–v2.13` tightenings ([`HJBounds` v2.13.0](https://github.com/ysmouhib/hj-vdw-reproducibility)).
 
 Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io/hales-jewett-explorer/)
 
@@ -10,7 +10,7 @@ Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io
 
 <p align="center">
   <a href="https://ysmouhib.github.io/hales-jewett-explorer/">
-    <img src="hj-preview.png" width="960" alt="The Hales–Jewett Explorer v2.12 — 3D Cube Lab, High-Dimensional Simplex Atlas, and Proof Visualizations">
+    <img src="hj-preview.png" width="960" alt="The Hales–Jewett Explorer v2.13 — 3D Cube Lab, High-Dimensional Simplex Atlas, and Proof Visualizations">
   </a>
 </p>
 
