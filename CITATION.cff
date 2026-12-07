@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/ysmouhib/hales-jewett-explorer"
 url: "https://ysmouhib.github.io/hales-jewett-explorer/"
 doi: "10.5281/zenodo.24861932"
-version: "2.14.0"
-date-released: "2026-12-05"
+version: "2.15.0"
+date-released: "2026-12-07"
 license: MIT
 abstract: >-
   Interactive browser research companion and initiation studio for the Hales-Jewett theorem,

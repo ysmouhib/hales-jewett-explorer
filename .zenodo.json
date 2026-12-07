@@ -1,7 +1,7 @@
 {
-  "title": "The Hales-Jewett Explorer: Interactive Polymath-Style Studio & Certification Platform (v2.14.0)",
+  "title": "The Hales-Jewett Explorer: Interactive Polymath-Style Studio & Certification Platform (v2.15.0)",
   "upload_type": "software",
-  "description": "<p>Zero-dependency interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and explicit bounds, synced with <strong>hj-vdw-reproducibility (v2.14.0)</strong> (19-module pure-kernel Lean 4.35.0 core, 343 theorems / 793 kernel declarations, 188 indexed certificates): <code>HJ(4,2) &le; 90</code>, <code>HJ_sym(4,2) &le; 36</code>, <code>HJ_sym^&plusmn;(3,3) &le; HJ_sym(3,3) &le; 376</code>, <code>&kappa;_all(3,3) = &kappa;_sym(3,3) &le; 137</code>, <code>&kappa;_sym^&plusmn;(3,3) &le; 58</code>, <code>&tau;_max(3,3) &isin; [13,40]</code>, <code>&tau;_max(3,5) &ge; 41</code>, Farkas <code>HJ_off(8,2) &le; 8</code>, Prime-Staircase <code>&kappa;_{sum,off}(k,2) = p(k)-1</code> (<code>k &le; 1,360</code>), 44 polychromatic blocks up to <code>HJ(18,9) &ge; 1.12 &times; 10<sup>24</sup></code>, and standalone Python &amp; JavaScript verification suites.</p>",
+  "description": "<p>Zero-dependency interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and explicit bounds, synced with <strong>hj-vdw-reproducibility (v2.15.0)</strong> (20-module pure-kernel Lean 4.35.0 core, 365 source theorems [282 public, 83 helper] + 79 Tier-2 AlgebraicCertificates declarations, 209 indexed files / 604.35 MB): <code>HJ(4,2) &le; 77</code>, <code>HJ_sym(4,2) &le; 36</code> (<code>K=35&rarr;36, K=30&rarr;37</code>), <code>HJ_sym(3,3) &le; 332</code>, <code>HJ_sym^&plusmn;(3,3) &le; 150</code>, <code>&kappa;_all(3,3) = &kappa;_sym(3,3) &le; 135</code> (<code>HJ_sym^[136] &le; 494,286</code>), <code>&kappa;_sym^&plusmn;(3,3) &le; 58</code>, <code>&tau;_max(3,3) &isin; [13,40]</code>, <code>&kappa;_all(3,4) &le; 21,667,260</code>, <code>HJ(3,5) &le; 3,240,153,710,238,132,174</code>, Wave-4 NOF (<code>HJ_sym^&plusmn;(3,4) &ge; 38</code>, <code>&tau;_max(3,4) &ge; 37</code>, <code>HJ_sym^&plusmn;(4,3) &ge; 164</code>, <code>&tau;_max(4,3) &ge; 163</code>), Farkas <code>HJ_off(8,2) &le; 8</code>, Prime-Staircase <code>&kappa;_{sum,off}(k,2) = p(k)-1</code> (<code>k &le; 1,360</code>), 160-cell algebraic cascade (23 Condition-G zippers, 33 cyclotomic/2-orbit Rabung, 142 power-residue + 110 Kneser co-arc + 2 round-robin blocks up to <code>HJ(18,9) &ge; 1.1935 &times; 10<sup>25</sup></code> and <code>HJ(22,9) &ge; 1.4257 &times; 10<sup>28</sup></code>), and standalone Python &amp; JavaScript verification suites.</p>",
   "creators": [
     {
       "name": "Mouhib, Younes",
@@ -38,6 +38,6 @@
       "resource_type": "software"
     }
   ],
-  "version": "2.14.0",
-  "publication_date": "2026-12-05"
+  "version": "2.15.0",
+  "publication_date": "2026-12-07"
 }

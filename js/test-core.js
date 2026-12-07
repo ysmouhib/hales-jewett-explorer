@@ -119,30 +119,30 @@ check('realized levels of (0,1,29) on T_3 injective (radix)',
 // 8. 2026 Certificate & Bounds extensions
 const HJ_DATA = require('./data-2026.js');
 
-// 8a. Subgroup m-fold cyclic zippers (verify all 16 certificates)
-let allZipOk = true;
+// 8a. Subgroup m-fold cyclic zippers (verify all 23 certificates)
+let allZipOk = HJ_DATA.zippers.length === 23;
 for (const z of HJ_DATA.zippers) {
   const res = HJ.verifyZipper(z.p, z.g, z.r, z.m, z.S, z.epsilon);
   if (!res.ok || res.hjBound !== z.HJ_lower_bound) { allZipOk = false; break; }
 }
 check(`Bounds 2026: all ${HJ_DATA.zippers.length} m-fold cyclic zipper certs verified`, allZipOk);
 
-// 8b. Polychromatic blocks & Decoupled Blow-Up (verify all 44 blocks + blow-up formula)
-let allBlocksOk = true;
+// 8b. Polychromatic blocks, Decoupled Blow-Up & 160-Cell Cascade (142 PR blocks + 160 cells)
+let allBlocksOk = HJ_DATA.polychromatic_blocks.length === 142;
 for (const b of HJ_DATA.polychromatic_blocks) {
   if (!HJ.verifyPolychromaticBlock(b.q, b.g, b.h, b.S).ok) allBlocksOk = false;
 }
-check(`Bounds 2026: all ${HJ_DATA.polychromatic_blocks.length} power-residue polychromatic blocks verified`, allBlocksOk && HJ_DATA.polychromatic_blocks.length === 44);
+check(`Bounds 2026: all ${HJ_DATA.polychromatic_blocks.length} power-residue polychromatic blocks verified`, allBlocksOk);
 const bu86 = HJ.decoupledBlowupBound(109, 3, 6, 16012002, 16008000);
 check('Bounds 2026: HJ(8,6) ≥ 1,745,308,218 blow-up formula',
   bu86.hjBound === 1745308218 && bu86.kappaBound === 1744872108);
 const bu125 = HJ.decoupledBlowupBound(31, 5, 5, 13705803448, 13705666378);
 check('Bounds 2026: HJ(12,5) ≥ 424,879,906,888 blow-up formula',
   bu125.hjBound === 424879906888 && bu125.kappaBound === 424875657748);
-const bu189 = 19n * 58944104819146357101358n;
-check('Bounds 2026: BigInt N18_h9_19 gives HJ(18,9) ≥ 1,119,937,991,563,780,784,925,802',
-  bu189 === 1119937991563780784925802n);
-let allBlowupsExact = true;
+const bu229 = 19n * 750361709400452552178436248n;
+check('Bounds 2026: BigInt N18_h9_19 gives HJ(22,9) ≥ 14,256,872,478,608,598,491,390,288,712',
+  bu229 === 14256872478608598491390288712n);
+let allBlowupsExact = HJ_DATA.blowups.length >= 116;
 for (const bu of HJ_DATA.blowups) {
   const sReq = bu.r - Math.ceil(bu.r / bu.h);
   const hjBig = BigInt(bu.HJ_str.replace(/,/g, ''));
@@ -156,6 +156,19 @@ for (const bu of HJ_DATA.blowups) {
   }
 }
 check(`Bounds 2026: all ${HJ_DATA.blowups.length} decoupled blow-up factorizations exact in BigInt`, allBlowupsExact);
+const chainMap = new Map();
+for (const c of HJ_DATA.blowup_chain) chainMap.set(`${c.t},${c.r}`, c);
+let chainOk = HJ_DATA.blowup_chain.length === 160 &&
+  chainMap.get('6,7').HJ_str === '8872920' && chainMap.get('6,7').kappa_ow_str === null &&
+  chainMap.get('18,9').HJ_str === '11935270754389341983972666' &&
+  chainMap.get('22,9').HJ_str === '14256872478608598491390288712';
+for (const c of HJ_DATA.blowup_chain) {
+  if (c.step && c.step.type === 'block') {
+    const baseHJ = c.step.s === 1 ? 1n : BigInt(chainMap.get(`${c.t},${c.step.s}`).HJ_str);
+    if (BigInt(c.step.q) * baseHJ !== BigInt(c.HJ_str)) { chainOk = false; break; }
+  }
+}
+check(`Bounds 2026: unified ${HJ_DATA.blowup_chain.length}-cell (3≤t≤22, 2≤r≤9) blow-up cascade exact in BigInt`, chainOk);
 
 // 8c. Exact BigInt Frame-Disjointness upper bounds for r = 2..6
 let allFramesOk = true;

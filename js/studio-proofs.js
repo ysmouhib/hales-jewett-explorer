@@ -1,8 +1,8 @@
 /* =====================================================================
    Studio 4 — Interactive Proof Visualizations (7 Animated Proofs)
-     B1: HJ(4,2) ≤ 276 & 6,931 (Simplex-Reweight & SOS)
+     B1: HJ(4,2) ≤ 77 & HJ_sym(4,2) ≤ 36 (4-Star RUP & Odd-Parity)
      B2: Subgroup m-Fold Cyclic Zippers (Z_{p,r}^{(m)}) & Mirror Folding
-     B3: Decoupled Simplex Polychromatic Blow-Up (HJ(8,6) ≥ 1,745,308,218)
+     B3: Decoupled Simplex Polychromatic Blow-Up (HJ(22,9) ≥ 1.4257 × 10²⁸)
      B4: Frame & Sunflower Upper Bounds for HJ(3,r) (≤ 571, BigInt r=2..6)
      B5: Asymptotic Landscapes (Weil Greedy, Sharp Fourier-L¹ Optimality)
      B6: S₄×ℤ₂ Equivariant SAT Atlas & 64-Cube Run on T₁₄⁽⁴⁾
@@ -45,7 +45,7 @@ window.StudioProofs = (() => {
   };
 
   const MODS = [
-    { id: 'b1', num: 'B1', label: 'HJ(4,2) ≤ 90 & HJ_sym ≤ 36' },
+    { id: 'b1', num: 'B1', label: 'HJ(4,2) ≤ 77 & HJ_sym ≤ 36' },
     { id: 'b2', num: 'B2', label: 'm-Fold Zippers' },
     { id: 'b3', num: 'B3', label: 'Decoupled Blow-Up' },
     { id: 'b4', num: 'B4', label: 'HJ(3,r) Frames ≤ 571' },
@@ -99,16 +99,16 @@ window.StudioProofs = (() => {
     else buildB7(body);
   }
 
-  // ── B1: HJ(4,2) <= 90 & HJ_sym <= 36 ───────────────────────────────────
+  // ── B1: HJ(4,2) <= 77 & HJ_sym <= 36 ───────────────────────────────────
   function buildB1(body) {
     const d = HJ_DATA.hj42_upper;
     body.innerHTML = `
       <div class="proof-layout">
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">HJ(4,2) ≤ 90 · HJ<sub>sym</sub>(4,2) ≤ 36 · HJ<sub>sym</sub><sup>[20]</sup> ≤ 196 · Lean ℚ ≤ 10,688 / 1,266</span>
+            <span class="pane-title">HJ(4,2) ≤ 77 · HJ<sub>sym</sub>(4,2) ≤ 36 · HJ<sub>sym</sub><sup>[20]</sup> ≤ 196 · Lean ℚ ≤ 10,688 / 1,266</span>
             <div class="seg" id="b1-seg" style="width:min(340px, 100%)">
-              <button data-t="waterfall" class="${st.b1Tab === 'waterfall' ? 'on' : ''}">10¹¹ → 90 / 36</button>
+              <button data-t="waterfall" class="${st.b1Tab === 'waterfall' ? 'on' : ''}">10¹¹ → 77 / 36</button>
               <button data-t="sos" class="${st.b1Tab === 'sos' ? 'on' : ''}">SOS Quartic Q₀</button>
               <button data-t="tuples" class="${st.b1Tab === 'tuples' ? 'on' : ''}">Active Tuples</button>
             </div>
@@ -119,17 +119,17 @@ window.StudioProofs = (() => {
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">Upper-Bound Cascade: 10¹¹ → 10,688 / 1,266 (Lean ℚ) → 90 (HJ<sub>sym</sub> ≤ 36)</span></div>
+          <div class="pane-head"><span class="pane-title">Upper-Bound Cascade: 10¹¹ → 10,688 / 1,266 (Lean ℚ) → 77 (HJ<sub>sym</sub> ≤ 36)</span></div>
           <div class="pane-body">
             <div class="thm-box gold" style="margin-top:0">
               <span class="thm-label">Verified Upper Bounds &amp; Bracket Ceilings (2026)</span>
-              <b>HJ(4, 2) ≤ 90</b> (Odd-Parity Zero-TV SDP; 91, 134, 136, 150 archived; exact <code>Φ*([4]⁴) = 1/15</code>), <b>HJ<sub>sym</sub>(4, 2) ≤ 36</b> (3D S₄-Block Odd-Parity Cholesky; 37 archived), <b>HJ<sub>sym</sub><sup>[20]</sup> ≤ 196 / 448 / 483</b> (Thms V / IVb / IV), pure Lean 4 zero-float <b>HJ(4, 2) ≤ 10,688</b> &amp; <b>HJ<sub>sym</sub> ≤ 1,266</b>, <b>κ<sub>sym</sub>(4,2) ≤ 19</b> &amp; <b>κ<sub>all</sub>(4,2) ≤ 45</b> (Lean 4).
+              <b>HJ(4, 2) ≤ 77</b> (6-Block [4]⁶ 4-Star RUP β*(6)≥1/13 + Odd-Parity Completion; 90, 91, 134, 136, 150 archived; exact <code>Φ*([4]⁴) = 1/15</code>), <b>HJ<sub>sym</sub>(4, 2) ≤ 36</b> (3D S₄-Block Odd-Parity Cholesky; brackets <b>K=35→36</b>, <b>30→37</b>), <b>HJ<sub>sym</sub><sup>[20]</sup> ≤ 196 / 448 / 483</b> (Thms V / IVb / IV), pure Lean 4 zero-float <b>HJ(4, 2) ≤ 10,688</b> &amp; <b>HJ<sub>sym</sub> ≤ 1,266</b>, <b>κ<sub>sym</sub>(4,2) ≤ 19</b> &amp; <b>κ<sub>all</sub>(4,2) ≤ 45</b> (Lean 4).
             </div>
             <p class="field-note" style="font-size:.77rem;color:var(--ink-2)">
               <b>Zero-Float Lean 4 Tier-1 Realizations:</b> Uniform simplex + exact Fejér realization gives <code>κ_all(4,2) ≤ 45</code> (<code>128,335</code>) and <code>HJ(4,2) ≤ 10,688</code> (<code>ExactFejerKappaAll.lean</code>), while T₂⁽⁴⁾ mod-4 parity + finite Fejér–Riesz SOS gives <code>κ_sym(4,2) ≤ 19</code> (<code>16,499</code> at <code>K=20</code>) and <code>HJ_sym(4,2) ≤ 1,266</code> (<code>SymmetricT2Parity.lean</code>).<br><br>
-              <b>Odd-Parity Zero-TV (u₂, u₃)-Slice SDP (HJ(4,2) ≤ HJ<sup>[88]</sup>(4,2) ≤ 90, Zero-Float Audited):</b> <code>683</code> EXACT-BOOL + <code>1,020</code> RANK1-ODD-PARITY + <code>367</code> NEWTON-SDP slices (<code>K_R = 88</code>, exact trace <code>0.044386586593 &lt; 2/45</code>) give:<br>
-              <code>LHS_lower = ${d.audit.n90.lhs_lower.toFixed(10)}</code> · <code>RHS = 44/90 (0.4888888889)</code> · <span class="ok"><b>EXACT Q MARGIN = +1.446446×10⁻⁵</b></span> (prior Thm III <code>n=91</code> margin <code>+8.199327×10⁻⁶</code> &amp; <code>n=134</code> <code>+8.8075e-5</code> archived; exact <code>Φ*([4]⁴) = 1/15</code> via 24 parity stars + 4 XOR witnesses).<br><br>
-              <b>Symmetric Bounds (HJ<sub>sym</sub>(4,2) ≤ 36 &amp; K=20 Theorems IV / IVb / V):</b> 3D <code>S₄</code>-block 10-SYT JM + <code>433</code> odd-parity orbits (84-bit audited) gives <code>HJ_sym(4,2) ≤ 36</code> (<span class="ok"><b>+2.220112×10⁻⁵</b></span> at <code>V = 9,139</code>; archived <code>37</code> <code>+1.004572×10⁻⁵</code>), plus brackets <code>K=35→37</code> (<span class="ok"><b>+3.244563×10⁻⁵</b></span>), <code>30→38</code> (<span class="ok"><b>+5.560292×10⁻⁵</b></span>), <code>25→45</code> (<span class="ok"><b>+1.559332×10⁻⁵</b></span>), <code>22→59</code> (<span class="ok"><b>+1.891609×10⁻⁵</b></span>); at fixed <code>K=20</code>, zero-excess Szegő (<b>Thm IV: ≤ 483</b>), finite-m Toeplitz (<b>Thm IVb: ≤ 448</b>), and 1D-slice zero-TV (<b>Thm V: ≤ 196</b>, <code>9,702</code> slices, 88-bit <span class="ok"><b>+2.972505×10⁻⁶</b></span>) tighten <code>16,499 → 196</code>.
+              <b>6-Block [4]⁶ 4-Star RUP + Odd-Parity Completion (HJ(4,2) ≤ 77, Zero-Float Audited):</b> <code>[4]⁶</code> subcube 4-star multi-line RUP cap <code>β*(6) ≥ 1/13</code> (<code>75</code> pts, <code>49</code> lines, <code>z=1/52</code>) + SDP-free odd-parity uniform completion across <code>568,395</code> active 6-block tuples (<code>float_lam = ${d.audit.n77.float_lam.toFixed(6)} &lt; lam_need = ${d.audit.n77.lam_need.toFixed(6)}</code>) gives:<br>
+              <span class="ok"><b>EXACT Q MARGIN = +2.786503×10⁻⁵</b></span> (<code>CERT_HJ42_D6_1OVER13_ODDPARITY_n77.json</code>; prior Odd-Parity Zero-TV <code>n=90</code> margin <code>+1.446446×10⁻⁵</code>, <code>n=91</code> <code>+8.199327×10⁻⁶</code> &amp; <code>n=134</code> <code>+8.8075e-5</code> archived; exact <code>Φ*([4]⁴) = 1/15</code> via 24 parity stars + 4 XOR witnesses).<br><br>
+              <b>Symmetric Bounds (HJ<sub>sym</sub>(4,2) ≤ 36 &amp; K=20 Theorems IV / IVb / V):</b> 3D <code>S₄</code>-block 10-SYT JM + <code>433</code> odd-parity orbits (84-bit audited) gives <code>HJ_sym(4,2) ≤ 36</code> (<span class="ok"><b>+2.220112×10⁻⁵</b></span> at <code>V = 9,139</code>), plus signed-parity brackets <code>K=35→36</code> (<span class="ok"><b>+3.448044×10⁻⁶</b></span>, <code>429</code> cut orbits), <code>30→37</code> (<span class="ok"><b>+1.018585×10⁻⁴</b></span>, <code>428</code> cut orbits), <code>25→45</code> (<span class="ok"><b>+1.559332×10⁻⁵</b></span>), <code>22→59</code> (<span class="ok"><b>+1.891609×10⁻⁵</b></span>); at fixed <code>K=20</code>, zero-excess Szegő (<b>Thm IV: ≤ 483</b>), finite-m Toeplitz (<b>Thm IVb: ≤ 448</b>), and 1D-slice zero-TV (<b>Thm V: ≤ 196</b>, <code>9,702</code> slices, 88-bit <span class="ok"><b>+2.972505×10⁻⁶</b></span>) tighten <code>16,499 → 196</code>.
             </p>
           </div>
         </div>
@@ -150,7 +150,7 @@ window.StudioProofs = (() => {
       const stages = d.audit.waterfall;
       const narrow = w < 540;
       const padL = narrow ? 162 : 244, padR = narrow ? 72 : 96, padT = 28, rowH = (h - padT - 26) / stages.length;
-      const maxLog = Math.log10(1e11), minLog = Math.log10(24);
+      const maxLog = Math.log10(1e11), minLog = Math.log10(20);
       const xLog = v => padL + ((Math.log10(v) - minLog) / (maxLog - minLog)) * (w - padL - padR);
 
       // Grid lines
@@ -167,10 +167,10 @@ window.StudioProofs = (() => {
         const y = padT + i * rowH + rowH * 0.18;
         const bh = rowH * 0.58;
         const barW = Math.max(8, xLog(s.n) - padL);
-        const isBest = s.n === 90 || s.n === 36 || s.n === 196 || s.n === 10688 || s.n === 1266;
-        const pulse = (s.n === 90 || s.n === 36) ? (0.85 + 0.15 * Math.sin(clock * 4)) : 1;
+        const isBest = s.n === 77 || s.n === 36 || s.n === 196 || s.n === 10688 || s.n === 1266;
+        const pulse = (s.n === 77 || s.n === 36) ? (0.85 + 0.15 * Math.sin(clock * 4)) : 1;
 
-        g.fillStyle = s.n === 90 ? '#f0a52b' : (s.n === 36 || s.n === 196) ? '#3dd697' : i === 0 ? '#f26d6d' : '#56b4e9';
+        g.fillStyle = s.n === 77 ? '#f0a52b' : (s.n === 36 || s.n === 196) ? '#3dd697' : i === 0 ? '#f26d6d' : '#56b4e9';
         g.globalAlpha = pulse;
         g.beginPath(); g.roundRect(padL, y, barW, bh, 4); g.fill();
         g.globalAlpha = 1;
@@ -186,7 +186,7 @@ window.StudioProofs = (() => {
         g.textAlign = 'left';
         g.fillText(s.label, padL + barW + 8, y + bh * 0.68);
       });
-      if (cap) cap.innerHTML = 'Log₁₀ descent from Lavrov (2016) <b>10¹¹</b> through <b>10,688 / 1,266</b> (Lean ℚ), <b>483 / 448 / 196</b> (Thms IV/IVb/V at <code>K=20</code>), and <b>134 / 91 / 48 / 37</b> (archived) down to <b>90</b> (Odd-Parity Zero-TV) and <b>36</b> (3D S₄-Block Odd-Parity).';
+      if (cap) cap.innerHTML = 'Log₁₀ descent from Lavrov (2016) <b>10¹¹</b> through <b>10,688 / 1,266</b> (Lean ℚ), <b>483 / 448 / 196</b> (Thms IV/IVb/V at <code>K=20</code>), and <b>134 / 91 / 90 / 48 / 37</b> (archived) down to <b>77</b> (6-Block 4-Star RUP) and <b>36</b> (3D S₄-Block Odd-Parity).';
     } else if (st.b1Tab === 'sos') {
       // Exact SOS Quartic Q0 vs Cauchy-Schwarz quadratic vs max(0, -t)
       const q0 = HJ.buildSOSQuartic(-1671 / 2500, 279 / 250, 233 / 50);
@@ -296,13 +296,14 @@ window.StudioProofs = (() => {
           </div>
         </div>
         <div class="pane">
-          <div class="pane-head"><span class="pane-title">16 Verified Zipper Certificates</span></div>
+          <div class="pane-head"><span class="pane-title">${HJ_DATA.zippers.length} Verified Zipper Certificates</span></div>
           <div class="pane-body">
             <select id="b2-sel" style="margin-bottom:10px">
               ${HJ_DATA.zippers.map((rec, i) => {
                 const badge = rec.status === 'demonstration' ? '(demonstration)'
-                  : rec.status.startsWith('valid_not') ? '(valid, below 24,686)'
-                  : rec.status.startsWith('valid_superseded') ? '(superseded by 107,236)'
+                  : rec.status.includes('superseded') ? '(superseded)'
+                  : rec.status.startsWith('valid_not') ? '(valid, non-record)'
+                  : rec.status.includes('census') ? '(census record)'
                   : '(record)';
                 return `<option value="${i}" ${i === st.zipIdx ? 'selected' : ''}>(t=${rec.t}, r=${rec.r}) m=${rec.m}, p=${rec.p} → HJ ≥ ${rec.HJ_lower_bound.toLocaleString()} ${badge}</option>`;
               }).join('')}
@@ -434,13 +435,13 @@ window.StudioProofs = (() => {
             <div class="thm-box gold" style="margin-top:0">
               <span class="thm-label">Decoupled Simplex Blow-Up (HJBounds.simplex_quotient_step)</span>
               <b>HJ<sub>sym</sub>(t, r) ≥ q · HJ<sub>sym</sub>(t, r − ⌈r / h⌉)</b><br>
-              Avoids arithmetic-progression restriction and division by (t − 1); 44 verified power-residue blocks (h = 3..9, incl. octic/nonic blocks up to N18_h9_19) upgrade blow-up lower bounds across 5 ≤ t ≤ 18, 3 ≤ r ≤ 9.
+              Avoids arithmetic-progression restriction and division by (t − 1); 142 verified power-residue blocks (h = 3..9, plus 110 Kneser co-arc &amp; 2 round-robin blocks across the 160-cell cascade) push lower bounds up to <b>HJ(18,9) ≥ 1.1935×10²⁵</b> and <b>HJ(22,9) ≥ 1.4257×10²⁸</b>.
             </div>
             <select id="b3-sel" style="margin-bottom:10px">
               ${HJ_DATA.blowups.map((b, i) => `<option value="${i}" ${i === st.buRecordIdx ? 'selected' : ''}>HJ(${b.t}, ${b.r}) ≥ ${b.HJ_str || b.HJ_lower_bound.toLocaleString()}  (q=${b.q}, h=${b.h} × ${b.base_HJ_str || b.base_HJ.toLocaleString()})</option>`).join('')}
             </select>
             <div class="info-line">
-              <b>Selected Record:</b> HJ(${rec.t}, ${rec.r}) ≥ <b class="ok">${rec.HJ_str || rec.HJ_lower_bound.toLocaleString()}</b>${rec.kappa_ow_lower_bound != null ? ` (κ<sub>ow</sub> ≥ ${rec.kappa_ow_str || rec.kappa_ow_lower_bound.toLocaleString()})` : ' (symmetric blow-up on T₁₆₁⁽³⁾)'}<br>
+              <b>Selected Record:</b> HJ(${rec.t}, ${rec.r}) ≥ <b class="ok">${rec.HJ_str || rec.HJ_lower_bound.toLocaleString()}</b>${(rec.kappa_ow_str != null || rec.kappa_ow_lower_bound != null) ? ` (κ<sub>ow</sub> ≥ ${rec.kappa_ow_str || rec.kappa_ow_lower_bound.toLocaleString()})` : ' (symmetric blow-up)'}<br>
               <b>Factorization:</b> Block <code>${rec.block_type}</code> (h=${rec.h}, q=${rec.q}) × base s=${rec.s_base_colours} coloring (HJ ≥ ${rec.base_HJ_str || rec.base_HJ.toLocaleString()})
             </div>
             <div style="margin-top:12px">
@@ -572,7 +573,7 @@ window.StudioProofs = (() => {
               Two rows x₁ &lt; x₂ in Block 1 force a mono line when colliding on both color pair (c, c') and the full frame pair (π₂, π₃) ∈ F₂ × F₃ (size C(n₂+1,2)·C(n₃+1,2)).
             </div>
             <div id="b4-table"></div>
-            <button class="btn btn-sm btn-good" id="b4-vbig" style="margin-top:10px">✓ Re-Verify All 5 Bounds via Exact BigInt</button>
+            <button class="btn btn-sm btn-good" id="b4-vbig" style="margin-top:10px">✓ Re-Verify All ${HJ_DATA.frames.length} Bounds via Exact BigInt</button>
             <div class="info-line" id="b4-bigres"></div>
           </div>
         </div>
@@ -586,7 +587,7 @@ window.StudioProofs = (() => {
         <tr><th>r</th><th>Verified Upper Bound</th><th>Comparison</th></tr>
         ${HJ_DATA.frames.map(f => `<tr><td>r=${f.r}</td><td><b>${f.upper_bound.length > 16 ? f.upper_bound.slice(0, 6) + '… (' + f.upper_bound.length + ' digits)' : Number(f.upper_bound).toLocaleString()}</b></td><td title="${String(f.note || '').replace(/"/g, '&quot;')}">${f.previous_best.length > 14 ? f.previous_best.slice(0, 5) + '…' : Number(f.previous_best).toLocaleString()}</td></tr>`).join('')}
       </table>
-      <p class="field-note" style="margin-top:8px">r = 2, 3: Conlon's scheme (66; 3³⁶+732). r = 4–6: initial frame bound before coordinate tightening (Conlon's scheme gives ≈1.1×10¹³⁰ at r = 4).</p>
+      <p class="field-note" style="margin-top:8px">r = 2, 3: Conlon's scheme (66; 3³⁶+732). r = 4–6: Push-8 coordinate-tightened frames (r=4 ≤ 21,985,372 [κ_all ≤ 21,667,260]; r=5 ≤ 3,240,153,710,238,132,174 [M=12 κ_all ≤ 3.2400887×10¹⁸]; Conlon's scheme gives ≈1.1×10¹³⁰ at r = 4).</p>
     `;
     $('b4-vbig').onclick = () => {
       const checks = HJ_DATA.frames.map(f => {
@@ -784,7 +785,7 @@ window.StudioProofs = (() => {
               `).join('')}
             </table>
             <div class="info-line" style="margin-top:10px">
-              <b>Scope &amp; Benchmark Note:</b> Statuses match <code>hj-vdw-reproducibility/docs/RESULTS_AND_TABLES.md</code> and Lean 4 <code>EquivariantSAT</code>. Non-transitive colour-preserving subgroups (<code>V₄′-inv</code>, <code>C₃-inv</code>, <code>S₃-inv</code>, <code>C₂ˢ-inv</code>) are omitted: no archived certificates exist in <code>hj-vdw-reproducibility</code>. <code>t22rot_independent.cnf</code> remains an open SAT benchmark without a checked proof trace.
+              <b>Scope &amp; Benchmark Note:</b> Statuses match <code>hj-vdw-reproducibility/docs/RESULTS_AND_TABLES.md</code> and Lean 4 <code>EquivariantSAT</code>. Non-transitive colour-preserving subgroups (<code>V₄′-inv</code>, <code>C₃-inv</code>, <code>S₃-inv</code>, <code>C₂ˢ-inv</code>) are omitted: no archived certificates exist in <code>hj-vdw-reproducibility</code>. For <code>HJ(4,2)</code> coordinate-free alphabets &amp; 3D-torus families, the 43-record <code>hj42_alphabet_and_torus_extinction_drup.json</code> suite audits 37 BDRUP UNSAT proofs (769,012 RUP steps) alongside 6 SAT/<code>ℤ₃³</code> witnesses; <code>t22rot_independent.cnf</code> remains an open SAT benchmark.
             </div>
           </div>
         </div>

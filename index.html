@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Hales–Jewett Explorer v2.14 · Research &amp; Initiation Studio</title>
-  <meta name="description" content="Interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and verified bounds (HJ(4,2) ≤ 90, Φ*([4]⁴)=1/15, Φ*_S5([4]⁵)=1/5, HJ_sym(4,2) ≤ 36, brackets K=35→37/30→38/25→45/22→59/20→196, Lean zero-float ≤ 10,688 &amp; 1,266, HJ_sym^±(3,3) ≤ HJ_sym(3,3) ≤ 376, HJ(3,3) ∈ [22, 571] with HJ^[554] ≤ 571, κ_all(3,3) = κ_sym(3,3) ≤ 137 &amp; HJ_sym^[138..300](3,3) ≤ 48,978..652, κ_sym^±(3,3) ≤ 58, τ_max(4,2) ∈ [13,16], τ_max(3,3) ∈ [13,40], τ_max(3,5) ≥ 41, Farkas HJ_off(8,2)≤8, Prime-Staircase ≤ 1,360, König refutation, 44 polychromatic blocks (h=3..9) up to HJ(18,9) ≥ 1.12×10²⁴, 19-module Lean 4 verified).">
+  <title>The Hales–Jewett Explorer v2.15 · Research &amp; Initiation Studio</title>
+  <meta name="description" content="Interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and verified bounds (HJ(4,2) ≤ 77, Φ*([4]⁴)=1/15, Φ*_S5([4]⁵)=1/5, HJ_sym(4,2) ≤ 36, brackets K=35→36/30→37/25→45/22→59/20→196, Lean zero-float ≤ 10,688 &amp; 1,266, HJ_sym^±(3,3) ≤ 150, HJ_sym(3,3) ≤ 332, HJ(3,3) ∈ [22, 571] with HJ^[554] ≤ 571, κ_all(3,3) = κ_sym(3,3) ≤ 135 &amp; HJ_sym^[136..300](3,3) ≤ 494,286..652, κ_sym^±(3,3) ≤ 58, τ_max(4,2) ∈ [13,16], τ_max(3,3) ∈ [13,40], τ_max(3,4) ≥ 37, τ_max(4,3) ≥ 163, HJ_sym^±(4,3) ≥ 164, Farkas HJ_off(8,2)≤8, Prime-Staircase ≤ 1,360, König refutation, 160-cell algebraic cascade up to HJ(18,9) ≥ 1.1935×10²⁵ and HJ(22,9) ≥ 1.4257×10²⁸, 20-module Lean 4 verified).">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="The Hales–Jewett Explorer v2.14">
-  <meta property="og:description" content="Explore 3D hypercubes, inspect bounds (HJ(4,2) ≤ 90, HJ_sym(4,2) ≤ 36, Φ*([4]⁴)=1/15, HJ_sym^± ≤ HJ_sym(3,3) ≤ 376, κ(3,3) ≤ 137, HJ(18,9) ≥ 1.12×10²⁴), verify record simplices up to 877,975 corners, or learn Ramsey theory from scratch.">
+  <meta property="og:title" content="The Hales–Jewett Explorer v2.15">
+  <meta property="og:description" content="Explore 3D hypercubes, inspect bounds (HJ(4,2) ≤ 77, HJ_sym(4,2) ≤ 36, Φ*([4]⁴)=1/15, HJ_sym^± ≤ 150, HJ_sym(3,3) ≤ 332, κ(3,3) ≤ 135, HJ(22,9) ≥ 1.4257×10²⁸), verify record simplices up to 877,975 corners, or learn Ramsey theory from scratch.">
   <meta property="og:url" content="https://ysmouhib.github.io/hales-jewett-explorer/">
   <meta property="og:image" content="https://ysmouhib.github.io/hales-jewett-explorer/social-card.png">
   <meta property="og:image:width" content="1280">
@@ -27,7 +27,7 @@
         <div class="brand-mark">HJ</div>
         <div class="brand-text">
           <span class="brand-title">The Hales–Jewett Explorer</span>
-          <span class="brand-sub">v2.14 · Research &amp; Initiation</span>
+          <span class="brand-sub">v2.15 · Research &amp; Initiation</span>
         </div>
       </div>
 
@@ -73,14 +73,14 @@
     <div class="hero-strip-inner">
       <div class="hero-metrics" role="region" aria-label="Current bounds">
         <span class="eyebrow" style="margin:0 4px 0 0;white-space:nowrap">Current bounds</span>
-        <button class="metric-pill gold" data-jump-tab="proofs" data-jump-sub="b1" title="Inspect HJ(4,2) ≤ 90 (Odd-Parity Zero-TV SDP), Φ*([4]⁴)=1/15, HJ_sym(4,2) ≤ 36 (3D S₄-Block Odd-Parity Cholesky), HJ_sym^[20] ≤ 196, and Lean ℚ ≤ 10,688 / 1,266">
-          <span class="dot-live"></span> 14 ≤ HJ(4,2) ≤ <b>90</b> (HJ<sub>sym</sub> ≤ <b>36</b>)
+        <button class="metric-pill gold" data-jump-tab="proofs" data-jump-sub="b1" title="Inspect HJ(4,2) ≤ 77 (6-Block [4]⁶ 4-Star RUP β*(6)≥1/13 + Odd-Parity), Φ*([4]⁴)=1/15, HJ_sym(4,2) ≤ 36 (3D S₄-Block Odd-Parity, brackets K=35→36, K=30→37, HJ_sym^[20] ≤ 196), and Lean ℚ ≤ 10,688 / 1,266">
+          <span class="dot-live"></span> 14 ≤ HJ(4,2) ≤ <b>77</b> (HJ<sub>sym</sub> ≤ <b>36</b>)
         </button>
-        <button class="metric-pill" data-jump-tab="simplex" data-jump-sub="T21_33" title="Inspect T₂₁⁽³⁾, HJ_sym^±(3,3) ≤ HJ_sym(3,3) ≤ 376 (T₁₀ s₇≥4), HJ(3,3) ≤ HJ^[554](3,3) ≤ 571, κ_all(3,3) = κ_sym(3,3) ≤ 137, κ_sym^±(3,3) ≤ 58, τ_max(3,3) ≤ 40">
-          <span class="dot-live"></span> 22 ≤ HJ(3,3) ≤ <b>571</b> (HJ<sub>sym</sub> ≤ <b>376</b> · κ ≤ <b>137</b>)
+        <button class="metric-pill" data-jump-tab="simplex" data-jump-sub="T21_33" title="Inspect T₂₁⁽³⁾, HJ_sym^±(3,3) ≤ 150, HJ_sym(3,3) ≤ 332 (Direct Slice SDPs), HJ(3,3) ≤ HJ^[554](3,3) ≤ 571, κ_all(3,3) = κ_sym(3,3) ≤ 135, κ_sym^±(3,3) ≤ 58, τ_max(3,3) ≤ 40">
+          <span class="dot-live"></span> 22 ≤ HJ(3,3) ≤ <b>571</b> (HJ<sub>sym</sub> ≤ <b>332</b> · HJ<sub>sym</sub><sup>±</sup> ≤ <b>150</b> · κ ≤ <b>135</b>)
         </button>
-        <button class="metric-pill violet" data-jump-tab="proofs" data-jump-sub="b3" title="Inspect decoupled simplex blow-up (44 polychromatic blocks, h=3..9 up to N18_h9_19)">
-          <span class="dot-live"></span> HJ(18,9) ≥ <b>1.12 × 10²⁴</b>
+        <button class="metric-pill violet" data-jump-tab="proofs" data-jump-sub="b3" title="Inspect 160-cell algebraic cascade (142 PR + 110 Kneser + 2 RRPal blocks, 23 zippers, 33 cyclotomic/2-orbit Rabung, up to HJ(18,9) ≥ 1.1935×10²⁵ and HJ(22,9) ≥ 1.4257×10²⁸)">
+          <span class="dot-live"></span> HJ(22,9) ≥ <b>1.43 × 10²⁸</b>
         </button>
         <button class="metric-pill" data-jump-tab="proofs" data-jump-sub="b6" title="Inspect S₄×ℤ₂ equivariant SAT atlas (64-cube C₄-flip &amp; 16-cube V₄-flip RUP; non-monotone classes) &amp; D≤13 one-weight scan">
           <span class="dot-live"></span> C₄-flip: <b>T₁₃ SAT (Lean) · T₁₄ UNSAT (64-cube RUP)</b>
@@ -103,7 +103,7 @@
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div>
-        <b>The Hales–Jewett Explorer v2.14</b> · Y. Mouhib (Independent Researcher · <code>ysmouhib@gmail.com</code>)
+        <b>The Hales–Jewett Explorer v2.15</b> · Y. Mouhib (Independent Researcher · <code>ysmouhib@gmail.com</code>)
         (<a href="https://arxiv.org/abs/2606.22155" target="_blank" rel="noopener">arXiv:2606.22155</a>,
          <a href="https://arxiv.org/abs/2607.02226" target="_blank" rel="noopener">arXiv:2607.02226</a>,
          <a href="https://arxiv.org/abs/2611.22205" target="_blank" rel="noopener">arXiv:2611.22205</a>,
