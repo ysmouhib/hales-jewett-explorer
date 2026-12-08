@@ -139,9 +139,9 @@ check('Bounds 2026: HJ(8,6) ≥ 1,745,308,218 blow-up formula',
 const bu125 = HJ.decoupledBlowupBound(31, 5, 5, 13705803448, 13705666378);
 check('Bounds 2026: HJ(12,5) ≥ 424,879,906,888 blow-up formula',
   bu125.hjBound === 424879906888 && bu125.kappaBound === 424875657748);
-const bu229 = 19n * 750361709400452552178436248n;
-check('Bounds 2026: BigInt N18_h9_19 gives HJ(22,9) ≥ 14,256,872,478,608,598,491,390,288,712',
-  bu229 === 14256872478608598491390288712n);
+const bu229 = 121n * 5196204577021228000061291143990232n;
+check('Bounds 2026: BigInt SWP_Pig_p11_h9_k2 gives HJ(22,9) ≥ 628,740,753,819,568,588,007,416,228,422,818,072',
+  bu229 === 628740753819568588007416228422818072n);
 let allBlowupsExact = HJ_DATA.blowups.length >= 116;
 for (const bu of HJ_DATA.blowups) {
   const sReq = bu.r - Math.ceil(bu.r / bu.h);
@@ -160,8 +160,9 @@ const chainMap = new Map();
 for (const c of HJ_DATA.blowup_chain) chainMap.set(`${c.t},${c.r}`, c);
 let chainOk = HJ_DATA.blowup_chain.length === 160 &&
   chainMap.get('6,7').HJ_str === '8872920' && chainMap.get('6,7').kappa_ow_str === null &&
-  chainMap.get('18,9').HJ_str === '11935270754389341983972666' &&
-  chainMap.get('22,9').HJ_str === '14256872478608598491390288712';
+  chainMap.get('10,2').HJ_str === '41750' &&
+  chainMap.get('18,9').HJ_str === '19815030943468272929043691410' &&
+  chainMap.get('22,9').HJ_str === '628740753819568588007416228422818072';
 for (const c of HJ_DATA.blowup_chain) {
   if (c.step && c.step.type === 'block') {
     const baseHJ = c.step.s === 1 ? 1n : BigInt(chainMap.get(`${c.t},${c.step.s}`).HJ_str);
