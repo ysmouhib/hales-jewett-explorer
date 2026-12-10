@@ -106,7 +106,7 @@ window.StudioProofs = (() => {
       <div class="proof-layout">
         <div class="pane">
           <div class="pane-head">
-            <span class="pane-title">HJ(4,2) ≤ 67 · HJ<sub>sym</sub>(4,2) ≤ 36 · HJ<sub>sym</sub><sup>[20]</sup> ≤ 196 · Lean ℚ ≤ 10,688 / 1,266</span>
+            <span class="pane-title">HJ(4,2) ≤ 67 · κ<sub>all</sub>(4,2) ≤ 34 · HJ<sub>sym</sub>(4,2) ≤ 36 · HJ<sub>sym</sub><sup>[20]</sup> ≤ 194 · Lean ℚ ≤ 10,688 / 1,266</span>
             <div class="seg" id="b1-seg" style="width:min(340px, 100%)">
               <button data-t="waterfall" class="${st.b1Tab === 'waterfall' ? 'on' : ''}">10¹¹ → 67 / 36</button>
               <button data-t="sos" class="${st.b1Tab === 'sos' ? 'on' : ''}">SOS Quartic Q₀</button>
@@ -123,13 +123,13 @@ window.StudioProofs = (() => {
           <div class="pane-body">
             <div class="thm-box gold" style="margin-top:0">
               <span class="thm-label">Verified Upper Bounds &amp; Bracket Ceilings (2026)</span>
-              <b>HJ(4, 2) ≤ 67</b> (2-Anchor Square-Parity Chain β*(2k+2)≥k/(11k+4) → 1/11 + Odd-Parity across 57,008 embeddings; 77, 90, 91, 134, 136, 150 archived; exact <code>Φ*([4]⁴) = 1/15</code> [`bal_min=1`]), <b>HJ<sub>sym</sub>(4, 2) ≤ 36</b> (3D S₄-Block Odd-Parity Cholesky; brackets <b>K=35→36</b>, <b>30→37</b>), <b>HJ<sub>sym</sub><sup>[20]</sup> ≤ 196 / 448 / 483</b> (Thms V / IVb / IV), pure Lean 4 zero-float <b>HJ(4, 2) ≤ 10,688</b> &amp; <b>HJ<sub>sym</sub> ≤ 1,266</b>, <b>κ<sub>sym</sub>(4,2) ≤ 19</b> &amp; <b>κ<sub>all</sub>(4,2) ≤ 45</b> (Lean 4).
+              <b>HJ(4, 2) ≤ 67</b> (2-Anchor Square-Parity Chain β*(2k+2)≥k/(11k+4) → 1/11 + Odd-Parity across 57,008 embeddings; 77, 90, 91, 134, 136, 150 archived; K=66→87, K=60→99; exact <code>Φ*([4]⁴) = 1/15</code> [`bal_min=1`]), <b>κ<sub>all</sub>(4,2) ≤ 34</b> (100% exact <code>int/Fraction</code> + Lean kernel, tightening 45), <b>HJ<sub>sym</sub>(4, 2) ≤ 36</b> (3D S₄-Block Odd-Parity Cholesky; brackets <b>K=35→36</b>, <b>30→37</b>, <b>25→44</b>, <b>22→58</b>), <b>HJ<sub>sym</sub><sup>[20]</sup> ≤ 194 / 196 / 448 / 483</b> (Wave-6 BW-20 DP + Thms V / IVb / IV), pure Lean 4 zero-float <b>HJ(4, 2) ≤ 10,688</b> &amp; <b>HJ<sub>sym</sub> ≤ 1,266</b>, <b>κ<sub>sym</sub>(4,2) ≤ 19</b>.
             </div>
             <p class="field-note" style="font-size:.77rem;color:var(--ink-2)">
-              <b>Zero-Float Lean 4 Tier-1 Realizations:</b> Uniform simplex + exact Fejér realization gives <code>κ_all(4,2) ≤ 45</code> (<code>128,335</code>) and <code>HJ(4,2) ≤ 10,688</code> (<code>ExactFejerKappaAll.lean</code>), while T₂⁽⁴⁾ mod-4 parity + finite Fejér–Riesz SOS gives <code>κ_sym(4,2) ≤ 19</code> (<code>16,499</code> at <code>K=20</code>) and <code>HJ_sym(4,2) ≤ 1,266</code> (<code>SymmetricT2Parity.lean</code>).<br><br>
+              <b>Zero-Float Lean 4 Tier-1 Realizations:</b> Uniform simplex + exact Fejér / Non-Uniform SOS (<code>KappaAll42Exact.lean</code> + <code>ExactFejerKappaAll.lean</code>) gives <code>κ_all(4,2) ≤ 34</code> (100% exact <code>int/Fraction</code>, zero float/SAT/Cholesky; archived <code>K=45 → 128,335</code>) and <code>HJ(4,2) ≤ 10,688</code>, while T₂⁽⁴⁾ mod-4 parity + finite Fejér–Riesz SOS gives <code>κ_sym(4,2) ≤ 19</code> (<code>16,499</code> at <code>K=20</code>) and <code>HJ_sym(4,2) ≤ 1,266</code> (<code>SymmetricT2Parity.lean</code>).<br><br>
               <b>2-Anchor Chain 1/11 + Odd-Parity Completion (HJ(4,2) ≤ 67, Zero-Float Audited):</b> Formalized <code>ChainParityTheorem.lean</code> (<code>chain_parity_master_Q_bound</code>, <code>odd_parity_1d_chain_bound</code>, <code>chain_total_2v2_ge_k_sq</code>) + exact 135-bit mass conservation across <code>${d.audit.n67.embeddings.toLocaleString()}</code> embeddings / <code>${d.audit.n67.orbits.toLocaleString()}</code> orbits (zero SAT/DRAT) gives:<br>
-              <span class="ok"><b>EXACT Q MARGIN = +2.389118×10⁻⁴</b></span> (<code>CERT_HJ42_CHAIN_1OVER11_n67.json</code>; archived <code>[4]⁶</code> 4-star <code>n=77</code> <code>+2.786503×10⁻⁵</code>, <code>n=90</code> <code>+1.446446×10⁻⁵</code>, <code>n=91</code> <code>+8.199327×10⁻⁶</code>; exact <code>Φ*([4]⁴) = 1/15</code> &amp; <code>bal_min([4]⁴) = 1</code>).<br><br>
-              <b>Symmetric Bounds (HJ<sub>sym</sub>(4,2) ≤ 36 &amp; K=20 Theorems IV / IVb / V):</b> 3D <code>S₄</code>-block 10-SYT JM + <code>433</code> odd-parity orbits (84-bit audited) gives <code>HJ_sym(4,2) ≤ 36</code> (<span class="ok"><b>+2.220112×10⁻⁵</b></span> at <code>V = 9,139</code>), plus signed-parity brackets <code>K=35→36</code> (<span class="ok"><b>+3.448044×10⁻⁶</b></span>, <code>429</code> cut orbits), <code>30→37</code> (<span class="ok"><b>+1.018585×10⁻⁴</b></span>, <code>428</code> cut orbits), <code>25→45</code> (<span class="ok"><b>+1.559332×10⁻⁵</b></span>), <code>22→59</code> (<span class="ok"><b>+1.891609×10⁻⁵</b></span>); at fixed <code>K=20</code>, zero-excess Szegő (<b>Thm IV: ≤ 483</b>), finite-m Toeplitz (<b>Thm IVb: ≤ 448</b>), and 1D-slice zero-TV (<b>Thm V: ≤ 196</b>, <code>9,702</code> slices, 88-bit <span class="ok"><b>+2.972505×10⁻⁶</b></span>) tighten <code>16,499 → 196</code>.
+              <span class="ok"><b>EXACT Q MARGIN = +2.389118×10⁻⁴</b></span> (<code>CERT_HJ42_CHAIN_1OVER11_n67.json</code>; Wave-6 <code>K=66 → ≤ 87</code>, <code>K=60 → ≤ 99</code>; archived <code>[4]⁶</code> 4-star <code>n=77</code> <code>+2.786503×10⁻⁵</code>, <code>n=90</code> <code>+1.446446×10⁻⁵</code>, <code>n=91</code> <code>+8.199327×10⁻⁶</code>; exact <code>Φ*([4]⁴) = 1/15</code> &amp; <code>bal_min([4]⁴) = 1</code>).<br><br>
+              <b>Symmetric Bounds (HJ<sub>sym</sub>(4,2) ≤ 36 &amp; K=20 Wave-6 / Thms IV–V):</b> 3D <code>S₄</code>-block 10-SYT JM + <code>433</code> odd-parity orbits (84-bit audited) gives <code>HJ_sym(4,2) ≤ 36</code> (<span class="ok"><b>+2.220112×10⁻⁵</b></span> at <code>V = 9,139</code>), plus signed-parity brackets <code>K=35→36</code> (<span class="ok"><b>+3.448044×10⁻⁶</b></span>, <code>429</code> cut orbits), <code>30→37</code> (<span class="ok"><b>+1.018585×10⁻⁴</b></span>, <code>428</code> cut orbits), <code>25→44</code> (Wave-6 1S Ozaki +6.661e-6; archived 45), <code>22→58</code> (Wave-6 1S Ozaki; archived 59); at fixed <code>K=20</code>, zero-excess Szegő (<b>Thm IV: ≤ 483</b>), finite-m Toeplitz (<b>Thm IVb: ≤ 448</b>), 1D-slice zero-TV (<b>Thm V: ≤ 196</b>, <code>9,702</code> slices, 88-bit <span class="ok"><b>+2.972505×10⁻⁶</b></span>), and Wave-6 BW-20 DP + 88-bit Cholesky (<b>≤ 194</b>, <code>2,250</code> slices, +8.609e-6) tighten <code>16,499 → 194</code>.
             </p>
           </div>
         </div>
@@ -167,26 +167,26 @@ window.StudioProofs = (() => {
         const y = padT + i * rowH + rowH * 0.18;
         const bh = rowH * 0.58;
         const barW = Math.max(8, xLog(s.n) - padL);
-        const isBest = s.n === 67 || s.n === 36 || s.n === 196 || s.n === 10688 || s.n === 1266;
+        const isBest = s.n === 67 || s.n === 36 || s.n === 194 || s.n === 196 || s.n === 10688 || s.n === 1266;
         const pulse = (s.n === 67 || s.n === 36) ? (0.85 + 0.15 * Math.sin(clock * 4)) : 1;
 
-        g.fillStyle = s.n === 67 ? '#f0a52b' : (s.n === 36 || s.n === 196) ? '#3dd697' : i === 0 ? '#f26d6d' : '#56b4e9';
+        g.fillStyle = s.n === 67 ? '#f0a52b' : (s.n === 36 || s.n === 194 || s.n === 196) ? '#3dd697' : i === 0 ? '#f26d6d' : '#56b4e9';
         g.globalAlpha = pulse;
         g.beginPath(); g.roundRect(padL, y, barW, bh, 4); g.fill();
         g.globalAlpha = 1;
 
-        g.fillStyle = (s.n === 36 || s.n === 196) ? '#3dd697' : isBest ? '#f0a52b' : '#ece8dc';
+        g.fillStyle = (s.n === 36 || s.n === 194 || s.n === 196) ? '#3dd697' : isBest ? '#f0a52b' : '#ece8dc';
         g.font = isBest ? `700 ${narrow ? 9 : 10.5}px ui-monospace, monospace` : `500 ${narrow ? 9 : 10.5}px Inter, sans-serif`;
         g.textAlign = 'right';
         const stLbl = (narrow && s.stage.length > 22) ? s.stage.slice(0, 21) + '…' : s.stage;
         g.fillText(stLbl, padL - 10, y + bh * 0.68);
 
-        g.fillStyle = (s.n === 36 || s.n === 196) ? '#3dd697' : isBest ? '#f0a52b' : '#b9c3d0';
+        g.fillStyle = (s.n === 36 || s.n === 194 || s.n === 196) ? '#3dd697' : isBest ? '#f0a52b' : '#b9c3d0';
         g.font = '700 10.5px ui-monospace, monospace';
         g.textAlign = 'left';
         g.fillText(s.label, padL + barW + 8, y + bh * 0.68);
       });
-      if (cap) cap.innerHTML = 'Log₁₀ descent from Lavrov (2016) <b>10¹¹</b> through <b>10,688 / 1,266</b> (Lean ℚ), <b>483 / 448 / 196</b> (Thms IV/IVb/V at <code>K=20</code>), and <b>134 / 91 / 90 / 77 / 48 / 37</b> (archived) down to <b>67</b> (2-Anchor Chain 1/11) and <b>36</b> (3D S₄-Block Odd-Parity).';
+      if (cap) cap.innerHTML = 'Log₁₀ descent from Lavrov (2016) <b>10¹¹</b> through <b>10,688 / 1,266</b> (Lean ℚ), <b>483 / 448 / 196 / 194</b> (<code>K=20</code>), and <b>134 / 91 / 90 / 77 / 48 / 37</b> (archived) down to <b>67</b> (2-Anchor Chain 1/11) and <b>36</b> (3D S₄-Block Odd-Parity).';
     } else if (st.b1Tab === 'sos') {
       // Exact SOS Quartic Q0 vs Cauchy-Schwarz quadratic vs max(0, -t)
       const q0 = HJ.buildSOSQuartic(-1671 / 2500, 279 / 250, 233 / 50);
