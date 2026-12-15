@@ -319,4 +319,74 @@ for (let bit = 0; bit < 79; bit++) {
 }
 check(`Lean Witnesses.lean ow42Bits (0,1,5,6) verified + bit-${owFlipBit} flip fails check`, ow42Ok(leanOwBits) && owFlipBit >= 0);
 
+// 9g. Browser Studio IIFE Evaluation & HJ_DATA UI Schema Integrity
+{
+  const fs = require('fs');
+  const path = require('path');
+  const vm = require('vm');
+  const jsDir = __dirname;
+  const stubEl = () => ({
+    style: {},
+    dataset: {},
+    classList: { toggle() {}, add() {}, remove() {}, contains: () => false },
+    addEventListener() {},
+    setAttribute() {},
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    getContext: () => null
+  });
+  const win = {
+    HJ,
+    HJ_DATA,
+    HJExtras: null,
+    location: { search: '', hash: '' },
+    history: { replaceState() {} },
+    document: {
+      documentElement: stubEl(),
+      activeElement: { tagName: 'BODY' },
+      addEventListener() {},
+      getElementById: () => null,
+      querySelector: () => null,
+      querySelectorAll: () => []
+    },
+    addEventListener() {},
+    dispatchEvent() {},
+    requestAnimationFrame: () => 1,
+    cancelAnimationFrame() {},
+    devicePixelRatio: 1,
+    URLSearchParams
+  };
+  win.window = win;
+  win.document = win.document;
+  const ctx = vm.createContext(Object.assign(Object.create(globalThis), win));
+  const uiFiles = [
+    'extras.js',
+    'renderer-3d.js',
+    'studio-learn.js',
+    'studio-cube.js',
+    'studio-simplex.js',
+    'studio-proofs.js',
+    'studio-graphs.js',
+    'studio-records.js',
+    'app.js'
+  ];
+  let allLoaded = true;
+  for (const fname of uiFiles) {
+    try {
+      const code = fs.readFileSync(path.join(jsDir, fname), 'utf8');
+      vm.runInContext(code, ctx, { filename: fname });
+    } catch (err) {
+      console.error(`[FAIL] Loading ${fname}: ${err.stack || err.message}`);
+      allLoaded = false;
+    }
+  }
+  const expectedGlobals = ['StudioLearn', 'StudioCube', 'StudioSimplex', 'StudioProofs', 'StudioGraphs', 'StudioRecords', 'HJApp'];
+  const globalsPresent = expectedGlobals.every(g => ctx.window[g] && typeof ctx.window[g] === 'object');
+  check('All 9 browser UI scripts parse & register window.* studios without error', allLoaded && globalsPresent);
+  const wf = HJ_DATA.hj42_upper && HJ_DATA.hj42_upper.audit && HJ_DATA.hj42_upper.audit.waterfall;
+  check('HJ_DATA v2.18.0 waterfall includes 67, 36, and Wave-7 192 milestones',
+    HJ_DATA.version === '2.18.0' && Array.isArray(wf) &&
+    wf.some(s => s.n === 67) && wf.some(s => s.n === 36) && wf.some(s => s.n === 192));
+}
+
 console.log(`\nAll ${ok} checks passed.`);

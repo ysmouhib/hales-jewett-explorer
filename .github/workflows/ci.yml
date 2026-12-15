@@ -13,7 +13,13 @@ jobs:
           node-version: "20"
       - name: Python verification battery (stdlib only)
         working-directory: python
-        run: python3 test_hj.py && python3 examples.py
+        run: python3 test_hj.py && python3 examples.py && python3 check_line_free.py --demo && python3 census_333.py
+      - name: JS syntax check across all browser & test scripts
+        run: |
+          for f in js/*.js; do
+            node --check "$f"
+            echo "[PASS] syntax OK: $f"
+          done
       - name: JS core and bounds checks
         run: node js/test-core.js
       - name: JS Rado & Gallai extras tests
