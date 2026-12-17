@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full Dataset &amp; Certificates · The Hales–Jewett Explorer</title>
+  <meta name="description" content="Complete directory of downloadable certificate archives, SHA-256 manifests, Zenodo DOIs, Lean 4 formalizations, and standalone verification scripts accompanying The Hales–Jewett Explorer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" style="text-decoration:none" title="Return to The Hales–Jewett Explorer">
+        <div class="brand-mark">HJ</div>
+        <div class="brand-text">
+          <span class="brand-title">The Hales–Jewett Explorer</span>
+          <span class="brand-sub">Full Dataset &amp; Certificate Directory</span>
+        </div>
+      </a>
+      <div class="top-actions" style="margin-left:auto">
+        <a class="btn btn-sm" href="index.html">← Back to Interactive Explorer</a>
+        <button class="icon-btn" id="btn-theme" title="Switch to Light theme" aria-label="Toggle theme">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell" style="max-width:1180px">
+    <div class="studio-header">
+      <div>
+        <span class="eyebrow">Open Mathematical Data · MIT License</span>
+        <h1>Full Dataset and Certificates</h1>
+        <p>The interactive Explorer curates representative witnesses in the browser, while the complete machine-checkable datasets are distributed across four primary versioned repositories on GitHub and archived permanently on Zenodo (plus the frozen <code>arXiv:2606.22155</code> companion archive). Every archive includes SHA-256 manifests, standalone verification scripts, and explicit provenance labels.</p>
+      </div>
+      <div class="btnrow">
+        <a class="btn btn-sm btn-primary" href="https://github.com/ysmouhib/hj-vdw-reproducibility" target="_blank" rel="noopener">Main Hales–Jewett Archive ↗</a>
+        <a class="btn btn-sm" href="https://github.com/ysmouhib/hj-vdw-reproducibility/blob/main/docs/BLUEPRINT.md" target="_blank" rel="noopener">Verification Blueprint ↗</a>
+      </div>
+    </div>
+
+    <!-- Four Primary Repositories -->
+    <div class="pane" style="margin-bottom:18px">
+      <div class="pane-head">
+        <span class="pane-title">Primary Certificate Repositories (4 Collections)</span>
+        <span class="badge badge-accent">GitHub + Zenodo DOIs</span>
+      </div>
+      <div class="pane-body" style="padding:0">
+        <div class="data-table-wrap" style="border:0;border-radius:0">
+          <table class="master">
+            <thead>
+              <tr>
+                <th>Repository</th>
+                <th>Contents &amp; Object Types</th>
+                <th>Download &amp; Archival Links</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-cell">
+                  <b><a href="https://github.com/ysmouhib/hj-vdw-reproducibility" target="_blank" rel="noopener">hj-vdw-reproducibility</a></b><br>
+                  <span class="field-note">Primary Hales–Jewett archive</span>
+                </td>
+                <td>
+                  Explicit simplex colourings (<code>T₂₁⁽³⁾</code>, <code>T₁₃⁽⁴⁾</code>), generalized Rabung, cyclic-zipper, power-residue, Kneser, and prime-power-shell constructions with blow-up cascades; off-diagonal Hales–Jewett witnesses &amp; DRUP proofs (e.g., <code>HJ_off(10, 2) ≥ 8</code>, <code>HJ_{sym,off}(4, 3) = 8</code>); exact-arithmetic SDP/SOS/Fejér/chain-parity upper-bound certificates (e.g., <code>HJ(4, 2) ≤ 67</code>, <code>HJ_sym(4, 2) ≤ 36</code>, <code>HJ(3, 3) ≤ 571</code>, <code>HJ(3, r) &lt; r^(2^r)</code>); strict-potential 2-copy witness <code>W_148 ⊆ ℤ₄⁴</code> (cardinality <code>148</code>, density <code>37/64 &gt; 9/16</code>, corner-free product level sets); and the 30-module Lean 4 library <code>HJBounds</code>.
+                </td>
+                <td style="white-space:nowrap">
+                  <a href="https://github.com/ysmouhib/hj-vdw-reproducibility/releases" target="_blank" rel="noopener">GitHub Releases ↗</a><br>
+                  <a href="https://github.com/ysmouhib/hj-vdw-reproducibility/blob/main/certificates/manifest.json" target="_blank" rel="noopener">SHA-256 manifest.json ↗</a><br>
+                  <a href="https://github.com/ysmouhib/hj-vdw-reproducibility/blob/main/docs/RESULTS_AND_TABLES.md" target="_blank" rel="noopener">Live Results &amp; Tables ↗</a><br>
+                  <a href="https://doi.org/10.5281/zenodo.24297573" target="_blank" rel="noopener">Zenodo 10.5281/zenodo.24297573 ↗</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-cell">
+                  <b><a href="https://github.com/ysmouhib/ramsey-vdw-upper-bounds" target="_blank" rel="noopener">ramsey-vdw-upper-bounds</a></b><br>
+                  <span class="field-note">Upper-bound dual certificates</span>
+                </td>
+                <td>
+                  Exact-integer Farkas LP duals, Flag-SDP certificates, rational Potts/Cepstral SOS duals, one- and two-sided pullback certificates for van der Waerden, Gallai, and Rado numbers, and split <code>.drup</code> proofs with a Python standard-library verifier and Lean 4 module <code>UpperBoundsFormal</code>.
+                </td>
+                <td style="white-space:nowrap">
+                  <a href="https://github.com/ysmouhib/ramsey-vdw-upper-bounds/releases" target="_blank" rel="noopener">GitHub Releases ↗</a><br>
+                  <a href="https://github.com/ysmouhib/ramsey-vdw-upper-bounds/blob/main/certificates/manifest.json" target="_blank" rel="noopener">SHA-256 manifest.json ↗</a><br>
+                  <a href="https://doi.org/10.5281/zenodo.24862350" target="_blank" rel="noopener">Zenodo 10.5281/zenodo.24862350 ↗</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-cell">
+                  <b><a href="https://github.com/ysmouhib/vdw-exact-research" target="_blank" rel="noopener">vdw-exact-research</a></b><br>
+                  <span class="field-note">Exact vdW, Rado &amp; Gallai</span>
+                </td>
+                <td>
+                  Explicit cyclic, palindromic, and off-diagonal avoidance colourings (including <code>W(5, 5) &gt; 98,741</code> and <code>G₃({0,2,5}) = 77</code>), standalone DRUP/LRAT refutations (such as cyclic <code>W_c(3, 4) = 75</code> [3-AP, 4 colours] and <code>pdw_odd(5, 3) = 67</code>), and Lean 4 modules (<code>VdwCerts</code>, <code>ExactSmallVdw</code>, <code>ClassicDiagonal</code>).
+                </td>
+                <td style="white-space:nowrap">
+                  <a href="https://github.com/ysmouhib/vdw-exact-research/releases" target="_blank" rel="noopener">GitHub Releases ↗</a><br>
+                  <a href="https://github.com/ysmouhib/vdw-exact-research/blob/main/certificates/manifest.json" target="_blank" rel="noopener">SHA-256 manifest.json ↗</a><br>
+                  <a href="https://doi.org/10.5281/zenodo.24861906" target="_blank" rel="noopener">Zenodo 10.5281/zenodo.24861906 ↗</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-cell">
+                  <b><a href="https://github.com/ysmouhib/ramsey-bounds-repo" target="_blank" rel="noopener">ramsey-bounds-repo</a></b><br>
+                  <span class="field-note">Book &amp; diagonal Ramsey graphs</span>
+                </td>
+                <td>
+                  Explicit JSON graph adjacency certificates for exact book Ramsey numbers (<code>R(B₂₀,B₂₂) = 85</code>, <code>R(B₂₁,B₂₃) = 89</code>, <code>R(B₂₂,B₂₄) = 93</code>), diagonal lower bounds (<code>R(5,5) ≥ 43</code> through <code>R(9,9)</code>), and <code>R(K₄ − e, K_m)</code> graphs, paired with pure-kernel Lean 4 proofs (<code>RamseyProofs</code>).
+                </td>
+                <td style="white-space:nowrap">
+                  <a href="https://github.com/ysmouhib/ramsey-bounds-repo/releases" target="_blank" rel="noopener">GitHub Releases ↗</a><br>
+                  <a href="https://doi.org/10.5281/zenodo.24861908" target="_blank" rel="noopener">Zenodo 10.5281/zenodo.24861908 ↗</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notation Conventions -->
+    <div class="pane" style="margin-bottom:18px">
+      <div class="pane-head"><span class="pane-title">Notation Conventions</span></div>
+      <div class="pane-body">
+        <ul style="margin:0;padding-left:18px;line-height:1.65;font-size:.86rem">
+          <li><b>Diagonal &amp; Symmetric Hales–Jewett:</b> <code>HJ(t, r)</code> denotes the Hales–Jewett number on <code>[t]^n</code> with <code>r</code> colours, <code>HJ_sym(t, r) = HJ_ow(t, r)</code> its coordinate-symmetric / per-dimension one-weight quotient on <code>T_n^(t)</code>, and superscript <code>[K]</code> restricts active-coordinate multiplicity (<code>1 ≤ |γ| ≤ K</code>).</li>
+          <li><b>Bracket Ceilings:</b> <code>κ_all(t, r) = sup{K : HJ^[K](t, r) = ∞}</code>, <code>κ_sym(t, r) = sup{K : HJ_sym^[K](t, r) = ∞}</code>, and <code>κ_ow(t, r)</code> (<code>κ_ow^fix</code>) denotes the <em>fixed-weight</em> one-weight ceiling (a single dimension-independent weight vector <code>ω ∈ ℤ^t</code> and palette <code>χ</code> valid for all <code>n ≥ 1</code>, so <code>κ_ow ≤ κ_sym ≤ κ_all</code>).</li>
+          <li><b>Off-Diagonal Hales–Jewett:</b> <code>HJ_off(t_1, …, t_r)</code> and <code>HJ_{sym,off}(t_1, …, t_r)</code> denote off-diagonal thresholds on <code>[max_i t_i]^n</code> with <code>r</code> colours where colour <code>i</code> avoids contiguous combinatorial <code>t_i</code>-lines (kept distinct from diagonal <code>HJ(t, r)</code>).</li>
+          <li><b>Van der Waerden:</b> In <code>hj-vdw-reproducibility</code>, <code>vdw-exact-research</code>, and <code>arXiv:2611.22205</code>, <code>W(r, k)</code> lists <code>r</code> colours first and progression length <code>k</code> second (whereas the interactive Explorer uses <code>W(t; r)</code> for length <code>t</code>, <code>r</code> colours, and cyclic <code>W_c(k, r)</code> lists progression length <code>k</code> first and <code>r</code> colours second).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Companion Archives & Papers -->
+    <div class="twocol" style="margin-bottom:18px">
+      <div class="pane">
+        <div class="pane-head"><span class="pane-title">Companion Repositories &amp; Preprints</span></div>
+        <div class="pane-body">
+          <ul style="margin:0;padding-left:18px;line-height:1.7">
+            <li><b><a href="https://github.com/ysmouhib/hj-certificates" target="_blank" rel="noopener">hj-certificates</a></b> (<a href="https://doi.org/10.5281/zenodo.21537624" target="_blank" rel="noopener">Zenodo DOI</a>): Frozen companion archive to <a href="https://arxiv.org/abs/2606.22155" target="_blank" rel="noopener">arXiv:2606.22155</a> (simplex witnesses, Gallai/Rado certificates, <code>drat-trim</code> refutation, stdlib verifiers).</li>
+            <li><b><a href="https://github.com/ysmouhib/hales-jewett-explorer" target="_blank" rel="noopener">hales-jewett-explorer</a></b> (<a href="https://doi.org/10.5281/zenodo.24861932" target="_blank" rel="noopener">Zenodo DOI</a>): Source code for this interactive web studio, curated witness bundle (<code>js/data-2026.js</code>), and dependency-free Python/JS verifiers.</li>
+            <li><b>Associated arXiv preprints:</b>
+              <a href="https://arxiv.org/abs/2606.22155" target="_blank" rel="noopener">arXiv:2606.22155</a> ·
+              <a href="https://arxiv.org/abs/2607.02226" target="_blank" rel="noopener">arXiv:2607.02226</a> ·
+              <a href="https://arxiv.org/abs/2611.22205" target="_blank" rel="noopener">arXiv:2611.22205</a> ·
+              <a href="https://arxiv.org/abs/2612.00469" target="_blank" rel="noopener">arXiv:2612.00469</a>.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head"><span class="pane-title">Verification Tiers &amp; Formalization Scope</span></div>
+        <div class="pane-body">
+          <p class="field-note" style="margin-top:0;font-size:.82rem;color:var(--ink-2)">Every bound in the archive is tagged with its exact trust boundary (see <a href="https://github.com/ysmouhib/hj-vdw-reproducibility/blob/main/lean/README.md#scope-boundary" target="_blank" rel="noopener"><code>lean/README.md#scope-boundary</code></a> and <a href="https://github.com/ysmouhib/hj-vdw-reproducibility/blob/main/docs/BLUEPRINT.md" target="_blank" rel="noopener"><code>docs/BLUEPRINT.md</code></a>):</p>
+          <ul style="margin:0;padding-left:18px;line-height:1.65;font-size:.86rem">
+            <li><b>Lean 4 Kernel (Tier 1):</b> Pure-kernel modules (zero <code>sorry</code>, zero <code>native_decide</code>) formalizing core combinatorial reductions, algebraic identities, simplex/one-weight/off-diagonal lifts, finite hypergraph Ramsey (<code>κ_all(3,r) = κ_sym(3,r)</code>), structural SDP/SOS bridges, and selected integer recurrences/Fejér bounds.</li>
+            <li><b>Lean 4 Computational Checks (Tier 2):</b> <code>AlgebraicCertificates.lean</code> (<code>native_decide</code>), isolated in a separate build target and cross-checked in Python and C.</li>
+            <li><b>Exact-Arithmetic Auditors:</b> Standalone arbitrary-precision Python <code>int</code> / <code>Fraction</code> scripts verifying large SDP/SOS/chain-parity certificates and witnesses without floating-point trust.</li>
+            <li><b>Proof-Trace Replay vs. Solver Reports:</b> Archived DRUP/BDRUP traces are replayed by deterministic 2WL checkers; solver-only SAT case splits and external LRAT campaign ledgers are explicitly labelled as such.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Start Commands -->
+    <div class="pane">
+      <div class="pane-head"><span class="pane-title">Download &amp; Independent Local Verification</span></div>
+      <div class="pane-body">
+        <pre><code># 1. Clone and verify the primary Hales–Jewett certificate archive &amp; Lean 4 library
+git clone https://github.com/ysmouhib/hj-vdw-reproducibility.git
+cd hj-vdw-reproducibility
+python3 code/verify_all.py
+cd lean &amp;&amp; lake build HJBounds
+
+# 2. Clone and verify the companion upper-bound, exact vdW/Rado, and graph Ramsey archives
+git clone https://github.com/ysmouhib/ramsey-vdw-upper-bounds.git
+git clone https://github.com/ysmouhib/vdw-exact-research.git
+git clone https://github.com/ysmouhib/ramsey-bounds-repo.git</code></pre>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <b>The Hales–Jewett Explorer</b> · Y. Mouhib (Independent Researcher · <code>ysmouhib@gmail.com</code>) ·
+        <a href="index.html">Interactive Explorer</a> ·
+        <a href="https://github.com/ysmouhib/hj-vdw-reproducibility" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://doi.org/10.5281/zenodo.24861932" target="_blank" rel="noopener">Zenodo DOI</a>
+      </div>
+      <div>All datasets &amp; verification code released under the MIT License.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let theme = 'dark';
+      const qTheme = (new URLSearchParams(window.location.search || '').get('theme') || '').toLowerCase();
+      if (qTheme === 'light' || qTheme === 'dark') theme = qTheme;
+      const apply = t => {
+        theme = t;
+        document.documentElement.setAttribute('data-theme', theme);
+        const b = document.getElementById('btn-theme');
+        if (b) {
+          b.textContent = theme === 'dark' ? '☀' : '☾';
+          b.title = theme === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme';
+        }
+      };
+      apply(theme);
+      const btn = document.getElementById('btn-theme');
+      if (btn) btn.onclick = () => apply(theme === 'dark' ? 'light' : 'dark');
+    })();
+  </script>
+</body>
+</html>

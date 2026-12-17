@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Hales–Jewett Explorer v2.18 · Research &amp; Initiation Studio</title>
-  <meta name="description" content="Interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and verified bounds (HJ(4,2) ≤ 67, κ_all(4,2) ≤ 34, κ_sym(4,2) ≤ 18 [Lean ≤ 19], HJ^[64..62] ≤ 68, HJ^[60] ≤ 69, Φ*([4]⁴)=1/15, Φ*_S5([4]⁵)=1/5, HJ_sym(4,2) ≤ 36, brackets K=35→36/30→37/25→44/22→58/20→192, Lean zero-float ≤ 10,688 &amp; 1,266, 530/530 T₁₄ D≤20 LRAT, HJ_sym^±(3,3) ≤ 144, HJ_sym(3,3) ≤ 229 [Exact+CaDiCaL; BDRUP ≤ 332], HJ(3,3) ∈ [22, 571] with HJ^[465..554] ≤ 92,988..571, κ_all(3,3) = κ_sym(3,3) ≤ 132 [Exact+CaDiCaL; BDRUP ≤ 135], κ_sym^±(3,3) ≤ 58, τ_max(4,2) ∈ [13,16], τ_max(3,3) ∈ [13,40], τ_max(3,4) ≥ 37, τ_max(4,3) ≥ 163, HJ_sym^±(4,3) ≥ 164, Z_4^4 148/256=37/64, HJ(3,r) &lt; r^{(0.9333+o(1))r}, Farkas HJ_off(8,2)≤8, Prime-Staircase ≤ 1,360, König refutation, 160-cell algebraic cascade up to HJ(22,2) ≥ 1.732×10¹¹, HJ(18,9) ≥ 1.9815×10²⁸ and HJ(22,9) ≥ 6.2874×10³⁵, 30-module Lean 4 verified).">
+  <meta name="description" content="Interactive research companion and initiation studio for the Hales–Jewett theorem, Ramsey theory, and verified bounds (HJ(4,2) ≤ 67, κ_all(4,2) ≤ 34, κ_sym(4,2) ≤ 18 [Lean ≤ 19], HJ^[64..62] ≤ 68, HJ^[60] ≤ 69, Φ*([4]⁴)=1/15, Φ*_S5([4]⁵)=1/5, HJ_sym(4,2) ≤ 36, brackets K=35→36/30→37/25→44/22→58/20→192, Lean zero-float ≤ 10,688 &amp; 1,266, 530/530 T₁₄ D≤20 LRAT, HJ_sym^±(3,3) ≤ 144, HJ_sym(3,3) ≤ 229 [Exact+CaDiCaL; BDRUP ≤ 332], HJ(3,3) ∈ [22, 571] with HJ^[465..554] ≤ 92,988..571, κ_all(3,3) = κ_sym(3,3) ≤ 132 [Exact+CaDiCaL; BDRUP ≤ 135], κ_sym^±(3,3) ≤ 58, τ_max(4,2) ∈ [13,16], τ_max(3,3) ∈ [13,40], τ_max(3,4) ≥ 37, τ_max(4,3) ≥ 163, HJ_sym^±(4,3) ≥ 164, Z_4^4 strict-potential W_148 (|W_148|=148, density 37/64), HJ(3,r) &lt; r^(2^r), Farkas HJ_off(8,2)≤8, Prime-Staircase ≤ 1,360, König refutation, 160-cell algebraic cascade up to HJ(22,2) ≥ 1.732×10¹¹, HJ(18,9) ≥ 1.9815×10²⁸ and HJ(22,9) ≥ 6.2874×10³⁵, 30-module Lean 4 verified).">
   <meta property="og:type" content="website">
   <meta property="og:title" content="The Hales–Jewett Explorer v2.18">
   <meta property="og:description" content="Explore 3D hypercubes, inspect bounds (HJ(4,2) ≤ 67, κ_all(4,2) ≤ 34, κ_sym(4,2) ≤ 18, HJ_sym(4,2) ≤ 36, Φ*([4]⁴)=1/15, HJ_sym^± ≤ 144, HJ_sym(3,3) ≤ 229 [BDRUP ≤ 332], κ(3,3) ≤ 132 [BDRUP ≤ 135], HJ(22,9) ≥ 6.2874×10³⁵), verify record simplices up to 877,975 corners, or learn Ramsey theory from scratch.">
@@ -59,6 +59,7 @@
       </nav>
 
       <div class="top-actions">
+        <a class="btn btn-sm btn-primary" href="datasets.html" style="white-space:nowrap" title="Browse all four certificate repositories, manifests, Zenodo DOIs, and verification commands">Full dataset &amp; certificates</a>
         <div class="mode-switch" role="group" aria-label="Audience mode">
           <button class="mode-btn on" data-mode="beginner">Initiation</button>
           <button class="mode-btn" data-mode="research">Research</button>
@@ -103,7 +104,8 @@
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div>
-        <b>The Hales–Jewett Explorer v2.18</b> · Y. Mouhib (Independent Researcher · <code>ysmouhib@gmail.com</code>)
+        <b>The Hales–Jewett Explorer v2.18</b> · Y. Mouhib (Independent Researcher · <code>ysmouhib@gmail.com</code>) ·
+        <a href="datasets.html"><b>Full dataset and certificates</b></a>
         (<a href="https://arxiv.org/abs/2606.22155" target="_blank" rel="noopener">arXiv:2606.22155</a>,
          <a href="https://arxiv.org/abs/2607.02226" target="_blank" rel="noopener">arXiv:2607.02226</a>,
          <a href="https://arxiv.org/abs/2611.22205" target="_blank" rel="noopener">arXiv:2611.22205</a>,
