@@ -33,7 +33,7 @@
       <div>
         <span class="eyebrow">Open Mathematical Data · MIT License</span>
         <h1>Full Dataset and Certificates</h1>
-        <p>The interactive Explorer curates representative witnesses in the browser, while the complete machine-checkable datasets are distributed across four primary versioned repositories on GitHub and archived permanently on Zenodo (plus the frozen <code>arXiv:2606.22155</code> companion archive). Every archive includes SHA-256 manifests, standalone verification scripts, and explicit provenance labels.</p>
+        <p>The interactive Explorer curates representative witnesses in the browser, while the complete machine-checkable datasets are distributed across six primary versioned repositories on GitHub and archived permanently on Zenodo (plus the frozen <code>arXiv:2606.22155</code> companion archive). Every archive includes SHA-256 manifests, standalone verification scripts, and explicit provenance labels.</p>
       </div>
       <div class="btnrow">
         <a class="btn btn-sm btn-primary" href="https://github.com/ysmouhib/hj-vdw-reproducibility" target="_blank" rel="noopener">Main Hales–Jewett Archive ↗</a>
@@ -41,10 +41,10 @@
       </div>
     </div>
 
-    <!-- Four Primary Repositories -->
+    <!-- Six Primary Repositories -->
     <div class="pane" style="margin-bottom:18px">
       <div class="pane-head">
-        <span class="pane-title">Primary Certificate Repositories (4 Collections)</span>
+        <span class="pane-title">Primary Certificate Repositories (6 Collections)</span>
         <span class="badge badge-accent">GitHub + Zenodo DOIs</span>
       </div>
       <div class="pane-body" style="padding:0">
@@ -64,7 +64,7 @@
                   <span class="field-note">Primary Hales–Jewett archive</span>
                 </td>
                 <td>
-                  Explicit simplex colourings (<code>T₂₁⁽³⁾</code>, <code>T₁₃⁽⁴⁾</code>), generalized Rabung, cyclic-zipper, power-residue, Kneser, and prime-power-shell constructions with blow-up cascades; off-diagonal Hales–Jewett witnesses &amp; DRUP proofs (e.g., <code>HJ_off(10, 2) ≥ 8</code>, <code>HJ_{sym,off}(4, 3) = 8</code>); exact-arithmetic SDP/SOS/Fejér/chain-parity upper-bound certificates (e.g., <code>HJ(4, 2) ≤ 67</code>, <code>HJ_sym(4, 2) ≤ 36</code>, <code>HJ(3, 3) ≤ 571</code>, <code>HJ(3, r) &lt; r^(2^r)</code>); strict-potential 2-copy witness <code>W_148 ⊆ ℤ₄⁴</code> (cardinality <code>148</code>, density <code>37/64 &gt; 9/16</code>, corner-free product level sets); and the 30-module Lean 4 library <code>HJBounds</code>.
+                  Explicit simplex colourings (<code>T₂₁⁽³⁾</code>, <code>T₁₃⁽⁴⁾</code>), generalized Rabung, cyclic-zipper, power-residue, Kneser, and prime-power-shell constructions with blow-up cascades; off-diagonal Hales–Jewett witnesses &amp; DRUP proofs (e.g., <code>HJ_off(10, 2) ≥ 8</code>, <code>HJ_{sym,off}(4, 3) = 8</code>); exact-arithmetic SDP/SOS/Fejér/chain-parity upper-bound certificates (e.g., <code>HJ(4, 2) ≤ 67</code>, <code>HJ_sym(4, 2) ≤ 36</code>, <code>HJ(3, 3) ≤ 571</code>, <code>HJ(3, r) &lt; r^(2^r)</code>); strict-potential 2-copy witness <code>W_148 ⊆ ℤ₄⁴</code> (cardinality <code>148</code>, density <code>37/64 &gt; 9/16</code>, corner-free product level sets); Zero-SAT <code>F₂</code>-cohomology forcing grammar (<code>κ_sym(4, 2) ≤ 17</code>, <code>κ_all(4, 2) ≤ 33</code>, <code>CHJ_sym(3, 3) = 8</code>); and the 38-module Lean 4 library <code>HJBounds</code> (<code>274</code> SHA-256-indexed files).
                 </td>
                 <td style="white-space:nowrap">
                   <a href="https://github.com/ysmouhib/hj-vdw-reproducibility/releases" target="_blank" rel="noopener">GitHub Releases ↗</a><br>
@@ -111,7 +111,34 @@
                 </td>
                 <td style="white-space:nowrap">
                   <a href="https://github.com/ysmouhib/ramsey-bounds-repo/releases" target="_blank" rel="noopener">GitHub Releases ↗</a><br>
+                  <a href="https://github.com/ysmouhib/ramsey-bounds-repo/blob/main/certificates/manifest.json" target="_blank" rel="noopener">SHA-256 manifest.json ↗</a><br>
                   <a href="https://doi.org/10.5281/zenodo.24861908" target="_blank" rel="noopener">Zenodo 10.5281/zenodo.24861908 ↗</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-cell">
+                  <b><a href="https://github.com/ysmouhib/poly-vdw-upper-bounds" target="_blank" rel="noopener">poly-vdw-upper-bounds</a></b><br>
+                  <span class="field-note">Polynomial Ramsey &amp; hyperbola</span>
+                </td>
+                <td>
+                  Zero-float integer Fejér–Riesz SOS certificates (<code>32</code> bounds incl. <code>W_{a²+2b²}(3,3) ≤ 111,941</code>, 2D tensor-product <code>R_{n²}(2) ≤ 3,838,974</code>, pure-square Hilbert cubes <code>H_{n²}(2,2) ≤ 18,387,611</code>), <code>18</code> standalone 2WL-DRUP proofs (<code>W_{a²+2b²}(3,3) = 106</code>, <code>H_{n²}(2,2) = 129</code>), positive-integer Farkas barriers sealing <code>(5,2), (3,4), (4,3)</code> outside <code>(k−2)(r−1) ≤ 2</code>, even-<code>2m</code> Frobenius covers, and the 10-module <code>Init</code>-only Lean 4.35.0 library <code>PolyVdw</code>.
+                </td>
+                <td style="white-space:nowrap">
+                  <a href="https://github.com/ysmouhib/poly-vdw-upper-bounds/releases" target="_blank" rel="noopener">GitHub Releases ↗</a><br>
+                  <a href="https://github.com/ysmouhib/poly-vdw-upper-bounds/blob/main/manifest.json" target="_blank" rel="noopener">SHA-256 manifest.json ↗</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono-cell">
+                  <b><a href="https://github.com/ysmouhib/graham-rothschild-ramsey-bridge" target="_blank" rel="noopener">graham-rothschild-ramsey-bridge</a></b><br>
+                  <span class="field-note">Graham–Rothschild &amp; 3-uniform Ramsey</span>
+                </td>
+                <td>
+                  Exact thresholds and constructive witnesses for Graham–Rothschild parameter words, Boolean lattice collapse, Deuber <code>(m,p,c)</code>-sets, Folkman walls, and 3-uniform hypergraph Ramsey numbers (<code>R_3(4,4) ≥ 13</code>, <code>r_3(K_4^-) ≥ 13</code>, flag-SOS &amp; cherry caps <code>R_3(4,4) ≤ 19</code>, <code>19</code> standalone 2WL-DRUP proofs), paired with 12 <code>Init</code>-only Lean 4.35.0 modules (<code>396</code> theorems).
+                </td>
+                <td style="white-space:nowrap">
+                  <a href="https://github.com/ysmouhib/graham-rothschild-ramsey-bridge/releases" target="_blank" rel="noopener">GitHub Releases ↗</a><br>
+                  <a href="https://github.com/ysmouhib/graham-rothschild-ramsey-bridge/blob/main/manifest.json" target="_blank" rel="noopener">SHA-256 manifest.json ↗</a>
                 </td>
               </tr>
             </tbody>
@@ -178,7 +205,9 @@ cd lean &amp;&amp; lake build HJBounds
 # 2. Clone and verify the companion upper-bound, exact vdW/Rado, and graph Ramsey archives
 git clone https://github.com/ysmouhib/ramsey-vdw-upper-bounds.git
 git clone https://github.com/ysmouhib/vdw-exact-research.git
-git clone https://github.com/ysmouhib/ramsey-bounds-repo.git</code></pre>
+git clone https://github.com/ysmouhib/ramsey-bounds-repo.git
+git clone https://github.com/ysmouhib/poly-vdw-upper-bounds.git
+git clone https://github.com/ysmouhib/graham-rothschild-ramsey-bridge.git</code></pre>
       </div>
     </div>
   </main>

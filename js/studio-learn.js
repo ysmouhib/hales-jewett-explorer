@@ -112,10 +112,10 @@ window.StudioLearn = (() => {
       heading: 'Where the Field Stands Today',
       prose: `
         <p>For sixty years, explicit Hales–Jewett upper bounds were astronomical: Hales–Jewett’s original proof grew like the Ackermann function, Shelah (1988) brought it down to primitive-recursive towers, Lavrov (2016) proved <b>HJ(4, 2) ≤ 10¹¹</b>, and Conlon (2022) proved <b>HJ(3, 3) ≤ 3³⁶ + 732 ≈ 1.50 × 10¹⁷</b>.</p>
-        <p>Recent algebraic, spectral, SAT, and Lean 4 work by Y. Mouhib (<code>arXiv:2606.22155v2</code>, <code>2611.22205</code>, and <code>2612.00469</code>, with open archives in <code>hj-vdw-reproducibility v2.18.0</code>) narrows both sides dramatically:</p>
+        <p>Recent algebraic, spectral, SAT, and Lean 4 work by Y. Mouhib (<code>arXiv:2606.22155v2</code>, <code>2611.22205</code>, and <code>2612.00469</code>, with open archives in <code>hj-vdw-reproducibility v3.0.0</code>) narrows both sides dramatically:</p>
         <div class="thm-box violet">
           <span class="thm-label">Headline Frontier Ranges (2026)</span>
-          • <b>Two-colour four-letter words:</b> <b>14 ≤ HJ(4, 2) ≤ 67</b>, with symmetric ceiling <b>HJ<sub>sym</sub>(4, 2) ≤ 36</b>, restricted-bracket ceiling <b>κ<sub>all</sub>(4, 2) ≤ 34</b> (<code>κ<sub>sym</sub>(4, 2) ≤ 18</code>), and pure Lean 4 rational baselines (<code>≤ 10,688</code> / <code>1,266</code>).<br>
+          • <b>Two-colour four-letter words:</b> <b>14 ≤ HJ(4, 2) ≤ 67</b>, with symmetric ceiling <b>HJ<sub>sym</sub>(4, 2) ≤ 36</b>, restricted-bracket ceiling <b>κ<sub>all</sub>(4, 2) ≤ 33</b> (pure Lean Zero-SAT <code>κ<sub>sym</sub>(4, 2) ≤ 17</code>), and pure Lean 4 rational baselines (<code>≤ 10,688</code> / <code>1,266</code>).<br>
           • <b>Three-colour three-letter words &amp; asymptotic curve:</b> <b>22 ≤ HJ(3, 3) ≤ 571</b> (with symmetric bounds <b>HJ<sub>sym</sub>(3, 3) ≤ 229</b> and two-sided <b>HJ<sub>sym</sub><sup>±</sup>(3, 3) ≤ 144</b>), bracket threshold <b>κ(3, 3) ≤ 132</b>, and <b>HJ(3, r) &lt; r<sup>2<sup>r</sup></sup></b> for all <b>r ≥ 4</b>.<br>
           • <b>Large algebraic &amp; structured constructions:</b> Simplex blow-up cascades reach <b>HJ(10, 6) ≥ 1.005 × 10¹²</b> and <b>HJ(22, 9) ≥ 6.29 × 10³⁵</b>, off-diagonal witnesses separate <b>HJ<sub>off</sub>(10, 2) ≥ 8 &gt; 7 = G(10, 2)</b>, and strict-potential 2-copy set <b>W<sub>148</sub> ⊆ ℤ₄⁴</b> achieves density <b>37/64 &gt; 9/16</b>.
         </div>

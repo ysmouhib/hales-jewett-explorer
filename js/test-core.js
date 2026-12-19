@@ -384,8 +384,8 @@ check(`Lean Witnesses.lean ow42Bits (0,1,5,6) verified + bit-${owFlipBit} flip f
   const globalsPresent = expectedGlobals.every(g => ctx.window[g] && typeof ctx.window[g] === 'object');
   check('All 9 browser UI scripts parse & register window.* studios without error', allLoaded && globalsPresent);
   const wf = HJ_DATA.hj42_upper && HJ_DATA.hj42_upper.audit && HJ_DATA.hj42_upper.audit.waterfall;
-  check('HJ_DATA v2.18.0 waterfall includes 67, 36, and Wave-7 192 milestones',
-    HJ_DATA.version === '2.18.0' && Array.isArray(wf) &&
+  check('HJ_DATA v3.0.0 waterfall includes 67, 36, and Wave-7 192 milestones',
+    HJ_DATA.version === '3.0.0' && Array.isArray(wf) &&
     wf.some(s => s.n === 67) && wf.some(s => s.n === 36) && wf.some(s => s.n === 192));
 }
 

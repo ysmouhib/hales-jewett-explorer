@@ -1,6 +1,6 @@
-# The Hales–Jewett Explorer v2.18
+# The Hales–Jewett Explorer v3.0
 
-**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)), [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), and [arXiv:2612.00469](https://arxiv.org/abs/2612.00469) (*Upper bounds and bracket ceilings for Hales–Jewett numbers*), together with ongoing Lean 4.35.0 formalizations and post-v1 `v2.7–v2.18` tightenings ([`HJBounds` v2.18.0](https://github.com/ysmouhib/hj-vdw-reproducibility)).
+**An interactive research companion and initiation studio for the Hales–Jewett Theorem, Ramsey Theory, and explicit bounds** — companion to research by **Younes Mouhib** (Independent Researcher · `ysmouhib@gmail.com`): published preprints [arXiv:2606.22155](https://arxiv.org/abs/2606.22155) (v2; superseding v1 with L. Halbeisen and [arXiv:2607.02226](https://arxiv.org/abs/2607.02226)), [arXiv:2611.22205](https://arxiv.org/abs/2611.22205), and [arXiv:2612.00469](https://arxiv.org/abs/2612.00469) (*Upper bounds and bracket ceilings for Hales–Jewett numbers*), together with ongoing Lean 4.35.0 formalizations and post-v1 `v2.7–v3.0` tightenings ([`HJBounds` v3.0.0](https://github.com/ysmouhib/hj-vdw-reproducibility)).
 
 Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io/hales-jewett-explorer/)
 
@@ -11,7 +11,7 @@ Live site: [ysmouhib.github.io/hales-jewett-explorer](https://ysmouhib.github.io
 
 <p align="center">
   <a href="https://ysmouhib.github.io/hales-jewett-explorer/">
-    <img src="hj-preview.png" width="960" alt="The Hales–Jewett Explorer v2.18 — 3D Cube Lab, High-Dimensional Simplex Atlas, and Proof Visualizations">
+    <img src="hj-preview.png" width="960" alt="The Hales–Jewett Explorer v3.0 — 3D Cube Lab, High-Dimensional Simplex Atlas, and Proof Visualizations">
   </a>
 </p>
 
@@ -45,7 +45,7 @@ Switch cleanly between **Initiation Mode** (intuition-first guidance, playable p
    - Animate $120^\circ$ rotational equivariance, sweep corner scales $k$, or **click any cell to mutate it** and highlight monochromatic corner triangles.
 
 4. **Animated Proofs (`#proofs`)** — Seven interactive proof visualizations:
-   - **B1 (`HJ(4, 2) ≤ 67`, `κ_all(4, 2) ≤ 34`, `HJ_sym(4, 2) ≤ 36`, `κ_sym(4, 2) ≤ 18`):** Visualizes the descent from Lavrov ($10^{11}$) and pure Lean 4 rational Fejér bounds (`HJ ≤ 10,688`, `HJ_sym ≤ 1,266`, `κ_all ≤ 45`, `κ_sym ≤ 19`) through 2-anchor chain parity + odd-parity completion (`HJ(4, 2) ≤ 67`), non-uniform Fejér–Riesz (`κ_all(4, 2) ≤ 34`), 3D `S₄`-block odd-parity (`HJ_sym(4, 2) ≤ 36`), BW-20 DP (`HJ_sym^[20] ≤ 192`), and 1D SOS + SAT split (`κ_sym(4, 2) ≤ 18`).
+   - **B1 (`HJ(4, 2) ≤ 67`, `κ_all(4, 2) ≤ 33`, `HJ_sym(4, 2) ≤ 36`, Zero-SAT Lean `κ_sym(4, 2) ≤ 17`):** Visualizes the descent from Lavrov ($10^{11}$) and pure Lean 4 rational Fejér bounds (`HJ ≤ 10,688`, `HJ_sym ≤ 1,266`, `κ_all ≤ 45`, `κ_sym ≤ 19`) through 2-anchor chain parity + odd-parity completion (`HJ(4, 2) ≤ 67`), general odd-sum Fejér–Riesz + chain SOS (`κ_all(4, 2) ≤ 33`, `HJ^[34] ≤ 4,452`), 3D `S₄`-block odd-parity (`HJ_sym(4, 2) ≤ 36`), BW-20 DP (`HJ_sym^[20] ≤ 192`), and pure-kernel Zero-SAT `F₂`-cohomology (`κ_sym(4, 2) ≤ 17`, `HJ_sym^[18..20] ≤ 2,033/1,190/284`).
    - **B2 (`m`-Fold Cyclic Zippers):** Live $\mathbb{F}_p \times \mathbb{Z}_m$ wheel animator across all **23** Condition-(G) certificates (`HJ(4, 5) ≥ 1,556`, `HJ(4, 9) ≥ 22,468`).
    - **B3 (Decoupled Simplex Blow-Up):** Visual proof of $\pi_q : T_n^{(t)} \to T_{\lfloor n/q \rfloor}^{(t)}$ and the **160-cell** algebraic cascade (`3 ≤ t ≤ 22, 2 ≤ r ≤ 9`, **387** blocks: `142` PR, `110` Kneser co-arc, `2` round-robin palettes, prime-power shells & CRT wedges, `33` cyclotomic/2-orbit Rabung), reaching `HJ(22, 2) ≥ 1.732 × 10¹¹` and `HJ(22, 9) ≥ 6.2874 × 10³⁵`.
    - **B4 (`HJ(3, r)` Frame Disjointness & Harmonic Gaps):** Interactive `(n₂, n₃)` heatmap for `HJ(3, 3) ≤ HJ^[554](3, 3) ≤ 571`, `HJ(3, r) < r^(2^r)` (`r ≥ 4`), exact `BigInt` verifiers for `r = 2..6`, `κ_all(3, 4) ≤ 21,667,260`, and `κ_all(3, 5) ≤ 3.2400887 × 10¹⁸`.
